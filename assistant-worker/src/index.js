@@ -10,6 +10,18 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { VISITOR_PROMPT, OWNER_PROMPT } from "./knowledge.js";
 
+// Where the visitor is chatting from. Only known pages are accepted.
+const PAGE_CONTEXT = {
+  "kalkulation-demo":
+    "The visitor is currently on the live Mini-Kalkulation Straßenbau demo page " +
+    "(https://salihuyar38.github.io/demos/kalkulation/), looking at the app. Expect questions about the demo " +
+    "and how to use it. In the app: the sidebar has the LV choice (Beispiel-LV Gemeindestraße or an own GAEB X83 " +
+    "file), sliders for BGK, AGK, Wagnis, Gewinn, the fixed Umlage rates (Material, Gerät, Nachunternehmer) and " +
+    "Lohnzusatzkosten; the main area shows EKT, Angebotssumme, Lohnzuschlag and Verrechnungslohn, and tabs " +
+    "'LV mit Preisen', 'Position im Detail', 'Schlussblatt & Umlage' and 'Download' (GAEB X84 or Excel). " +
+    "The example LV Gemeindestraße uses BGK 6 %, so its numbers differ from the 5-position mini example.",
+};
+
 const LIMITS = {
   visitor: { maxTurns: 12, maxChars: 1000, maxTokens: 2048, effort: "low" },
   owner: { maxTurns: 40, maxChars: 20000, maxTokens: 16000, effort: "medium" },
@@ -57,6 +69,8 @@ export default {
       fallbacks: "default",
       messages,
     };
+    const pageContext = Object.hasOwn(PAGE_CONTEXT, body.page) ? PAGE_CONTEXT[body.page] : null;
+    if (pageContext) params.system.push({ type: "text", text: pageContext });
     if (isOwner) params.tools = [{ type: "web_search_20260318", name: "web_search", max_uses: 5 }];
 
     try {

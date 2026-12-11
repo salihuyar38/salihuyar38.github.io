@@ -1,10 +1,27 @@
 /* ---------- AI assistant chat widget ---------- */
+/* Self-contained so it also works on pages without site.css (e.g. the Kalkulation demo). */
+.ai-root {
+  --bg: #0b0f14;
+  --bg-alt: #0f151c;
+  --card: #111821;
+  --fg: #e6edf3;
+  --muted: #9aa7b4;
+  --accent: #38bdf8;
+  --accent-ink: #0b0f14;
+  --border: #1f2a37;
+  --radius: 10px;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--fg);
+  line-height: 1.5;
+}
+.ai-root *, .ai-root *::before, .ai-root *::after { box-sizing: border-box; }
 
 .ai-launcher {
   position: fixed;
   right: 24px;
   bottom: 24px;
-  z-index: 60;
+  z-index: 2147483000;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -26,7 +43,7 @@
   position: fixed;
   right: 24px;
   bottom: 24px;
-  z-index: 61;
+  z-index: 2147483001;
   width: 380px;
   max-width: calc(100vw - 32px);
   height: 560px;
