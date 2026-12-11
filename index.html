@@ -10,12 +10,12 @@
 
     <meta
         name="description"
-        content="Salih Uyar is a Computer Science student at the Technical University of Munich, building software for construction cost estimating (Kalkulation, GAEB) and working on high-performance computing projects."
+        content="Salih Uyar is a Computer Science student at the Technical University of Munich, Co-Founder &amp; CTO of Klaim, an AI assistant for construction site managers, and a student research assistant in Dynamic Resource Management for HPC."
     >
     <meta name="author" content="Salih Uyar">
     <meta name="copyright" content="2026, Salih Uyar">
 
-    <title>Salih Uyar – Software for construction cost estimating</title>
+    <title>Salih Uyar – AI for construction · HPC · TUM</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,10 +30,10 @@
     <div class="wrap">
         <a class="brand" href="#top">Salih Uyar</a>
         <ul>
+            <li><a href="#experience">Experience</a></li>
             <li><a href="#projects">Projects</a></li>
-            <li><a href="#about">About</a></li>
+            <li class="hide-sm"><a href="#about">About</a></li>
             <li><a href="#contact">Contact</a></li>
-            <li class="hide-sm"><a href="images/Resume.pdf" target="_blank">CV</a></li>
         </ul>
     </div>
 </nav>
@@ -47,16 +47,17 @@
         <div>
             <div class="eyebrow">$ whoami → CS @ TUM · München</div>
 
-            <h1>Software for construction cost estimating.</h1>
+            <h1>Building AI tools for construction and scaling AI workloads on HPC.</h1>
 
             <p class="lead">
-                I build tools around Kalkulation, GAEB and bid pricing, and I
-                have a background in high-performance computing. I am looking
-                for a working student (Werkstudent) position in München.
+                I am a Computer Science student at the Technical University of Munich,
+                Co-Founder &amp; CTO of <a href="https://klaimai.de/" target="_blank" rel="noopener">Klaim</a>,
+                an AI assistant for construction site managers, and a student research
+                assistant for Dynamic Resource Management in HPC.
             </p>
 
             <div class="btns">
-                <a class="btn" href="demos/kalkulation/">Try the Kalkulation demo</a>
+                <a class="btn" href="#experience">See my experience</a>
                 <a class="btn btn-ghost" href="images/Resume.pdf" target="_blank" download="Salih Uyar Resume">Download CV</a>
             </div>
         </div>
@@ -65,32 +66,87 @@
 </header>
 
 
+<section id="experience" class="section">
+    <div class="wrap">
+
+        <h2>Experience</h2>
+
+        <ul class="timeline">
+
+            <li>
+                <div class="when">11/2026 – present · Munich</div>
+                <h3>Co-Founder &amp; CTO</h3>
+                <div class="org"><a href="https://klaimai.de/" target="_blank" rel="noopener">Klaim</a></div>
+                <ul>
+                    <li>Building an AI assistant for construction site managers, based on our TUM.ai Construction Hackathon winning project.</li>
+                    <li>Running pilot projects with construction companies in Germany and Turkey.</li>
+                </ul>
+            </li>
+
+            <li>
+                <div class="when">07/2026 – present · Munich</div>
+                <h3>Student Research Assistant – HPC / Dynamic Resource Management</h3>
+                <div class="org">Technical University of Munich</div>
+                <ul>
+                    <li>Contributing to software development and CI integration for Dynamic Resource Management in HPC.</li>
+                    <li>Working with MPI, OpenMPI, PRRTE, OpenPMIx, DynRM, Docker, Bash, Python, C, and GitLab CI.</li>
+                    <li>Running and evaluating dynamic resource allocation and scaling experiments for AI/ML workloads.</li>
+                </ul>
+            </li>
+
+            <li>
+                <div class="when">04/2025 – 2026 · Munich</div>
+                <h3>Data Analyst</h3>
+                <div class="org">Essity</div>
+                <ul>
+                    <li>Analyzed and cleaned real-world datasets using Python, SQL, and Excel.</li>
+                    <li>Created visualizations and reports to support data-driven decision-making.</li>
+                </ul>
+            </li>
+
+            <li>
+                <div class="when">2024 – 2025 · Munich</div>
+                <h3>Internship – Applied Machine Learning</h3>
+                <div class="org">Technical University of Munich</div>
+                <ul>
+                    <li>Applied ML algorithms to real-world datasets using Python.</li>
+                    <li>Performed preprocessing, analysis, and model optimization.</li>
+                </ul>
+            </li>
+
+        </ul>
+
+    </div>
+</section>
+
+
 <section id="projects" class="section section-alt">
     <div class="wrap">
 
         <h2>Projects &amp; writing</h2>
 
         <p class="section-intro">
-            Projects and articles on construction cost estimating,
-            high-performance computing, and software development.
+            Hackathon prototypes, HPC experiments, machine learning, and a
+            construction cost estimating demo.
         </p>
 
         <div class="cards">
 
-            <a class="card" href="blog/kalkulation-strassenbau.html">
-                <div class="meta">Construction · Live demo · Article in German</div>
-                <h3>Mini-Kalkulation Straßenbau</h3>
+            <a class="card" href="https://klaimai.de/" target="_blank" rel="noopener">
+                <div class="meta">Hackathon · 11/2026<span class="badge">1st place</span></div>
+                <h3>TUM.ai Construction Hackathon</h3>
                 <p>
-                    Construction cost estimating (iTWO logic) in Python, with
-                    GAEB X83/X84 import and export and a live demo in the browser.
+                    Built the full-stack prototype as technical lead: a FastAPI
+                    backend using Claude API tool calls to draft legal notices from
+                    photos and dictation, plus a Next.js frontend. It became Klaim.
                 </p>
                 <div class="chips">
-                    <span>Python</span><span>Streamlit</span><span>GAEB</span><span>Construction</span>
+                    <span>FastAPI</span><span>Next.js</span><span>Claude API</span><span>Construction</span>
                 </div>
             </a>
 
             <a class="card" href="blog/dynrm-dynamic-resource-management.html">
-                <div class="meta">HPC</div>
+                <div class="meta">HPC · Article</div>
                 <h3>Dynamic Resource Management in HPC</h3>
                 <p>
                     How dynamic resource management can help AI workloads adapt
@@ -101,27 +157,64 @@
                 </div>
             </a>
 
+            <a class="card" href="https://github.com/salihuyar38/DataScience" target="_blank" rel="noopener">
+                <div class="meta">Machine Learning · GitHub</div>
+                <h3>Data Science &amp; Machine Learning</h3>
+                <p>
+                    Regression, classification, recommendation and NLP models (Ridge,
+                    KNN, SVM, matrix factorization) with gradient-based optimization
+                    and cross-validation.
+                </p>
+                <div class="chips">
+                    <span>Python</span><span>ML</span><span>NLP</span>
+                </div>
+            </a>
+
+            <a class="card" href="blog/kalkulation-strassenbau.html">
+                <div class="meta">Construction · Live demo · Article in German</div>
+                <h3>Mini-Kalkulation Straßenbau</h3>
+                <p>
+                    Construction cost estimating (iTWO logic) in Python, with GAEB
+                    import and export and a live demo in the browser.
+                </p>
+                <div class="chips">
+                    <span>Python</span><span>Streamlit</span><span>GAEB</span>
+                </div>
+            </a>
+
             <a class="card" href="blog/hpc-elastic-task-queue.html">
-                <div class="meta">HPC</div>
+                <div class="meta">HPC · Article</div>
                 <h3>Elastic Task Queue Simulation</h3>
                 <p>
                     An HPC-inspired scheduler simulation with failure detection
                     and task migration, using Python, Docker, and Bash.
                 </p>
                 <div class="chips">
-                    <span>Python</span><span>Docker</span><span>Bash</span><span>HPC</span>
+                    <span>Python</span><span>Docker</span><span>Bash</span>
                 </div>
             </a>
 
             <a class="card" href="blog/monte-carlo-pi-mpi.html">
-                <div class="meta">HPC · Performance</div>
+                <div class="meta">HPC · Article</div>
                 <h3>Parallel Monte Carlo Pi with MPI</h3>
                 <p>
                     A C/MPI project for estimating Pi and measuring runtime,
                     speedup, and efficiency.
                 </p>
                 <div class="chips">
-                    <span>C</span><span>MPI</span><span>HPC</span><span>Performance</span>
+                    <span>C</span><span>MPI</span><span>Performance</span>
+                </div>
+            </a>
+
+            <a class="card" href="https://github.com/salihuyar38/TE3_CityOfStGallen_STARTHACK24" target="_blank" rel="noopener">
+                <div class="meta">Hackathon · GitHub</div>
+                <h3>START Hack</h3>
+                <p>
+                    A Vue.js prototype for tracking and analyzing students'
+                    academic performance.
+                </p>
+                <div class="chips">
+                    <span>Vue.js</span><span>Hackathon</span>
                 </div>
             </a>
 
@@ -138,10 +231,10 @@
             <h2>About</h2>
 
             <ul class="facts">
-                <li><strong>University</strong>Technical University of Munich</li>
-                <li><strong>Study</strong>Computer Science, minor in Business Administration</li>
+                <li><strong>Study</strong>B.Sc. Computer Science, TUM (since 10/2021)</li>
+                <li><strong>Thesis</strong>Exploring Dynamic Resource Management for AI Methods (in progress)</li>
                 <li><strong>Location</strong>München, Germany</li>
-                <li><strong>Languages</strong>Python, C/C++, Java, SQL</li>
+                <li><strong>Languages</strong>Turkish (native), German (telc C1), English (fluent)</li>
             </ul>
 
             <div class="social">
@@ -152,33 +245,36 @@
 
         <div>
             <p>
-                I study Computer Science at the Technical University of Munich,
-                with a minor in Business Administration.
+                I study Computer Science at the Technical University of Munich and
+                am writing my bachelor's thesis on dynamic resource management for
+                AI methods.
             </p>
 
             <p>
-                My current focus is software for the construction industry,
-                especially construction cost estimating (Kalkulation). I rebuilt
-                the core logic of an iTWO-style bid calculation in Python, from
-                cost estimates and direct costs to unit prices, including GAEB
-                import and export and a live demo that runs in the browser.
+                My work sits where software meets real-world infrastructure. At
+                Klaim, I am building an AI assistant for construction site managers
+                and running pilots with construction companies. At TUM, I work on making HPC
+                systems allocate resources dynamically, so AI and ML workloads can
+                grow and shrink while they run. Before that, I analyzed data at
+                Essity and applied machine learning during an internship at TUM.
             </p>
 
             <p>
-                Before that, I worked on high-performance computing projects such
-                as dynamic resource management and parallel programming with MPI.
+                I learned German to C1 level on my own to study at TUM, and passed
+                the telc C1 exam with the highest score among all candidates.
             </p>
 
             <p>
-                I am currently looking for a working student (Werkstudent)
-                position in Munich in construction or cost-estimating software.
+                Beyond work and studies, I am a member of the executive board of a
+                Turkish culinary and food culture association, where I help organize
+                events that promote Turkish cuisine and cultural exchange.
             </p>
 
-            <p>
-                Beyond academics, I am a member of the executive board of a
-                Turkish culinary and food culture association, where I help
-                organize events that promote Turkish cuisine and cultural exchange.
-            </p>
+            <h3>Skills</h3>
+            <div class="skills-row">
+                <span>Python</span><span>C/C++</span><span>PyTorch</span><span>TensorFlow</span>
+                <span>MPI</span><span>Docker</span><span>SQL</span><span>FastAPI</span><span>Next.js</span>
+            </div>
         </div>
 
     </div>
