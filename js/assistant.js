@@ -55,7 +55,20 @@
       unlock: "Aç",
     },
   };
-  const t = TEXTS[(navigator.language || "en").slice(0, 2)] || TEXTS.en;
+  const lang = TEXTS[(navigator.language || "en").slice(0, 2)] ? (navigator.language || "en").slice(0, 2) : "en";
+  const t = TEXTS[lang];
+  const PAGE = window.SALIH_ASSISTANT_PAGE || "home";
+  const PAGE_TEXTS = {
+    "kalkulation-demo": {
+      en: { hello: "Hi! I'm Salih's AI assistant. Ask me anything about this Kalkulation demo: how prices are calculated, the markups, GAEB import/export or the technology.",
+            chips: ["How is the unit price calculated?", "What does the Umlage do?", "How do I load my own GAEB file?"] },
+      de: { hello: "Hallo! Ich bin Salihs KI-Assistent. Fragen Sie mich gern zu dieser Kalkulationsdemo: Rechenweg, Zuschläge, GAEB-Import/-Export oder Technik.",
+            chips: ["Wie entsteht der Einheitspreis?", "Was bewirkt die Umlage?", "Wie lade ich eine eigene GAEB-Datei?"] },
+      tr: { hello: "Merhaba! Ben Salih'in AI asistanıyım. Bu kalkulasyon demosu hakkında her şeyi sorabilirsiniz: hesaplama, zamlar, GAEB içe/dışa aktarma veya teknoloji.",
+            chips: ["Birim fiyat nasıl hesaplanıyor?", "Umlage ne işe yarıyor?", "Kendi GAEB dosyamı nasıl yüklerim?"] },
+    },
+  };
+  if (PAGE_TEXTS[PAGE]) Object.assign(t, PAGE_TEXTS[PAGE][lang]);
   const showLock = new URLSearchParams(location.search).has("owner");
 
   let ownerKey = sessionStorage.getItem("ai-owner-key") || "";
@@ -158,7 +171,7 @@
     try {
       const headers = { "Content-Type": "application/json" };
       if (ownerKey) headers["X-Owner-Key"] = ownerKey;
-      const res = await fetch(API, { method: "POST", headers, body: JSON.stringify({ messages: history }) });
+      const res = await fetch(API, { method: "POST", headers, body: JSON.stringify({ messages: history, page: PAGE }) });
       const data = await res.json().catch(() => ({}));
       typing.remove();
 

@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mini-Kalkulation Straßenbau | Demo</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.css">
+  <link rel="stylesheet" href="../../css/font-awesome.min.css">
+  <link rel="stylesheet" href="../../css/assistant.css">
   <style>
     body { margin: 0; font-family: Arial, sans-serif; }
     #lade { padding: 3rem 1.5rem; text-align: center; color: #444; }
@@ -35,5 +37,11 @@
       files: files,
     }, document.getElementById("root"));
   </script>
+  <!-- AI assistant (same Worker as the home page) -->
+  <script>
+    window.SALIH_ASSISTANT_URL = "https://salih-assistant.salihuyar.workers.dev";
+    window.SALIH_ASSISTANT_PAGE = "kalkulation-demo";
+  </script>
+  <script src="../../js/assistant.js" defer></script>
 </body>
 </html>
