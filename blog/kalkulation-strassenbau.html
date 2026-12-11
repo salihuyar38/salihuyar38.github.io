@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini-Kalkulation Straßenbau: iTWO-Logik in Python | Salih Uyar</title>
+
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/tooplate-style.css">
+
+    <style>
+        .blog-container {
+            max-width: 900px;
+            margin: 80px auto;
+            padding: 20px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        .date {
+            color: gray;
+            margin-bottom: 30px;
+        }
+
+        section {
+            margin-top: 40px;
+        }
+
+        pre {
+            background: #f4f4f4;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+
+        .github-btn {
+            display: inline-block;
+            padding: 12px 20px;
+            background: #222;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .github-btn:hover {
+            color: white;
+            opacity: 0.9;
+            text-decoration: none;
+        }
+        table { margin: 20px 0; }
+        th, td { padding: 6px 12px; border-bottom: 1px solid #ddd; text-align: left; }
+        .demo-btn { background: #1F4E78; margin-right: 10px; }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="blog-container">
+
+<a href="../index.html" class="back-link">← Back to Home</a>
+
+<h1>Mini-Kalkulation Straßenbau: die Logik einer Angebotskalkulation in Python</h1>
+
+<p class="date">Dezember 2026</p>
+
+<hr>
+
+<section>
+<h2>Worum es geht</h2>
+
+<p>
+Große Baufirmen kalkulieren ihre Angebote mit Software wie RIB iTWO. Hinter jeder
+Position im Leistungsverzeichnis (LV) steckt dieselbe Kette:
+<strong>Kostenansätze → Einzelkosten der Teilleistungen (EKT) → Schlussblatt → Umlage → Einheitspreis</strong>.
+</p>
+
+<p>
+Um diese Logik wirklich zu verstehen, habe ich sie zuerst in Excel und dann als kleines
+Python-Projekt nachgebaut. Die Ergebnisse stimmen auf den Cent mit der Excel-Referenz
+überein, und das LV wird wie in der Praxis als GAEB-Datei (X83) eingelesen und als
+Angebot (X84) zurückgeschrieben.
+</p>
+
+<p>
+<a class="github-btn demo-btn" href="../demos/kalkulation/">Live-Demo öffnen</a>
+Die Demo läuft komplett im Browser. Beim ersten Aufruf wird Python geladen,
+das dauert etwa 20 bis 40 Sekunden.
+</p>
+</section>
+
+<section>
+<h2>Der Rechenweg</h2>
+
+<ol>
+  <li><strong>Kostenansätze:</strong> Für Lohn und Gerät gilt Anzahl ÷ Leistung (Stunden je Einheit), für Material und Nachunternehmer der Verbrauch je Einheit.</li>
+  <li><strong>EKT je Einheit</strong> = Σ Ansatz × Preis, getrennt nach Kostenart.</li>
+  <li><strong>Schlussblatt:</strong> EKT + Baustellengemeinkosten = Herstellkosten, + Allgemeine Geschäftskosten = Selbstkosten, + Wagnis und Gewinn = Angebotssumme.</li>
+  <li><strong>Umlage:</strong> feste Zuschläge auf Material, Gerät und Nachunternehmer, der Rest wird auf den Lohn umgelegt.</li>
+  <li><strong>Einheitspreis</strong> = Σ EKT je Kostenart × (1 + Zuschlag), auf Cent gerundet.</li>
+</ol>
+
+<p>Beispiel Asphaltbinderschicht AC 16 B S, 10 cm (fiktive Werte):</p>
+
+<table>
+  <tr><th>Kostenart</th><th>Ansatz</th><th>EKT je m²</th></tr>
+  <tr><td>Lohn</td><td>6 Mann ÷ 150 m²/h × 46,08 €/h</td><td>1,84 €</td></tr>
+  <tr><td>Material</td><td>0,25 t Asphalt × 78 €/t + Haftkleber</td><td>19,70 €</td></tr>
+  <tr><td>Gerät</td><td>Fertiger und 2 Walzen</td><td>1,70 €</td></tr>
+  <tr><td>Nachunternehmer</td><td>Transport 0,25 t × 6 €/t</td><td>1,50 €</td></tr>
+  <tr><th></th><th>EKT</th><th>24,74 €</th></tr>
+</table>
+
+<p>
+Mit den Zuschlägen aus dem Schlussblatt wird daraus ein Einheitspreis von 30,14 €/m².
+In der Demo lassen sich alle Zuschläge per Schieberegler ändern. Dabei sieht man gut,
+was die Umlage eigentlich tut: Die Angebotssumme bleibt gleich, nur die Verteilung auf
+die Positionen verschiebt sich.
+</p>
+</section>
+
+<section>
+<h2>Was die Demo kann</h2>
+
+<ul>
+  <li>Beispiel-LV einer Gemeindestraße (12 Positionen) oder eigene GAEB-X83-Datei laden</li>
+  <li>Pauschal-, Bedarfs-, Wahl- und Zulagepositionen richtig behandeln</li>
+  <li>Jede Position aufschlüsseln: Kostenansätze, EKT, Zuschläge, Einheitspreis</li>
+  <li>Schlussblatt und Umlage live neu berechnen</li>
+  <li>Angebot als GAEB X84 oder Excel herunterladen</li>
+</ul>
+</section>
+
+<section>
+<h2>Technik</h2>
+
+<ul>
+  <li>Python-Rechenkern ohne Abhängigkeiten, getestet gegen eine Excel-Referenz (pytest)</li>
+  <li>GAEB DA XML 3.3 mit der Open-Source-Bibliothek pyGAEB</li>
+  <li>Oberfläche mit Streamlit, im Browser ausgeführt mit stlite (Pyodide), daher ohne Server</li>
+</ul>
+
+<p>
+Alle Preise, Leistungswerte und Zuschläge sind fiktiv, aber realistisch gewählt.
+Das Projekt ist ein Lern- und Demo-Projekt und kein Ersatz für eine AVA-Software.
+</p>
+</section>
+
+</div>
+</div>
+
+</body>
+</html>
