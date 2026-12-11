@@ -42,7 +42,7 @@ h1, h2, h3, h4, h5, h6{
 	color:#303F9F;
 }
 h1 {
-  color: #ffffff;
+  color: #2b2b2b;
   font-size: 45px;
   line-height: normal;
 }
@@ -333,6 +333,15 @@ a:hover, a:active, a:focus {
 
 .service-thumb h4 {
   padding-bottom: 5px;
+}
+
+/* Card text was #696969 on #2b2b2b and barely readable */
+.service-thumb p {
+  color: #c4c4c4;
+}
+
+.service-thumb:hover p {
+  color: #555555;
 }
 
 .skill-container {
@@ -679,6 +688,41 @@ footer {
 
 footer p {
   padding-bottom: 16px;
+  color: #bdbdbd;
+}
+
+/* Blog section heading sat flush against the screen edge on mobile */
+#blog .section-title {
+  padding-left: 15px;
+  padding-right: 15px;
+  width: 100%;
+}
+
+/* Equal-height blog cards, so a taller card no longer pushes the next row out of the grid */
+#blog .row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+#blog .row::before,
+#blog .row::after {
+  display: none;
+}
+
+#blog .row > [class*="col-"] {
+  display: flex;
+  margin-bottom: 30px;
+}
+
+#blog .row > [class*="col-"] > a {
+  display: block;
+  width: 100%;
+}
+
+#blog .service-thumb {
+  height: 100%;
+  margin-top: 0;
+  margin-bottom: 0;
 }
 
 
