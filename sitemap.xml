@@ -5,6 +5,14 @@
     <priority>1.00</priority>
   </url>
   <url>
+    <loc>https://salihuyar38.github.io/blog/kalkulation-strassenbau.html</loc>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://salihuyar38.github.io/demos/kalkulation/</loc>
+    <priority>0.70</priority>
+  </url>
+  <url>
     <loc>https://salihuyar38.github.io/blog/hpc-elastic-task-queue.html</loc>
     <priority>0.80</priority>
   </url>
