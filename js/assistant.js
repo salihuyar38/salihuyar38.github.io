@@ -55,7 +55,10 @@
       unlock: "Aç",
     },
   };
-  const lang = TEXTS[(navigator.language || "en").slice(0, 2)] ? (navigator.language || "en").slice(0, 2) : "en";
+  // A page can fix the widget language with window.SALIH_ASSISTANT_LANG (e.g. "de" on the
+  // Kalkulation demo); otherwise it follows the browser language.
+  const wanted = window.SALIH_ASSISTANT_LANG || (navigator.language || "en").slice(0, 2);
+  const lang = TEXTS[wanted] ? wanted : "en";
   const t = TEXTS[lang];
   const PAGE = window.SALIH_ASSISTANT_PAGE || "home";
   const PAGE_TEXTS = {
