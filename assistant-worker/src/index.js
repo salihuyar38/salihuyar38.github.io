@@ -19,9 +19,12 @@ const PAGE_CONTEXT = {
     "its own example LV), the choice between that example LV and an own GAEB X83 file, sliders for BGK, AGK, " +
     "Wagnis, Gewinn, the fixed Umlage rates (Material, Gerät, Nachunternehmer) and Lohnzusatzkosten; the main " +
     "area shows EKT, Angebotssumme, Lohnzuschlag and Verrechnungslohn, and tabs 'LV mit Preisen', " +
-    "'Position im Detail', 'Schlussblatt & Umlage', 'Preise' (edit resource prices or upload a price list as CSV " +
+    "'Position im Detail', 'Schlussblatt & Umlage', 'Kostenstruktur' (bar charts: EKT by cost type and the largest " +
+    "items by share of the offer total), 'Preise' (edit resource prices or upload a price list as CSV " +
     "or Excel with columns code and preis), 'Szenarien' (compare up to six markup variants side by side) and " +
-    "'Download' (GAEB X84 or Excel). All prices are fictitious.",
+    "'Download' (offer as GAEB X84 or PDF with net, 19 % VAT and gross total, result as Excel). A switch at the " +
+    "top of the sidebar changes the interface between Deutsch and English (tab names then read Priced items, " +
+    "Item detail, Cost summary & allocation, Cost breakdown, Prices, Scenarios, Download). All prices are fictitious.",
 };
 
 // The demo sends a JSON summary of what the visitor currently sees. It comes from the visitor's
