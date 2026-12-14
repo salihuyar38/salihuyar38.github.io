@@ -158,6 +158,15 @@
     }
   }
 
+  // The Kalkulation demo puts a JSON summary of the current calculation (LV, prices, markups,
+  // results) into a hidden element; it is sent along so the assistant can explain the numbers.
+  function currentAppState() {
+    if (PAGE !== "kalkulation-demo") return null;
+    const el = document.getElementById("kalk-kontext");
+    const text = el ? el.textContent.trim() : "";
+    return text ? text.slice(0, 15000) : null;
+  }
+
   // ---------- Network ----------
   async function send(text) {
     text = text.trim();
@@ -174,7 +183,10 @@
     try {
       const headers = { "Content-Type": "application/json" };
       if (ownerKey) headers["X-Owner-Key"] = ownerKey;
-      const res = await fetch(API, { method: "POST", headers, body: JSON.stringify({ messages: history, page: PAGE }) });
+      const payload = { messages: history, page: PAGE };
+      const appState = currentAppState();
+      if (appState) payload.app_state = appState;
+      const res = await fetch(API, { method: "POST", headers, body: JSON.stringify(payload) });
       const data = await res.json().catch(() => ({}));
       typing.remove();
 
