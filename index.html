@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <meta name="theme-color" content="#0b0f14">
+    <meta name="theme-color" content="#123a73">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -16,10 +16,11 @@
     <meta name="copyright" content="2026, Salih Uyar">
 
     <title>Salih Uyar – AI for construction · HPC · TUM</title>
+    <script>document.documentElement.classList.add("js");</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/font-awesome.min.css">
     <link rel="stylesheet" href="css/site.css">
     <link rel="stylesheet" href="css/assistant.css">
@@ -42,27 +43,34 @@
 
 <header id="top" class="hero">
     <div class="wrap">
+        <div class="grid">
+            <div>
+                <h1>Building AI tools for construction and scaling AI workloads on HPC.</h1>
 
-        <img src="images/salih.jpg" alt="Portrait of Salih Uyar" width="230" height="230">
+                <p class="lead">
+                    I am a Computer Science student at the Technical University of Munich,
+                    Co-Founder &amp; CTO of <a href="https://klaimai.de/" target="_blank" rel="noopener">Klaim</a>,
+                    an AI assistant for construction site managers, and a student research
+                    assistant for Dynamic Resource Management in HPC.
+                </p>
 
-        <div>
-            <div class="eyebrow">$ whoami → CS @ TUM · München</div>
-
-            <h1>Building AI tools for construction and scaling AI workloads on HPC.</h1>
-
-            <p class="lead">
-                I am a Computer Science student at the Technical University of Munich,
-                Co-Founder &amp; CTO of <a href="https://klaimai.de/" target="_blank" rel="noopener">Klaim</a>,
-                an AI assistant for construction site managers, and a student research
-                assistant for Dynamic Resource Management in HPC.
-            </p>
-
-            <div class="btns">
-                <a class="btn" href="#experience">See my experience</a>
-                <a class="btn btn-ghost" href="images/Resume.pdf" target="_blank" download="Salih Uyar Resume">Download CV</a>
+                <div class="btns">
+                    <a class="btn" href="#experience">See my experience</a>
+                    <a class="btn btn-ghost" href="images/Resume.pdf" target="_blank" download="Salih Uyar Resume">Download CV</a>
+                </div>
             </div>
+
+            <figure class="fig">
+                <div class="lift" id="lift"></div>
+                <figcaption><span id="lift-role">Co-Founder &amp; CTO, Klaim</span><span class="num" id="lift-floor">Floor 04</span></figcaption>
+            </figure>
         </div>
 
+        <div class="dimension" aria-label="At TUM since October 2021">
+            <p class="dim-value">At TUM since 10/2021</p>
+            <div class="dim"></div>
+            <div class="dim-ends"><span class="num">10/2021</span><span class="num">today</span></div>
+        </div>
     </div>
 </header>
 
@@ -70,52 +78,62 @@
 <section id="experience" class="section">
     <div class="wrap">
 
-        <h2>Experience</h2>
+        <div class="sec-head"><h2>Experience</h2><p class="section-intro">Four roles, most recent first.</p></div>
 
-        <ul class="timeline">
-
-            <li>
-                <div class="when">11/2026 – present · Munich</div>
-                <h3>Co-Founder &amp; CTO</h3>
-                <div class="org"><a href="https://klaimai.de/" target="_blank" rel="noopener">Klaim</a></div>
-                <ul>
+        <table class="register">
+            <thead><tr><th>No.</th><th>Role</th><th>Period</th></tr></thead>
+            <tbody>
+                <tr>
+                    <td class="num">01</td>
+                    <td>
+                        <h3>Co-Founder &amp; CTO</h3>
+                        <div class="org"><a href="https://klaimai.de/" target="_blank" rel="noopener">Klaim</a></div>
+                        <ul>
                     <li>Building an AI assistant for construction site managers, based on our TUM.ai Construction Hackathon winning project.</li>
                     <li>Running pilot projects with construction companies in Germany and Turkey.</li>
                 </ul>
-            </li>
-
-            <li>
-                <div class="when">07/2026 – present · Munich</div>
-                <h3>Student Research Assistant – HPC / Dynamic Resource Management</h3>
-                <div class="org">Technical University of Munich</div>
-                <ul>
+                    </td>
+                    <td class="num">11/2026 – present · Munich</td>
+                </tr>
+                <tr>
+                    <td class="num">02</td>
+                    <td>
+                        <h3>Student Research Assistant – HPC / Dynamic Resource Management</h3>
+                        <div class="org">Technical University of Munich</div>
+                        <ul>
                     <li>Contributing to software development and CI integration for Dynamic Resource Management in HPC.</li>
                     <li>Working with MPI, OpenMPI, PRRTE, OpenPMIx, DynRM, Docker, Bash, Python, C, and GitLab CI.</li>
                     <li>Running and evaluating dynamic resource allocation and scaling experiments for AI/ML workloads.</li>
                 </ul>
-            </li>
-
-            <li>
-                <div class="when">04/2025 – 2026 · Munich</div>
-                <h3>Data Analyst</h3>
-                <div class="org">Essity</div>
-                <ul>
+                    </td>
+                    <td class="num">07/2026 – present · Munich</td>
+                </tr>
+                <tr>
+                    <td class="num">03</td>
+                    <td>
+                        <h3>Data Analyst</h3>
+                        <div class="org">Essity</div>
+                        <ul>
                     <li>Analyzed and cleaned real-world datasets using Python, SQL, and Excel.</li>
                     <li>Created visualizations and reports to support data-driven decision-making.</li>
                 </ul>
-            </li>
-
-            <li>
-                <div class="when">2024 – 2025 · Munich</div>
-                <h3>Internship – Applied Machine Learning</h3>
-                <div class="org">Technical University of Munich</div>
-                <ul>
+                    </td>
+                    <td class="num">04/2025 – 2026 · Munich</td>
+                </tr>
+                <tr>
+                    <td class="num">04</td>
+                    <td>
+                        <h3>Internship – Applied Machine Learning</h3>
+                        <div class="org">Technical University of Munich</div>
+                        <ul>
                     <li>Applied ML algorithms to real-world datasets using Python.</li>
                     <li>Performed preprocessing, analysis, and model optimization.</li>
                 </ul>
-            </li>
-
-        </ul>
+                    </td>
+                    <td class="num">2024 – 2025 · Munich</td>
+                </tr>
+            </tbody>
+        </table>
 
     </div>
 </section>
@@ -124,17 +142,18 @@
 <section id="projects" class="section section-alt">
     <div class="wrap">
 
-        <h2>Projects &amp; writing</h2>
-
-        <p class="section-intro">
-            Hackathon prototypes, HPC experiments, machine learning, and a
-            construction cost estimating demo.
-        </p>
+        <div class="sec-head">
+            <h2>Projects &amp; writing</h2>
+            <p class="section-intro">
+                Hackathon prototypes, HPC experiments, machine learning, and a
+                construction cost estimating demo.
+            </p>
+        </div>
 
         <div class="cards">
 
-            <a class="card" href="https://klaimai.de/" target="_blank" rel="noopener">
-                <div class="meta">Hackathon · 11/2026<span class="badge">1st place</span></div>
+            <a class="card card--wide" href="https://klaimai.de/" target="_blank" rel="noopener">
+                <div class="meta">Hackathon, 11/2026, 1st place</div>
                 <h3>TUM.ai Construction Hackathon</h3>
                 <p>
                     Built the full-stack prototype as technical lead: a FastAPI
@@ -147,7 +166,7 @@
             </a>
 
             <a class="card" href="blog/dynrm-dynamic-resource-management.html">
-                <div class="meta">HPC · Article</div>
+                <div class="meta">HPC, Article</div>
                 <h3>Dynamic Resource Management in HPC</h3>
                 <p>
                     How dynamic resource management can help AI workloads adapt
@@ -159,7 +178,7 @@
             </a>
 
             <a class="card" href="https://github.com/salihuyar38/DataScience" target="_blank" rel="noopener">
-                <div class="meta">Machine Learning · GitHub</div>
+                <div class="meta">Machine Learning, GitHub</div>
                 <h3>Data Science &amp; Machine Learning</h3>
                 <p>
                     Regression, classification, recommendation and NLP models (Ridge,
@@ -172,7 +191,7 @@
             </a>
 
             <a class="card" href="blog/kalkulation-strassenbau.html">
-                <div class="meta">Construction · Live demo · Article in German</div>
+                <div class="meta">Construction, Live demo, Article in German</div>
                 <h3>Mini-Kalkulation Straßenbau</h3>
                 <p>
                     Construction cost estimating (iTWO logic) in Python, with GAEB
@@ -184,7 +203,7 @@
             </a>
 
             <a class="card" href="blog/hpc-elastic-task-queue.html">
-                <div class="meta">HPC · Article</div>
+                <div class="meta">HPC, Article</div>
                 <h3>Elastic Task Queue Simulation</h3>
                 <p>
                     An HPC-inspired scheduler simulation with failure detection
@@ -196,7 +215,7 @@
             </a>
 
             <a class="card" href="blog/monte-carlo-pi-mpi.html">
-                <div class="meta">HPC · Article</div>
+                <div class="meta">HPC, Article</div>
                 <h3>Parallel Monte Carlo Pi with MPI</h3>
                 <p>
                     A C/MPI project for estimating Pi and measuring runtime,
@@ -208,7 +227,7 @@
             </a>
 
             <a class="card" href="https://github.com/salihuyar38/TE3_CityOfStGallen_STARTHACK24" target="_blank" rel="noopener">
-                <div class="meta">Hackathon · GitHub</div>
+                <div class="meta">Hackathon, GitHub</div>
                 <h3>START Hack</h3>
                 <p>
                     A Vue.js prototype for tracking and analyzing students'
@@ -230,6 +249,10 @@
 
         <div>
             <h2>About</h2>
+
+            <figure class="fig portrait">
+                <img src="images/salih.jpg" alt="Portrait of Salih Uyar" width="230" height="230">
+            </figure>
 
             <ul class="facts">
                 <li><strong>Study</strong>B.Sc. Computer Science, TUM (since 10/2021)</li>
@@ -285,11 +308,12 @@
 <section id="contact" class="section section-alt">
     <div class="wrap">
 
-        <h2>Get in touch</h2>
-
-        <p class="section-intro">
-            Send me a message and I will get back to you as soon as possible.
-        </p>
+        <div class="sec-head">
+            <h2>Get in touch</h2>
+            <p class="section-intro">
+                Send me a message and I will get back to you as soon as possible.
+            </p>
+        </div>
 
         <form id="contact-form" class="form" method="post" action="https://formsubmit.co/salihuyar3836@gmail.com">
 
@@ -297,16 +321,15 @@
             <input type="hidden" name="_template" value="table">
             <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
-            <input type="text" name="name" placeholder="Name" aria-label="Name" required>
-            <input type="email" name="email" placeholder="Email" aria-label="Email" required>
-            <input class="full" type="text" name="subject" placeholder="Subject" aria-label="Subject">
-            <textarea class="full" name="message" rows="6" placeholder="Message" aria-label="Message" required></textarea>
+            <label class="cell">Name<input type="text" name="name" autocomplete="name" required></label>
+            <label class="cell">Email<input type="email" name="email" autocomplete="email" required></label>
+            <label class="cell full">Subject<input type="text" name="subject"></label>
+            <label class="cell full">Message<textarea name="message" rows="6" required></textarea></label>
 
-            <div class="full">
+            <div class="submitrow full">
+                <p id="form-status" class="form-status" role="status"></p>
                 <button type="submit" class="btn">Send message</button>
             </div>
-
-            <p id="form-status" class="form-status" role="status"></p>
 
         </form>
 
@@ -356,6 +379,30 @@
             button.disabled = false;
         }
     });
+</script>
+
+<script src="js/hairline.js"></script>
+<script>
+    (function () {
+        if (!window.Hairline) return;
+        var roles = {
+            "1": "Internship, Applied ML, TUM",
+            "2": "Data Analyst, Essity",
+            "3": "Student Research Assistant, TUM",
+            "4": "Co-Founder &amp; CTO, Klaim"
+        };
+        var role = document.getElementById("lift-role");
+        var floor = document.getElementById("lift-floor");
+        window.Hairline.elevator(document.getElementById("lift"), {
+            play: true,
+            label: "A lift with four floors, one for each role. Move the pointer up and down to visit them.",
+            onRead: function (text) {
+                var m = String(text).match(/\d+/);
+                var n = m ? String(parseInt(m[0], 10)) : "4";
+                if (roles[n]) { role.innerHTML = roles[n]; floor.textContent = "Floor 0" + n; }
+            }
+        });
+    })();
 </script>
 
 <!-- AI assistant: paste the Cloudflare Worker URL here after deploying assistant-worker/ -->
