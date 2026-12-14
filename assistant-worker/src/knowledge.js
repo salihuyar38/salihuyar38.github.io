@@ -38,7 +38,10 @@ the highest score among all candidates), English (fluent).
 - Mini-Kalkulation Straßenbau (12/2026): construction cost estimating with the logic of RIB iTWO,
   in Python. Chain: Kostenansätze → EKT → Schlussblatt → Umlage → Einheitspreis. Results match an
   Excel reference to the cent (pytest). Reads GAEB X83 and writes X84 offers (GAEB DA XML 3.3 via
-  pyGAEB). Streamlit UI running fully in the browser with stlite/Pyodide. Live demo and German article:
+  pyGAEB). Streamlit UI running fully in the browser with stlite/Pyodide. Since mid-December 2026 also
+  example LVs for Kanalbau and Erdbau, own prices (edit or upload a CSV/Excel price list), markup
+  scenarios side by side, and the site assistant can read the visitor's current calculation on the
+  demo page. Live demo and German article:
   https://salihuyar38.github.io/blog/kalkulation-strassenbau.html
 - Dynamic Resource Management in HPC (article): how DRM with dynamic processes and process sets
   (PSets) lets HPC/AI workloads grow and shrink at runtime.
