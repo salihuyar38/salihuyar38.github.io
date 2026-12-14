@@ -40,8 +40,8 @@ the highest score among all candidates), English (fluent).
   Excel reference to the cent (pytest). Reads GAEB X83 and writes X84 offers (GAEB DA XML 3.3 via
   pyGAEB). Streamlit UI running fully in the browser with stlite/Pyodide. Since mid-December 2026 also
   example LVs for Kanalbau and Erdbau, own prices (edit or upload a CSV/Excel price list), markup
-  scenarios side by side, and the site assistant can read the visitor's current calculation on the
-  demo page. Live demo and German article:
+  scenarios side by side, a cost breakdown chart, the offer as PDF, a German/English switch, and the
+  site assistant can read the visitor's current calculation on the demo page. Live demo and German article:
   https://salihuyar38.github.io/blog/kalkulation-strassenbau.html
 - Dynamic Resource Management in HPC (article): how DRM with dynamic processes and process sets
   (PSets) lets HPC/AI workloads grow and shrink at runtime.
