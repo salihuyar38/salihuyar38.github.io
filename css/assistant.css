@@ -1,17 +1,17 @@
 /* ---------- AI assistant chat widget ---------- */
 /* Self-contained so it also works on pages without site.css (e.g. the Kalkulation demo). */
 .ai-root {
-  --bg: #0b0f14;
-  --bg-alt: #0f151c;
-  --card: #111821;
-  --fg: #e6edf3;
-  --muted: #9aa7b4;
-  --accent: #38bdf8;
-  --accent-ink: #0b0f14;
-  --border: #1f2a37;
-  --radius: 10px;
-  --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --bg: oklch(35% 0.105 256);
+  --bg-alt: oklch(31% 0.10 257);
+  --card: oklch(26.5% 0.095 258);
+  --fg: oklch(97% 0.012 240);
+  --muted: oklch(80% 0.045 244);
+  --accent: oklch(97% 0.012 240);
+  --accent-ink: oklch(33% 0.105 256);
+  --border: oklch(93% 0.02 240 / 0.32);
+  --radius: 0px;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+  font-family: 'IBM Plex Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color: var(--fg);
   line-height: 1.5;
 }
@@ -27,14 +27,14 @@
   gap: 10px;
   padding: 12px 18px;
   border: 1px solid var(--accent);
-  border-radius: 99px;
+  border-radius: 0;
   background: var(--accent);
   color: var(--accent-ink);
   font-family: var(--mono);
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 8px 30px rgba(56, 189, 248, 0.25);
+  box-shadow: 0 8px 24px rgba(4, 20, 50, 0.35);
 }
 .ai-launcher:hover { filter: brightness(1.08); }
 .ai-launcher .fa { font-size: 16px; }
@@ -52,7 +52,7 @@
   flex-direction: column;
   background: var(--bg-alt);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 0;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
   overflow: hidden;
 }
@@ -104,7 +104,7 @@
 .ai-msg {
   max-width: 88%;
   padding: 9px 12px;
-  border-radius: 12px;
+  border-radius: 0;
   font-size: 14px;
   line-height: 1.5;
   white-space: pre-wrap;
@@ -121,7 +121,7 @@
   font-family: var(--mono);
   font-size: 12px;
   padding: 5px 10px;
-  border-radius: 99px;
+  border-radius: 0;
   border: 1px solid var(--border);
   background: transparent;
   color: var(--fg);
