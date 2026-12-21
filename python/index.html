@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Code Isles: learn Python</title>
-<meta name="claude:search" content="A game-like website for learning Python from zero. The player sails a map of twelve islands with Pip the snake; each island teaches one idea with a short lesson, a quiz and a coding challenge that runs real Python in the browser and is checked automatically. XP, ranks and badges are saved in the browser. Similar to a coding adventure or an interactive Python course.">
+<title>Code Park: learn Python</title>
+<meta name="claude:search" content="A game-like website for learning Python from zero. The player, Dashka, skates through twelve spots of a skatepark with Pip the snake; each spot teaches one idea with a short lesson, a quiz and a coding challenge that runs real Python in the browser and is checked automatically. Chef Salih cooks a prize for every cleared spot. XP, ranks and badges are saved in the browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;
---sea:light-dark(#0b6e7f,#06343d);--sea2:light-dark(#0a5f6e,#052a31);--foam:light-dark(#d9f3ef,#0f4a54);
+--sea:light-dark(#4a5961,#1f282d);--sea2:light-dark(#323e45,#151c20);--foam:light-dark(#e6eef0,#2a373e);
 --sand:light-dark(#f6d78b,#c9a95c);--card:light-dark(#fffaf0,#0f2b31);--ink:light-dark(#1d2a2e,#eaf4f2);--soft:light-dark(#56686d,#9fb8b6);
 --coral:#ff6b4a;--gold:#ffc23d;--leaf:#3fae6a;--line:light-dark(#ecdcb8,#22474e);--code:light-dark(#10282d,#061a1e);--codeink:#e6f6f2}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -93,7 +93,7 @@ main{max-width:1240px;margin:auto;padding:18px 16px 60px}
 .isle .n{font-size:13px;color:var(--soft);font-weight:800}
 .isle .t{font-family:"Lilita One";font-size:21px;line-height:1.1}
 .isle .c{font-size:14px;color:var(--soft)}
-.isle.locked{cursor:not-allowed;background:light-dark(#dfe9e6,#1a3a40)}.isle.locked>*{opacity:.6}
+.isle.locked{cursor:not-allowed;background:light-dark(#dfe5e7,#28343a)}.isle.locked>*{opacity:.6}
 .isle.cur{box-shadow:0 0 0 4px var(--gold),0 5px 0 rgb(0 0 0/.18);animation:bob 2.4s ease-in-out infinite}
 .isle .star{position:absolute;right:-8px;top:-8px;width:34px;height:34px}
 @keyframes bob{50%{transform:translateY(-5px)}}
@@ -168,10 +168,10 @@ footer{color:rgb(255 255 255/.75);text-align:center;font-size:14px;padding:10px 
 <body>
 <header>
  <div class="hud">
-  <button class="logo" id="home" aria-label="Back to the map"><svg viewBox="0 0 64 64" id="logoPip"></svg><span>Code Isles</span></button>
+  <button class="logo" id="home" aria-label="Back to the map"><svg viewBox="0 0 64 64" id="logoPip"></svg><span>Code Park</span></button>
   <div class="stats">
    <span class="engine" id="engine"><b></b><span id="engineTxt">Waking up Python…</span></span>
-   <span class="rank" id="rank">Hatchling</span>
+   <span class="rank" id="rank">Grom</span>
    <div class="xpbar" title="XP to next rank"><i id="xpfill" style="width:0"></i></div>
    <span class="xpnum" id="xpnum">0 XP</span>
   </div>
@@ -183,40 +183,40 @@ footer{color:rgb(255 255 255/.75);text-align:center;font-size:14px;padding:10px 
   <div class="welcome">
    <div class="hero">
     <svg viewBox="0 0 64 64" id="welcomePip" aria-hidden="true"></svg>
-    <h1>Welcome to Code Isles!</h1>
-    <p>Play as Dashka and learn Python from zero, sailing across twelve islands with Pip the snake. No experience needed, everything runs right here in your browser.</p>
+    <h1>Welcome to Code Park!</h1>
+    <p>Play as Dashka and learn Python from zero, skating through twelve spots of the park with Pip the snake. No experience needed, everything runs right here in your browser.</p>
    </div>
    <div class="steps">
-    <div class="step"><span class="num">1</span><b>Learn</b>Pip explains one Python idea on every island, with a small example you can run.</div>
+    <div class="step"><span class="num">1</span><b>Learn</b>Pip explains one Python idea at every spot, with a small example you can run.</div>
     <div class="step"><span class="num">2</span><b>Quiz</b>Answer a quick question to check you got it. Right on the first try earns bonus XP.</div>
-    <div class="step"><span class="num">3</span><b>Code</b>Write real Python to solve the challenge. Pip checks it and the next island opens.</div>
+    <div class="step"><span class="num">3</span><b>Code</b>Write real Python to solve the challenge. Pip checks it and the next spot opens.</div>
    </div>
    <div class="prize">
     <div class="cooks" aria-hidden="true"><svg viewBox="0 0 120 140" shape-rendering="crispEdges" data-who="salih"></svg><i class="dish">🍲</i><svg viewBox="0 0 120 140" shape-rendering="crispEdges" data-who="dashka"></svg></div>
     <div>
      <h2>What do you win?</h2>
-     <p>Every island Dashka clears, <b>Chef Salih</b> cooks a prize: matcha first, then a Ukrainian dish for each island. Collect XP, ranks and badges on the way. Beat the dragon on the last island and Dashka wins the grand prize: <b>Salih's borscht!</b></p>
+     <p>Every spot Dashka clears, <b>Chef Salih</b> cooks a prize: matcha first, then a Ukrainian dish for each spot. Collect XP, ranks and badges on the way. Land the Mega Ramp at the end and Dashka wins the grand prize: <b>Salih's borscht!</b></p>
      <div class="dishes" aria-hidden="true">🍵🥟🥞🥓🥔🥬🥯🥣🍗🥗🧀🍲</div>
     </div>
    </div>
-   <div class="gym heads"><svg viewBox="0 0 120 140" shape-rendering="crispEdges" aria-hidden="true" data-who="gym"></svg><div><b>A little heads-up 💛</b><p>If an island takes a while, Chef Salih might sneak off to the gym. No worries at all, take all the time you need! When you clear the island, just call him back and your prize will be waiting.</p></div></div>
-   <div class="go"><button class="btn" id="welcomeGo">Start your voyage →</button></div>
+   <div class="gym heads"><svg viewBox="0 0 120 140" shape-rendering="crispEdges" aria-hidden="true" data-who="gym"></svg><div><b>A little heads-up 💛</b><p>If a spot takes a while, Chef Salih might sneak off to the gym. No worries at all, take all the time you need! When you clear the spot, just call him back and your prize will be waiting.</p></div></div>
+   <div class="go"><button class="btn" id="welcomeGo">Drop in →</button></div>
   </div>
  </section>
 
  <section class="view" id="mapView">
   <div class="intro">
-   <h1>Sail the Code Isles</h1>
-   <p>Twelve islands, twelve Python powers. Read Pip's tip, answer the quiz, then write real Python to clear each island. Earn XP, rank up, and reach Dragon Peak.</p>
+   <h1>Skate Code Park</h1>
+   <p>Twelve spots, twelve Python tricks. Read Pip's tip, answer the quiz, then write real Python to clear each spot. Earn XP, rank up, and land the Mega Ramp.</p>
    <button class="linkbtn" id="howTo" style="color:#fff">How to play &amp; what you win</button>
   </div>
   <div class="mapwrap">
    <div class="trail" id="trail"></div>
    <aside class="side">
     <div class="panel">
-     <h2>Captain's log</h2>
+     <h2>Session log</h2>
      <div class="kv">
-      <div><div class="big" id="sIsles">0</div><span>islands cleared</span></div>
+      <div><div class="big" id="sIsles">0</div><span>spots cleared</span></div>
       <div><div class="big" id="sXp">0</div><span>total XP</span></div>
       <div><div class="big" id="sBadges">0</div><span>badges</span></div>
      </div>
@@ -229,7 +229,7 @@ footer{color:rgb(255 255 255/.75);text-align:center;font-size:14px;padding:10px 
     </div>
     <div class="panel">
      <div class="ktitle"><h2>Salih's kitchen</h2><div class="cooks sm" aria-hidden="true"><svg viewBox="0 0 120 140" shape-rendering="crispEdges" data-who="salih"></svg><svg viewBox="0 0 120 140" shape-rendering="crispEdges" data-who="dashka"></svg></div></div>
-     <p class="small" id="pantryTxt" style="margin-top:0">Clear an island and Salih cooks Dashka a prize.</p>
+     <p class="small" id="pantryTxt" style="margin-top:0">Clear a spot and Salih cooks Dashka a prize.</p>
      <div class="pantry" id="pantry"></div>
     </div>
     <div class="panel">
@@ -247,7 +247,7 @@ footer{color:rgb(255 255 255/.75);text-align:center;font-size:14px;padding:10px 
    <button class="btn ghost" id="back" style="color:#fff">← Map</button>
    <div><div class="sub" id="lNum"></div><h1 id="lTitle"></h1></div>
   </div>
-  <div class="gym" id="gymNote" hidden role="status"><svg viewBox="0 0 120 140" shape-rendering="crispEdges" aria-hidden="true" id="gymArt"></svg><div><b>Chef Salih went to the gym 💪</b><p>This island is taking a while, so Salih is lifting weights. Take your time! Clear the island, then call him back to cook Dashka's prize.</p></div></div>
+  <div class="gym" id="gymNote" hidden role="status"><svg viewBox="0 0 120 140" shape-rendering="crispEdges" aria-hidden="true" id="gymArt"></svg><div><b>Chef Salih went to the gym 💪</b><p>This spot is taking a while, so Salih is lifting weights. Take your time! Clear the spot, then call him back to cook Dashka's prize.</p></div></div>
   <div class="lgrid">
    <div>
     <div class="card" id="learnCard">
@@ -285,16 +285,16 @@ footer{color:rgb(255 255 255/.75);text-align:center;font-size:14px;padding:10px 
   </div>
  </section>
 </main>
-<footer>Code Isles runs real Python (Pyodide) right in your browser. Progress is saved on this device.</footer>
+<footer>Code Park runs real Python (Pyodide) right in your browser. Progress is saved on this device.</footer>
 
 <div class="modal" id="win" hidden role="dialog" aria-modal="true" aria-labelledby="winTitle">
  <div class="mbox">
   <svg viewBox="0 0 64 64" id="winPip"></svg>
-  <h2 id="winTitle">Island cleared!</h2>
+  <h2 id="winTitle">Spot cleared!</h2>
   <div class="gain" id="winXp"></div>
   <div class="meal" id="winMeal"></div>
   <p id="winText"></p>
-  <div class="row"><button class="btn ghost" id="winStay">Stay here</button><button class="btn" id="winNext">Next island →</button></div>
+  <div class="row"><button class="btn ghost" id="winStay">Stay here</button><button class="btn" id="winNext">Next spot →</button></div>
  </div>
 </div>
 <div class="modal" id="confirmReset" hidden role="dialog" aria-modal="true">
@@ -308,107 +308,107 @@ footer{color:rgb(255 255 255/.75);text-align:center;font-size:14px;padding:10px 
 {
 // ---------- content ----------
 const L = [
-{id:"print",isle:"Echo Beach",concept:"print()",color:"#ff6b4a",
- body:`<p>Ahoy! I'm Pip. Computers do <b>exactly</b> what you tell them, and Python is how we talk to them.</p><p><code>print()</code> shows something on the screen. Text goes inside quotes. Text in quotes is called a <b>string</b>. Numbers don't need quotes.</p>`,
- ex:`print("Ahoy, sailor!")\nprint(42)`,
+{id:"print",isle:"First Push",concept:"print()",color:"#ff6b4a",
+ body:`<p>Yo! I'm Pip. Computers do <b>exactly</b> what you tell them, and Python is how we talk to them.</p><p><code>print()</code> shows something on the screen. Text goes inside quotes. Text in quotes is called a <b>string</b>. Numbers don't need quotes.</p>`,
+ ex:`print("Drop in!")\nprint(42)`,
  quiz:{q:`Which line shows Hi on the screen?`,o:[`print(Hi)`,`print("Hi")`,`say("Hi")`],a:1,why:`Text needs quotes, and the command is print. Without quotes Python thinks Hi is a name it should know.`},
- task:`<p>Make the beach echo! Print exactly <code>Hello, Python!</code></p>`,
+ task:`<p>Push off and say hi to the park! Print exactly <code>Hello, Python!</code></p>`,
  start:`# Write your code below\n`,
  hint:`Type print, then brackets, then the text inside quotes: print("...")`,
  sol:`print("Hello, Python!")`,
  check:`assert "Hello, Python!" in output, "I don't see Hello, Python! yet. Check the spelling, the capitals, the comma and the !"`},
 
-{id:"vars",isle:"Variable Cove",concept:"variables",color:"#ffc23d",
- body:`<p>A <b>variable</b> is a labelled box that stores a value so you can use it later.</p><p><code>gold = 10</code> means "put 10 in the box called gold". Use the name without quotes to get the value back out. You can put a new value in the box any time.</p>`,
- ex:`captain = "Pip"\ngold = 10\nprint(captain)\nprint(gold)\ngold = gold + 5\nprint(gold)`,
- quiz:{q:`After x = 5 and then x = 8, what is x?`,o:[`5`,`8`,`13`],a:1,why:`The box keeps only the newest value. The 5 is replaced by 8.`},
- task:`<p>Name your ship. Make a variable <code>ship</code> holding the text <code>"Sea Snake"</code> and a variable <code>crew</code> holding the number <code>3</code>. Then print both.</p>`,
+{id:"vars",isle:"Locker Room",concept:"variables",color:"#ffc23d",
+ body:`<p>A <b>variable</b> is a labelled locker that stores a value so you can use it later.</p><p><code>score = 10</code> means "put 10 in the locker called score". Use the name without quotes to get the value back out. You can put a new value in the locker any time.</p>`,
+ ex:`skater = "Pip"\nscore = 10\nprint(skater)\nprint(score)\nscore = score + 5\nprint(score)`,
+ quiz:{q:`After x = 5 and then x = 8, what is x?`,o:[`5`,`8`,`13`],a:1,why:`The locker keeps only the newest value. The 5 is replaced by 8.`},
+ task:`<p>Set up your board. Make a variable <code>deck</code> holding the text <code>"Night Rider"</code> and a variable <code>wheels</code> holding the number <code>4</code>. Then print both.</p>`,
  start:`# Make the two variables, then print them\n`,
- hint:`ship = "Sea Snake" (with quotes, it's text) and crew = 3 (no quotes, it's a number). Then print(ship) and print(crew).`,
- sol:`ship = "Sea Snake"\ncrew = 3\nprint(ship)\nprint(crew)`,
- check:`assert "ship" in ns, "Make a variable named ship."
-assert ns["ship"] == "Sea Snake", 'ship should hold the text "Sea Snake" (capital S twice).'
-assert "crew" in ns, "Make a variable named crew."
-assert ns["crew"] == 3 and not isinstance(ns["crew"], str), "crew should hold the number 3, without quotes."
-assert "Sea Snake" in output and "3" in output, "Now print both variables."`},
+ hint:`deck = "Night Rider" (with quotes, it's text) and wheels = 4 (no quotes, it's a number). Then print(deck) and print(wheels).`,
+ sol:`deck = "Night Rider"\nwheels = 4\nprint(deck)\nprint(wheels)`,
+ check:`assert "deck" in ns, "Make a variable named deck."
+assert ns["deck"] == "Night Rider", 'deck should hold the text "Night Rider" (capital N and R).'
+assert "wheels" in ns, "Make a variable named wheels."
+assert ns["wheels"] == 4 and not isinstance(ns["wheels"], str), "wheels should hold the number 4, without quotes."
+assert "Night Rider" in output and "4" in output, "Now print both variables."`},
 
-{id:"math",isle:"Number Reef",concept:"math",color:"#4fc3f7",
+{id:"math",isle:"Stair Set",concept:"math",color:"#4fc3f7",
  body:`<p>Python is a great calculator. <code>+ - * /</code> work like you'd expect.</p><p>Two handy extras: <code>//</code> divides and drops the leftover (whole number), and <code>%</code> gives just the leftover. <code>**</code> means "to the power of".</p>`,
  ex:`print(7 + 3)\nprint(7 / 2)\nprint(7 // 2)\nprint(7 % 2)\nprint(2 ** 5)`,
  quiz:{q:`What does print(17 // 5) show?`,o:[`3.4`,`3`,`2`],a:1,why:`5 fits into 17 three whole times. // throws the leftover away.`},
- task:`<p>A chest holds <b>37 coins</b> to split between <b>4 pirates</b>. Store how many whole coins each pirate gets in <code>each</code>, and the coins left over in <code>left</code>. Print both.</p>`,
- start:`coins = 37\npirates = 4\n\n# each = ?\n# left = ?\n`,
- hint:`each = coins // pirates and left = coins % pirates`,
- sol:`coins = 37\npirates = 4\neach = coins // pirates\nleft = coins % pirates\nprint(each)\nprint(left)`,
+ task:`<p>A sponsor box holds <b>37 stickers</b> to split between <b>4 skaters</b>. Store how many whole stickers each skater gets in <code>each</code>, and the stickers left over in <code>left</code>. Print both.</p>`,
+ start:`stickers = 37\nskaters = 4\n\n# each = ?\n# left = ?\n`,
+ hint:`each = stickers // skaters and left = stickers % skaters`,
+ sol:`stickers = 37\nskaters = 4\neach = stickers // skaters\nleft = stickers % skaters\nprint(each)\nprint(left)`,
  check:`assert "each" in ns and "left" in ns, "Make both variables: each and left."
 assert ns["each"] == 9, "each should be 9. Try the // operator."
 assert ns["left"] == 1, "left should be 1. Try the % operator."
 assert "9" in lines and "1" in lines, "Print each and left, one per line."`},
 
-{id:"str",isle:"String Falls",concept:"strings",color:"#ba68c8",
+{id:"str",isle:"Rail Alley",concept:"strings",color:"#ba68c8",
  body:`<p>Strings are text. You can glue them with <code>+</code>, count letters with <code>len()</code>, and shout with <code>.upper()</code>.</p><p>The neatest trick is the <b>f-string</b>: put <code>f</code> before the quotes and drop variables in with curly brackets <code>{ }</code>.</p>`,
  ex:`name = "Pip"\nprint("Hi " + name)\nprint(len(name))\nprint(name.upper())\nprint(f"{name} has {len(name)} letters")`,
  quiz:{q:`What does len("snake") give?`,o:[`4`,`5`,`"snake"`],a:1,why:`s-n-a-k-e is five letters, so len gives 5.`},
- task:`<p>Print the island name in CAPITALS. Then, on the next line, use an f-string to print <code>Length: 12</code> where 12 comes from <code>len(island)</code>.</p>`,
- start:`island = "string falls"\n`,
- hint:`print(island.upper()) then print(f"Length: {len(island)}")`,
- sol:`island = "string falls"\nprint(island.upper())\nprint(f"Length: {len(island)}")`,
- check:`assert "STRING FALLS" in output, "First print the island in capitals with .upper()."
-assert "Length: 12" in output, "Then print Length: 12. Use an f-string with len(island)."
-assert "len(" in code, "Let Python count the letters with len(island) instead of typing 12."`},
+ task:`<p>Print the spot name in CAPITALS. Then, on the next line, use an f-string to print <code>Length: 10</code> where 10 comes from <code>len(spot)</code>.</p>`,
+ start:`spot = "rail alley"\n`,
+ hint:`print(spot.upper()) then print(f"Length: {len(spot)}")`,
+ sol:`spot = "rail alley"\nprint(spot.upper())\nprint(f"Length: {len(spot)}")`,
+ check:`assert "RAIL ALLEY" in output, "First print the spot in capitals with .upper()."
+assert "Length: 10" in output, "Then print Length: 10. Use an f-string with len(spot)."
+assert "len(" in code, "Let Python count the letters with len(spot) instead of typing 10."`},
 
-{id:"if",isle:"Logic Lagoon",concept:"if / else",color:"#26a69a",
+{id:"if",isle:"Split Plaza",concept:"if / else",color:"#26a69a",
  body:`<p>Programs make choices with <code>if</code>. Python checks a question that is <code>True</code> or <code>False</code>.</p><p>Compare with <code>==</code> (equal), <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>. End the if line with a colon <code>:</code> and push the next lines in by 4 spaces. That push is called <b>indentation</b>.</p>`,
- ex:`wind = 30\nif wind > 50:\n    print("Stay in port!")\nelif wind > 20:\n    print("Sail carefully.")\nelse:\n    print("Smooth sailing!")`,
+ ex:`speed = 30\nif speed > 50:\n    print("Too fast, bail!")\nelif speed > 20:\n    print("Nice line.")\nelse:\n    print("Push harder!")`,
  quiz:{q:`What is 5 > 3?`,o:[`True`,`False`,`"5"`],a:0,why:`5 is bigger than 3, so the question is True.`},
- task:`<p>You have <code>gold = 120</code>. If gold is at least 100, print <code>Buy the boat!</code>, otherwise print <code>Keep sailing.</code></p>`,
- start:`gold = 120\n`,
- hint:`if gold >= 100:\n    print(...)\nelse:\n    print(...)`,
- sol:`gold = 120\nif gold >= 100:\n    print("Buy the boat!")\nelse:\n    print("Keep sailing.")`,
+ task:`<p>You have <code>points = 120</code>. If points is at least 100, print <code>New deck unlocked!</code>, otherwise print <code>Keep skating.</code></p>`,
+ start:`points = 120\n`,
+ hint:`if points >= 100:\n    print(...)\nelse:\n    print(...)`,
+ sol:`points = 120\nif points >= 100:\n    print("New deck unlocked!")\nelse:\n    print("Keep skating.")`,
  check:`assert "if" in code and "else" in code, "Use both if and else."
-assert "Buy the boat!" in output, "With 120 gold you should see Buy the boat!"
-assert "Keep sailing." not in output, "Only one message should print. Is your else lined up under the if?"`},
+assert "New deck unlocked!" in output, "With 120 points you should see New deck unlocked!"
+assert "Keep skating." not in output, "Only one message should print. Is your else lined up under the if?"`},
 
-{id:"list",isle:"List Harbor",concept:"lists",color:"#8d6e63",
- body:`<p>A <b>list</b> keeps many values in order, inside square brackets: <code>["map", "rope"]</code>.</p><p>Each item has a position number, starting at <b>0</b>. So <code>bag[0]</code> is the first item. Add to the end with <code>.append()</code> and count items with <code>len()</code>.</p>`,
- ex:`fish = ["cod", "eel"]\nfish.append("tuna")\nprint(fish)\nprint(fish[0])\nprint(len(fish))`,
- quiz:{q:`items = ["map", "rope", "lamp"]. What is items[1]?`,o:[`"map"`,`"rope"`,`"lamp"`],a:1,why:`Counting starts at 0, so position 1 is the second item: "rope".`},
- task:`<p>Pack for the trip. Add <code>"compass"</code> to the end of <code>bag</code> with append. Then print the whole bag and then the first item.</p>`,
- start:`bag = ["map", "rope"]\n`,
- hint:`bag.append("compass"), then print(bag) and print(bag[0])`,
- sol:`bag = ["map", "rope"]\nbag.append("compass")\nprint(bag)\nprint(bag[0])`,
- check:`assert ".append(" in code, "Use bag.append(...) to add the compass."
-assert ns.get("bag") == ["map", "rope", "compass"], "bag should be ['map', 'rope', 'compass']."
-assert "compass" in output, "Print the whole bag."
-assert "map" in lines, "Then print the first item with bag[0]."`},
+{id:"list",isle:"Ledge Row",concept:"lists",color:"#8d6e63",
+ body:`<p>A <b>list</b> keeps many values in order, inside square brackets: <code>["helmet", "pads"]</code>.</p><p>Each item has a position number, starting at <b>0</b>. So <code>gear[0]</code> is the first item. Add to the end with <code>.append()</code> and count items with <code>len()</code>.</p>`,
+ ex:`tricks = ["ollie", "shuvit"]\ntricks.append("kickflip")\nprint(tricks)\nprint(tricks[0])\nprint(len(tricks))`,
+ quiz:{q:`items = ["helmet", "pads", "wax"]. What is items[1]?`,o:[`"helmet"`,`"pads"`,`"wax"`],a:1,why:`Counting starts at 0, so position 1 is the second item: "pads".`},
+ task:`<p>Pack your bag for the ledges. Add <code>"wax"</code> to the end of <code>gear</code> with append. Then print the whole list and then the first item.</p>`,
+ start:`gear = ["helmet", "pads"]\n`,
+ hint:`gear.append("wax"), then print(gear) and print(gear[0])`,
+ sol:`gear = ["helmet", "pads"]\ngear.append("wax")\nprint(gear)\nprint(gear[0])`,
+ check:`assert ".append(" in code, "Use gear.append(...) to add the wax."
+assert ns.get("gear") == ["helmet", "pads", "wax"], "gear should be ['helmet', 'pads', 'wax']."
+assert "wax" in output, "Print the whole gear list."
+assert "helmet" in lines, "Then print the first item with gear[0]."`},
 
-{id:"for",isle:"Loop Lighthouse",concept:"for loops",color:"#ef5350",
+{id:"for",isle:"Loop Bowl",concept:"for loops",color:"#ef5350",
  body:`<p>A <code>for</code> loop repeats code once for each item. It saves you writing the same line again and again.</p><p><code>range(5)</code> gives 0, 1, 2, 3, 4. <code>range(1, 4)</code> gives 1, 2, 3: it stops <b>before</b> the last number.</p>`,
- ex:`for fish in ["cod", "eel"]:\n    print("Caught a", fish)\n\nfor i in range(3):\n    print("Flash", i)`,
+ ex:`for trick in ["ollie", "shuvit"]:\n    print("Landed a", trick)\n\nfor i in range(3):\n    print("Lap", i)`,
  quiz:{q:`What numbers does range(4) give?`,o:[`1 2 3 4`,`0 1 2 3`,`0 1 2 3 4`],a:1,why:`range starts at 0 and stops before 4.`},
- task:`<p>Light the lamp five times. Use a <code>for</code> loop to print the numbers <b>1 to 5</b>, each on its own line.</p>`,
+ task:`<p>Carve five laps around the bowl. Use a <code>for</code> loop to print the numbers <b>1 to 5</b>, each on its own line.</p>`,
  start:`# Use a for loop\n`,
  hint:`for n in range(1, 6):\n    print(n)`,
  sol:`for n in range(1, 6):\n    print(n)`,
  check:`assert "for" in code, "Use a for loop."
 assert lines == ["1", "2", "3", "4", "5"], "Print exactly 1, 2, 3, 4, 5, one per line. range(1, 6) helps."`},
 
-{id:"while",isle:"The Whirlpool",concept:"while loops",color:"#5c6bc0",
- body:`<p>A <code>while</code> loop keeps going <b>as long as</b> its question is True.</p><p>Careful: something inside the loop must change, or it spins forever. If that happens here, Pip stops it for you.</p>`,
- ex:`fuel = 3\nwhile fuel > 0:\n    print("Engine on, fuel", fuel)\n    fuel = fuel - 1\nprint("Out of fuel!")`,
+{id:"while",isle:"Mini Ramp",concept:"while loops",color:"#5c6bc0",
+ body:`<p>A <code>while</code> loop keeps going <b>as long as</b> its question is True, like riding back and forth on a mini ramp.</p><p>Careful: something inside the loop must change, or it rolls forever. If that happens here, Pip stops it for you.</p>`,
+ ex:`energy = 3\nwhile energy > 0:\n    print("Back and forth, energy", energy)\n    energy = energy - 1\nprint("Time for a break!")`,
  quiz:{q:`What stops a while loop from running forever?`,o:[`A comment`,`Changing the value it checks`,`Adding print()`],a:1,why:`The loop checks its question each time. If nothing changes, the answer never becomes False.`},
- task:`<p>Escape the whirlpool! Start with <code>depth = 50</code>. While depth is above 0, print the depth and then take 15 away. After the loop, print <code>Escaped!</code></p>`,
- start:`depth = 50\n`,
- hint:`while depth > 0:\n    print(depth)\n    depth = depth - 15\nprint("Escaped!")`,
- sol:`depth = 50\nwhile depth > 0:\n    print(depth)\n    depth = depth - 15\nprint("Escaped!")`,
+ task:`<p>Roll to a stop. Start with <code>speed = 50</code>. While speed is above 0, print the speed and then take 15 away. After the loop, print <code>Stopped!</code></p>`,
+ start:`speed = 50\n`,
+ hint:`while speed > 0:\n    print(speed)\n    speed = speed - 15\nprint("Stopped!")`,
+ sol:`speed = 50\nwhile speed > 0:\n    print(speed)\n    speed = speed - 15\nprint("Stopped!")`,
  check:`assert "while" in code, "Use a while loop."
-assert lines == ["50", "35", "20", "5", "Escaped!"], "You should see 50, 35, 20, 5 and then Escaped!"`},
+assert lines == ["50", "35", "20", "5", "Stopped!"], "You should see 50, 35, 20, 5 and then Stopped!"`},
 
-{id:"func",isle:"Function Forge",concept:"functions",color:"#ff8a65",
- body:`<p>A <b>function</b> is a recipe with a name. Make one with <code>def</code>, then use it as often as you like.</p><p>Values you hand in are <b>parameters</b>. <code>return</code> hands a result back. Returning is different from printing: return gives the value to your code, print only shows it.</p>`,
- ex:`def greet(name):\n    return "Ahoy, " + name + "!"\n\nprint(greet("Pip"))\nprint(greet("Mo"))`,
+{id:"func",isle:"Trick Lab",concept:"functions",color:"#ff8a65",
+ body:`<p>A <b>function</b> is a trick with a name. Make one with <code>def</code>, then use it as often as you like.</p><p>Values you hand in are <b>parameters</b>. <code>return</code> hands a result back. Returning is different from printing: return gives the value to your code, print only shows it.</p>`,
+ ex:`def greet(name):\n    return "Yo, " + name + "!"\n\nprint(greet("Pip"))\nprint(greet("Mo"))`,
  quiz:{q:`Which word sends a value back out of a function?`,o:[`print`,`return`,`def`],a:1,why:`return hands the value back to whoever called the function.`},
- task:`<p>Forge a tool. Write a function <code>double(n)</code> that <b>returns</b> n times 2. Try it with a print.</p>`,
+ task:`<p>Invent a score booster. Write a function <code>double(n)</code> that <b>returns</b> n times 2. Try it with a print.</p>`,
  start:`def double(n):\n    # your code here\n    pass\n\nprint(double(4))\n`,
  hint:`Replace pass with: return n * 2`,
  sol:`def double(n):\n    return n * 2\n\nprint(double(4))`,
@@ -416,57 +416,57 @@ assert lines == ["50", "35", "20", "5", "Escaped!"], "You should see 50, 35, 20,
 assert ns["double"](4) == 8, "double(4) should return 8. Use return, not just print."
 assert ns["double"](-3) == -6 and ns["double"](0) == 0, "It should work for any number, like -3 and 0."`},
 
-{id:"dict",isle:"Dictionary Docks",concept:"dictionaries",color:"#9ccc65",
- body:`<p>A <b>dictionary</b> stores pairs: a <b>key</b> and its <b>value</b>, like a word and its meaning. Curly brackets hold them: <code>{"fish": 3}</code>.</p><p>Look up with <code>prices["fish"]</code>, and add or change with <code>prices["lamp"] = 8</code>.</p>`,
+{id:"dict",isle:"Skate Shop",concept:"dictionaries",color:"#9ccc65",
+ body:`<p>A <b>dictionary</b> stores pairs: a <b>key</b> and its <b>value</b>, like a word and its meaning. Curly brackets hold them: <code>{"wax": 3}</code>.</p><p>Look up with <code>prices["wax"]</code>, and add or change with <code>prices["wheels"] = 8</code>.</p>`,
  ex:`ages = {"Pip": 7, "Mo": 9}\nprint(ages["Mo"])\nages["Zed"] = 4\nprint(ages)`,
  quiz:{q:`d = {"a": 1, "b": 2}. What is d["b"]?`,o:[`1`,`2`,`"b"`],a:1,why:`The key "b" points to the value 2.`},
- task:`<p>Run the dock shop. Make a dictionary <code>prices</code> with <code>"fish": 3</code> and <code>"rope": 5</code>. Then add <code>"lamp": 8</code> and print the price of rope.</p>`,
+ task:`<p>Run the skate shop. Make a dictionary <code>prices</code> with <code>"wax": 3</code> and <code>"tape": 5</code>. Then add <code>"wheels": 8</code> and print the price of tape.</p>`,
  start:`# prices = ...\n`,
- hint:`prices = {"fish": 3, "rope": 5}, then prices["lamp"] = 8, then print(prices["rope"])`,
- sol:`prices = {"fish": 3, "rope": 5}\nprices["lamp"] = 8\nprint(prices["rope"])`,
+ hint:`prices = {"wax": 3, "tape": 5}, then prices["wheels"] = 8, then print(prices["tape"])`,
+ sol:`prices = {"wax": 3, "tape": 5}\nprices["wheels"] = 8\nprint(prices["tape"])`,
  check:`assert isinstance(ns.get("prices"), dict), "Make a dictionary named prices with curly brackets."
-assert ns["prices"] == {"fish": 3, "rope": 5, "lamp": 8}, "prices should end up with fish: 3, rope: 5 and lamp: 8."
-assert "5" in lines, "Print the price of rope: prices[\\"rope\\"]."`},
+assert ns["prices"] == {"wax": 3, "tape": 5, "wheels": 8}, "prices should end up with wax: 3, tape: 5 and wheels: 8."
+assert "5" in lines, "Print the price of tape: prices[\\"tape\\"]."`},
 
-{id:"bugs",isle:"Bug Cave",concept:"fixing errors",color:"#78909c",
- body:`<p>Every coder meets errors. They're clues, not failures. Read the <b>last line</b> of the error: it says the line number and what went wrong.</p><p><b>SyntaxError</b>: something's missing, like a <code>:</code> or a quote. <b>NameError</b>: a name Python doesn't know. <b>TypeError</b>: mixing types, like text + number.</p>`,
+{id:"bugs",isle:"Pothole Street",concept:"fixing errors",color:"#78909c",
+ body:`<p>Every coder hits a few potholes. Errors are clues, not failures. Read the <b>last line</b> of the error: it says the line number and what went wrong.</p><p><b>SyntaxError</b>: something's missing, like a <code>:</code> or a quote. <b>NameError</b>: a name Python doesn't know. <b>TypeError</b>: mixing types, like text + number.</p>`,
  ex:`age = 7\n# print("Age: " + age)   <- TypeError\nprint("Age: " + str(age))\nprint(f"Age: {age}")`,
- quiz:{q:`print("Coins: " + 5) causes which error?`,o:[`SyntaxError`,`NameError`,`TypeError`],a:2,why:`You can't add text and a number. Turn the number into text with str(5), or use an f-string.`},
- task:`<p>This code has <b>two bugs</b>. Press Run, read the errors, and fix them so it prints <code>You have 10 coins</code> and then <code>Rich!</code></p>`,
- start:`coins = 10\nprint("You have " + coins + " coins")\nif coins > 5\n    print("Rich!")\n`,
- hint:`The if line is missing its colon. And coins is a number: wrap it in str(coins) or use an f-string.`,
- sol:`coins = 10\nprint("You have " + str(coins) + " coins")\nif coins > 5:\n    print("Rich!")`,
- check:`assert "You have 10 coins" in output, "The first line should print: You have 10 coins"
-assert "Rich!" in output, "Then Rich! should print."`},
+ quiz:{q:`print("Points: " + 5) causes which error?`,o:[`SyntaxError`,`NameError`,`TypeError`],a:2,why:`You can't add text and a number. Turn the number into text with str(5), or use an f-string.`},
+ task:`<p>This code has <b>two bugs</b>. Press Run, read the errors, and fix them so it prints <code>You have 10 points</code> and then <code>Rad!</code></p>`,
+ start:`points = 10\nprint("You have " + points + " points")\nif points > 5\n    print("Rad!")\n`,
+ hint:`The if line is missing its colon. And points is a number: wrap it in str(points) or use an f-string.`,
+ sol:`points = 10\nprint("You have " + str(points) + " points")\nif points > 5:\n    print("Rad!")`,
+ check:`assert "You have 10 points" in output, "The first line should print: You have 10 points"
+assert "Rad!" in output, "Then Rad! should print."`},
 
-{id:"boss",isle:"Dragon Peak",concept:"boss battle",color:"#d81b60",boss:true,
- body:`<p>The dragon only speaks to those who mix all their powers: <b>functions</b>, <b>if/elif/else</b>, <b>loops</b> and the <b>%</b> leftover trick.</p><p>A number is a multiple of 3 when <code>n % 3 == 0</code>. Check the "both" case first!</p>`,
+{id:"boss",isle:"Mega Ramp",concept:"boss level",color:"#d81b60",boss:true,
+ body:`<p>The Mega Ramp only lets you drop in when you mix all your powers: <b>functions</b>, <b>if/elif/else</b>, <b>loops</b> and the <b>%</b> leftover trick.</p><p>A number is a multiple of 3 when <code>n % 3 == 0</code>. Check the "both" case first!</p>`,
  ex:`for n in range(1, 7):\n    if n % 2 == 0:\n        print(n, "is even")\n    else:\n        print(n, "is odd")`,
  quiz:{q:`Which is True when n is a multiple of 5?`,o:[`n / 5 == 0`,`n % 5 == 0`,`n // 5 == 5`],a:1,why:`% gives the leftover. No leftover means it divides evenly.`},
- task:`<p>Write <code>dragon(n)</code> that returns:</p><ul><li><code>"Storm"</code> if n is a multiple of both 3 and 5</li><li><code>"Fire"</code> if n is a multiple of 3</li><li><code>"Ice"</code> if n is a multiple of 5</li><li>otherwise the number as text, <code>str(n)</code></li></ul><p>Then loop from 1 to 15 and print <code>dragon(n)</code> for each.</p>`,
- start:`def dragon(n):\n    # your code here\n    return str(n)\n\nfor n in range(1, 16):\n    print(dragon(n))\n`,
- hint:`Inside dragon: if n % 15 == 0: return "Storm", then elif n % 3 == 0: return "Fire", then elif n % 5 == 0: return "Ice", else return str(n).`,
- sol:`def dragon(n):\n    if n % 15 == 0:\n        return "Storm"\n    elif n % 3 == 0:\n        return "Fire"\n    elif n % 5 == 0:\n        return "Ice"\n    else:\n        return str(n)\n\nfor n in range(1, 16):\n    print(dragon(n))`,
- check:`d = ns.get("dragon")
-assert callable(d), "Make a function named dragon."
-for n, want in [(1,"1"),(3,"Fire"),(5,"Ice"),(9,"Fire"),(10,"Ice"),(15,"Storm"),(30,"Storm"),(7,"7")]:
+ task:`<p>Write <code>combo(n)</code> that returns:</p><ul><li><code>"Tre Flip"</code> if n is a multiple of both 3 and 5</li><li><code>"Kickflip"</code> if n is a multiple of 3</li><li><code>"Ollie"</code> if n is a multiple of 5</li><li>otherwise the number as text, <code>str(n)</code></li></ul><p>Then loop from 1 to 15 and print <code>combo(n)</code> for each.</p>`,
+ start:`def combo(n):\n    # your code here\n    return str(n)\n\nfor n in range(1, 16):\n    print(combo(n))\n`,
+ hint:`Inside combo: if n % 15 == 0: return "Tre Flip", then elif n % 3 == 0: return "Kickflip", then elif n % 5 == 0: return "Ollie", else return str(n).`,
+ sol:`def combo(n):\n    if n % 15 == 0:\n        return "Tre Flip"\n    elif n % 3 == 0:\n        return "Kickflip"\n    elif n % 5 == 0:\n        return "Ollie"\n    else:\n        return str(n)\n\nfor n in range(1, 16):\n    print(combo(n))`,
+ check:`d = ns.get("combo")
+assert callable(d), "Make a function named combo."
+for n, want in [(1,"1"),(3,"Kickflip"),(5,"Ollie"),(9,"Kickflip"),(10,"Ollie"),(15,"Tre Flip"),(30,"Tre Flip"),(7,"7")]:
     got = d(n)
-    assert got == want, f"dragon({n}) returned {got!r} but should return {want!r}."
-assert len(lines) == 15, "Print dragon(n) for every n from 1 to 15."`}
+    assert got == want, f"combo({n}) returned {got!r} but should return {want!r}."
+assert len(lines) == 15, "Print combo(n) for every n from 1 to 15."`}
 ];
 
-const RANKS=[[0,"Hatchling"],[100,"Deckhand"],[250,"Navigator"],[420,"Captain"],[600,"Code Wizard"],[800,"Dragon Tamer"]];
+const RANKS=[[0,"Grom"],[100,"Rookie"],[250,"Shredder"],[420,"Ripper"],[600,"Code Wizard"],[800,"Pro Skater"]];
 const BADGES=[
  {id:"first",name:"First Words",col:"#ff6b4a",test:s=>s.done.print},
  {id:"loops",name:"Loop Master",col:"#5c6bc0",test:s=>s.done.for&&s.done.while},
  {id:"bug",name:"Bug Hunter",col:"#78909c",test:s=>s.done.bugs},
  {id:"sharp",name:"Sharp Mind",col:"#26a69a",test:s=>Object.values(s.quiz).filter(v=>v==="first").length>=6},
  {id:"solo",name:"No Hints",col:"#ffc23d",test:s=>L.filter(l=>s.done[l.id]&&s.bonus[l.id]).length>=5},
- {id:"dragon",name:"Dragon Tamer",col:"#d81b60",test:s=>s.done.boss}
+ {id:"dragon",name:"Mega Ramp",col:"#d81b60",test:s=>s.done.boss}
 ];
 
 const FOOD={
- print:["🍵","Matcha","A calm cup of green tea to start the voyage."],
+ print:["🍵","Matcha","A calm cup of green tea before the first push."],
  vars:["🥟","Varenyky","Little dumplings, each one holding a filling, just like a variable."],
  math:["🥞","Mlyntsi","Thin pancakes, sliced into fair shares."],
  str:["🥓","Salo","Thin slices on black bread with garlic."],
@@ -488,8 +488,8 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
 
 // ---------- art ----------
-const pip=(c="#3fae6a")=>`<path d="M8 50c6-10 18-4 22-12s-6-16 4-22c6-4 16-2 20 6" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round"/><path d="M8 50c6-10 18-4 22-12s-6-16 4-22c6-4 16-2 20 6" fill="none" stroke="#ffe58a" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/><circle cx="52" cy="20" r="10" fill="${c}"/><circle cx="55" cy="17" r="3.4" fill="#fff"/><circle cx="56" cy="17" r="1.8" fill="#123"/><path d="M60 24q4 1 3 4" stroke="#ff6b4a" stroke-width="2" fill="none" stroke-linecap="round"/>`;
-const island=(col,locked,boss)=>`<svg viewBox="0 0 80 72" aria-hidden="true"><ellipse cx="40" cy="60" rx="36" ry="9" fill="#7fd3e0" opacity=".55"/><ellipse cx="40" cy="55" rx="31" ry="11" fill="#f6d78b"/><ellipse cx="38" cy="50" rx="21" ry="8" fill="${locked?'#9aa7a3':'#58b86f'}"/>${boss?`<path d="M22 50 36 18 46 34 52 26 62 50Z" fill="${locked?'#8a8f8f':'#6d4c41'}"/><path d="M33 25 36 18 40 25Z" fill="#fff"/>`:`<path d="M44 50q-2-18 4-28" stroke="#8d6e63" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M48 22q-12-6-20 2q10-2 20-2zm0 0q10-8 20-2q-10 0-20 2zm0 0q-4 10-12 12q8-8 12-12zm0 0q8 4 10 14q-6-8-10-14z" fill="${locked?'#7d8b87':'#2e8b57'}"/>`}<path d="M24 46V28" stroke="#444" stroke-width="2"/><path d="M24 28h12l-4 4 4 4H24z" fill="${locked?'#bbb':col}"/>${locked?`<g transform="translate(30 30)"><rect x="0" y="8" width="20" height="16" rx="3" fill="#455a64"/><path d="M4 8V5a6 6 0 0 1 12 0v3" stroke="#455a64" stroke-width="3" fill="none"/></g>`:''}</svg>`;
+const pip=(c="#3fae6a")=>`<path d="M8 50c6-10 18-4 22-12s-6-16 4-22c6-4 16-2 20 6" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round"/><path d="M8 50c6-10 18-4 22-12s-6-16 4-22c6-4 16-2 20 6" fill="none" stroke="#ffe58a" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/><circle cx="52" cy="20" r="10" fill="${c}"/><circle cx="55" cy="17" r="3.4" fill="#fff"/><circle cx="56" cy="17" r="1.8" fill="#123"/><path d="M60 24q4 1 3 4" stroke="#ff6b4a" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="4" y="55" width="46" height="4.5" rx="2.2" fill="#ffc23d"/><circle cx="12" cy="61.5" r="2.6" fill="#37474f"/><circle cx="42" cy="61.5" r="2.6" fill="#37474f"/>`;
+const island=(col,locked,boss)=>{const c=locked?'#9aa7a3':col;return `<svg viewBox="0 0 80 72" aria-hidden="true"><ellipse cx="40" cy="63" rx="36" ry="6" fill="#000" opacity=".18"/><rect x="4" y="54" width="72" height="8" rx="2" fill="${locked?'#a7b0b4':'#c5ccd0'}"/><path d="M4 56h72" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>${boss?`<path d="M6 54V12h7q0 38 30 42z" fill="${c}"/><path d="M74 54V12h-7q0 38-30 42z" fill="${c}"/><path d="M6 12h7M67 12h7" stroke="#455a64" stroke-width="3" stroke-linecap="round"/>`:`<path d="M6 54V22h6q0 28 30 32z" fill="${c}"/><path d="M6 22h6" stroke="#455a64" stroke-width="3" stroke-linecap="round"/><rect x="46" y="44" width="26" height="4" rx="2" fill="${locked?'#bbb':'#ffc23d'}"/><circle cx="51" cy="50" r="2.6" fill="#37474f"/><circle cx="67" cy="50" r="2.6" fill="#37474f"/>`}${locked?`<g transform="translate(30 26)"><rect x="0" y="8" width="20" height="16" rx="3" fill="#455a64"/><path d="M4 8V5a6 6 0 0 1 12 0v3" stroke="#455a64" stroke-width="3" fill="none"/></g>`:''}</svg>`};
 const star=`<svg class="star" viewBox="0 0 24 24" aria-label="cleared"><path d="M12 1.8l3 6.4 7 .8-5.2 4.8 1.4 6.9L12 17.3l-6.2 3.4 1.4-6.9L2 9l7-.8z" fill="#ffc23d" stroke="#b7791f" stroke-width="1"/></svg>`;
 const medal=c=>`<svg viewBox="0 0 54 54" aria-hidden="true"><path d="M17 2h8l4 16h-8zM37 2h-8l-4 16h8z" fill="#4fc3f7"/><circle cx="27" cy="34" r="16" fill="${c}"/><circle cx="27" cy="34" r="11" fill="none" stroke="#fff" stroke-width="2.5" opacity=".7"/><path d="M27 26l2.4 5 5.4.6-4 3.7 1.1 5.4-4.9-2.8-4.9 2.8 1.1-5.4-4-3.7 5.4-.6z" fill="#fff"/></svg>`;
 ["logoPip","guidePip","winPip","welcomePip"].forEach(i=>$(i).innerHTML=pip());
@@ -497,7 +497,7 @@ const salihArt="<rect x=\"39\" y=\"0\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4
 const salihGymArt="<rect x=\"39\" y=\"7\" width=\"7.2\" height=\"7.2\" fill=\"#2a1e18\"/><rect x=\"46\" y=\"7\" width=\"7.2\" height=\"7.2\" fill=\"#2a1e18\"/><rect x=\"53\" y=\"7\" width=\"7.2\" height=\"7.2\" fill=\"#2a1e18\"/><rect x=\"60\" y=\"7\" width=\"7.2\" height=\"7.2\" fill=\"#2a1e18\"/><rect x=\"67\" y=\"7\" width=\"7.2\" height=\"7.2\" fill=\"#2a1e18\"/><rect x=\"32\" y=\"14\" width=\"7.2\" height=\"7.2\" fill=\"#2a1e18\"/><rect x=\"39\" y=\"14\" width=\"7.2\" height=\"7.2\" fill=\"#2a1e18\"/><rect x=\"46\" y=\"14\" width=\"7.2\" height=\"7.2\" fill=\"#2a1e18\"/><rect x=\"53\" y=\"14\" width=\"7.2\" height=\"7.2\" fill=\"#2a1e18\"/><rect x=\"60\" y=\"14\" width=\"7.2\" height=\"7.2\" fill=\"#2a1e18\"/><rect x=\"67\" y=\"14\" width=\"7.2\" height=\"7.2\" fill=\"#2a1e18\"/><rect x=\"74\" y=\"14\" width=\"7.2\" height=\"7.2\" fill=\"#2a1e18\"/><rect x=\"32\" y=\"21\" width=\"7.2\" height=\"7.2\" fill=\"#e53935\"/><rect x=\"39\" y=\"21\" width=\"7.2\" height=\"7.2\" fill=\"#e53935\"/><rect x=\"46\" y=\"21\" width=\"7.2\" height=\"7.2\" fill=\"#e53935\"/><rect x=\"53\" y=\"21\" width=\"7.2\" height=\"7.2\" fill=\"#e53935\"/><rect x=\"60\" y=\"21\" width=\"7.2\" height=\"7.2\" fill=\"#e53935\"/><rect x=\"67\" y=\"21\" width=\"7.2\" height=\"7.2\" fill=\"#e53935\"/><rect x=\"74\" y=\"21\" width=\"7.2\" height=\"7.2\" fill=\"#e53935\"/><rect x=\"32\" y=\"28\" width=\"7.2\" height=\"7.2\" fill=\"#2a1e18\"/><rect x=\"39\" y=\"28\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"46\" y=\"28\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"53\" y=\"28\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"60\" y=\"28\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"67\" y=\"28\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"74\" y=\"28\" width=\"7.2\" height=\"7.2\" fill=\"#2a1e18\"/><rect x=\"32\" y=\"35\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"39\" y=\"35\" width=\"7.2\" height=\"7.2\" fill=\"#2a1e18\"/><rect x=\"46\" y=\"35\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"53\" y=\"35\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"60\" y=\"35\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"67\" y=\"35\" width=\"7.2\" height=\"7.2\" fill=\"#2a1e18\"/><rect x=\"74\" y=\"35\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"32\" y=\"42\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"39\" y=\"42\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"46\" y=\"42\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"53\" y=\"42\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"60\" y=\"42\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"67\" y=\"42\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"74\" y=\"42\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"32\" y=\"49\" width=\"7.2\" height=\"7.2\" fill=\"#b98a6c\"/><rect x=\"39\" y=\"49\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"46\" y=\"49\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"53\" y=\"49\" width=\"7.2\" height=\"7.2\" fill=\"#9c4a3c\"/><rect x=\"60\" y=\"49\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"67\" y=\"49\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"74\" y=\"49\" width=\"7.2\" height=\"7.2\" fill=\"#b98a6c\"/><rect x=\"39\" y=\"56\" width=\"7.2\" height=\"7.2\" fill=\"#b98a6c\"/><rect x=\"46\" y=\"56\" width=\"7.2\" height=\"7.2\" fill=\"#b98a6c\"/><rect x=\"53\" y=\"56\" width=\"7.2\" height=\"7.2\" fill=\"#b98a6c\"/><rect x=\"60\" y=\"56\" width=\"7.2\" height=\"7.2\" fill=\"#b98a6c\"/><rect x=\"67\" y=\"56\" width=\"7.2\" height=\"7.2\" fill=\"#b98a6c\"/><rect x=\"46\" y=\"63\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"53\" y=\"63\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"60\" y=\"63\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"11\" y=\"70\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"18\" y=\"70\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"25\" y=\"70\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"32\" y=\"70\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"39\" y=\"70\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"46\" y=\"70\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"53\" y=\"70\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"60\" y=\"70\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"67\" y=\"70\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"74\" y=\"70\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"81\" y=\"70\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"88\" y=\"70\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"95\" y=\"70\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"4\" y=\"77\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"11\" y=\"77\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"18\" y=\"77\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"25\" y=\"77\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"32\" y=\"77\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"39\" y=\"77\" width=\"7.2\" height=\"7.2\" fill=\"#c98f6b\"/><rect x=\"46\" y=\"77\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"53\" y=\"77\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"60\" y=\"77\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"67\" y=\"77\" width=\"7.2\" height=\"7.2\" fill=\"#c98f6b\"/><rect x=\"74\" y=\"77\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"81\" y=\"77\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"88\" y=\"77\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"95\" y=\"77\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"102\" y=\"77\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"4\" y=\"84\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"11\" y=\"84\" width=\"7.2\" height=\"7.2\" fill=\"#c98f6b\"/><rect x=\"18\" y=\"84\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"25\" y=\"84\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"32\" y=\"84\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"39\" y=\"84\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"46\" y=\"84\" width=\"7.2\" height=\"7.2\" fill=\"#c98f6b\"/><rect x=\"53\" y=\"84\" width=\"7.2\" height=\"7.2\" fill=\"#c98f6b\"/><rect x=\"60\" y=\"84\" width=\"7.2\" height=\"7.2\" fill=\"#c98f6b\"/><rect x=\"67\" y=\"84\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"74\" y=\"84\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"81\" y=\"84\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"88\" y=\"84\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"95\" y=\"84\" width=\"7.2\" height=\"7.2\" fill=\"#c98f6b\"/><rect x=\"102\" y=\"84\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"4\" y=\"91\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"11\" y=\"91\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"25\" y=\"91\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"32\" y=\"91\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"39\" y=\"91\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"46\" y=\"91\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"53\" y=\"91\" width=\"7.2\" height=\"7.2\" fill=\"#c98f6b\"/><rect x=\"60\" y=\"91\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"67\" y=\"91\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"74\" y=\"91\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"81\" y=\"91\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"95\" y=\"91\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"102\" y=\"91\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"4\" y=\"98\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"11\" y=\"98\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"25\" y=\"98\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"32\" y=\"98\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"39\" y=\"98\" width=\"7.2\" height=\"7.2\" fill=\"#c98f6b\"/><rect x=\"46\" y=\"98\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"53\" y=\"98\" width=\"7.2\" height=\"7.2\" fill=\"#c98f6b\"/><rect x=\"60\" y=\"98\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"67\" y=\"98\" width=\"7.2\" height=\"7.2\" fill=\"#c98f6b\"/><rect x=\"74\" y=\"98\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"81\" y=\"98\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"95\" y=\"98\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"102\" y=\"98\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"4\" y=\"105\" width=\"7.2\" height=\"7.2\" fill=\"#455a64\"/><rect x=\"11\" y=\"105\" width=\"7.2\" height=\"7.2\" fill=\"#455a64\"/><rect x=\"25\" y=\"105\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"32\" y=\"105\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"39\" y=\"105\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"46\" y=\"105\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"53\" y=\"105\" width=\"7.2\" height=\"7.2\" fill=\"#c98f6b\"/><rect x=\"60\" y=\"105\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"67\" y=\"105\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"74\" y=\"105\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"81\" y=\"105\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"95\" y=\"105\" width=\"7.2\" height=\"7.2\" fill=\"#455a64\"/><rect x=\"102\" y=\"105\" width=\"7.2\" height=\"7.2\" fill=\"#455a64\"/><rect x=\"4\" y=\"112\" width=\"7.2\" height=\"7.2\" fill=\"#455a64\"/><rect x=\"11\" y=\"112\" width=\"7.2\" height=\"7.2\" fill=\"#455a64\"/><rect x=\"25\" y=\"112\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"32\" y=\"112\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"39\" y=\"112\" width=\"7.2\" height=\"7.2\" fill=\"#c98f6b\"/><rect x=\"46\" y=\"112\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"53\" y=\"112\" width=\"7.2\" height=\"7.2\" fill=\"#c98f6b\"/><rect x=\"60\" y=\"112\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"67\" y=\"112\" width=\"7.2\" height=\"7.2\" fill=\"#c98f6b\"/><rect x=\"74\" y=\"112\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"81\" y=\"112\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"95\" y=\"112\" width=\"7.2\" height=\"7.2\" fill=\"#455a64\"/><rect x=\"102\" y=\"112\" width=\"7.2\" height=\"7.2\" fill=\"#455a64\"/><rect x=\"25\" y=\"119\" width=\"7.2\" height=\"7.2\" fill=\"#3949ab\"/><rect x=\"32\" y=\"119\" width=\"7.2\" height=\"7.2\" fill=\"#3949ab\"/><rect x=\"39\" y=\"119\" width=\"7.2\" height=\"7.2\" fill=\"#3949ab\"/><rect x=\"46\" y=\"119\" width=\"7.2\" height=\"7.2\" fill=\"#3949ab\"/><rect x=\"53\" y=\"119\" width=\"7.2\" height=\"7.2\" fill=\"#3949ab\"/><rect x=\"60\" y=\"119\" width=\"7.2\" height=\"7.2\" fill=\"#3949ab\"/><rect x=\"67\" y=\"119\" width=\"7.2\" height=\"7.2\" fill=\"#3949ab\"/><rect x=\"74\" y=\"119\" width=\"7.2\" height=\"7.2\" fill=\"#3949ab\"/><rect x=\"81\" y=\"119\" width=\"7.2\" height=\"7.2\" fill=\"#3949ab\"/><rect x=\"25\" y=\"126\" width=\"7.2\" height=\"7.2\" fill=\"#3949ab\"/><rect x=\"32\" y=\"126\" width=\"7.2\" height=\"7.2\" fill=\"#3949ab\"/><rect x=\"39\" y=\"126\" width=\"7.2\" height=\"7.2\" fill=\"#3949ab\"/><rect x=\"46\" y=\"126\" width=\"7.2\" height=\"7.2\" fill=\"#3949ab\"/><rect x=\"60\" y=\"126\" width=\"7.2\" height=\"7.2\" fill=\"#3949ab\"/><rect x=\"67\" y=\"126\" width=\"7.2\" height=\"7.2\" fill=\"#3949ab\"/><rect x=\"74\" y=\"126\" width=\"7.2\" height=\"7.2\" fill=\"#3949ab\"/><rect x=\"81\" y=\"126\" width=\"7.2\" height=\"7.2\" fill=\"#3949ab\"/><rect x=\"25\" y=\"133\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"32\" y=\"133\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"39\" y=\"133\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"67\" y=\"133\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"74\" y=\"133\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/><rect x=\"81\" y=\"133\" width=\"7.2\" height=\"7.2\" fill=\"#e8b48f\"/>";
 const dashkaArt="<rect x=\"32\" y=\"0\" width=\"7.2\" height=\"7.2\" fill=\"#c0392b\"/><rect x=\"39\" y=\"0\" width=\"7.2\" height=\"7.2\" fill=\"#e9c46a\"/><rect x=\"46\" y=\"0\" width=\"7.2\" height=\"7.2\" fill=\"#7fa8d1\"/><rect x=\"53\" y=\"0\" width=\"7.2\" height=\"7.2\" fill=\"#e9c46a\"/><rect x=\"60\" y=\"0\" width=\"7.2\" height=\"7.2\" fill=\"#c0392b\"/><rect x=\"32\" y=\"7\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"39\" y=\"7\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"46\" y=\"7\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"53\" y=\"7\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"60\" y=\"7\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"25\" y=\"14\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"32\" y=\"14\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"39\" y=\"14\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"46\" y=\"14\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"53\" y=\"14\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"60\" y=\"14\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"67\" y=\"14\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"74\" y=\"14\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"25\" y=\"21\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"32\" y=\"21\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"39\" y=\"21\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"46\" y=\"21\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"53\" y=\"21\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"60\" y=\"21\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"67\" y=\"21\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"74\" y=\"21\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"81\" y=\"21\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"25\" y=\"28\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"32\" y=\"28\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"39\" y=\"28\" width=\"7.2\" height=\"7.2\" fill=\"#2a1e18\"/><rect x=\"46\" y=\"28\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"53\" y=\"28\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"60\" y=\"28\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"67\" y=\"28\" width=\"7.2\" height=\"7.2\" fill=\"#2a1e18\"/><rect x=\"74\" y=\"28\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"81\" y=\"28\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"25\" y=\"35\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"32\" y=\"35\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"39\" y=\"35\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"46\" y=\"35\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"53\" y=\"35\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"60\" y=\"35\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"67\" y=\"35\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"74\" y=\"35\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"81\" y=\"35\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"25\" y=\"42\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"32\" y=\"42\" width=\"7.2\" height=\"7.2\" fill=\"#ef9a8f\"/><rect x=\"39\" y=\"42\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"46\" y=\"42\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"53\" y=\"42\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"60\" y=\"42\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"67\" y=\"42\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"74\" y=\"42\" width=\"7.2\" height=\"7.2\" fill=\"#ef9a8f\"/><rect x=\"81\" y=\"42\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"25\" y=\"49\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"32\" y=\"49\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"39\" y=\"49\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"46\" y=\"49\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"53\" y=\"49\" width=\"7.2\" height=\"7.2\" fill=\"#9c4a3c\"/><rect x=\"60\" y=\"49\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"67\" y=\"49\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"74\" y=\"49\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"81\" y=\"49\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"25\" y=\"56\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"32\" y=\"56\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"39\" y=\"56\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"46\" y=\"56\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"53\" y=\"56\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"60\" y=\"56\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"67\" y=\"56\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"74\" y=\"56\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"25\" y=\"63\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"32\" y=\"63\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"46\" y=\"63\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"53\" y=\"63\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"60\" y=\"63\" width=\"7.2\" height=\"7.2\" fill=\"#f1caa9\"/><rect x=\"74\" y=\"63\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"81\" y=\"63\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"25\" y=\"70\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"32\" y=\"70\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"39\" y=\"70\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"46\" y=\"70\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"53\" y=\"70\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"60\" y=\"70\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"67\" y=\"70\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"74\" y=\"70\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"81\" y=\"70\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"18\" y=\"77\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"25\" y=\"77\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"32\" y=\"77\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"39\" y=\"77\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"46\" y=\"77\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"53\" y=\"77\" width=\"7.2\" height=\"7.2\" fill=\"#c0392b\"/><rect x=\"60\" y=\"77\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"67\" y=\"77\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"74\" y=\"77\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"81\" y=\"77\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"88\" y=\"77\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"18\" y=\"84\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"25\" y=\"84\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"32\" y=\"84\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"39\" y=\"84\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"46\" y=\"84\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"53\" y=\"84\" width=\"7.2\" height=\"7.2\" fill=\"#c0392b\"/><rect x=\"60\" y=\"84\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"67\" y=\"84\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"74\" y=\"84\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"81\" y=\"84\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"88\" y=\"84\" width=\"7.2\" height=\"7.2\" fill=\"#8a5a35\"/><rect x=\"18\" y=\"91\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"25\" y=\"91\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"32\" y=\"91\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"39\" y=\"91\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"46\" y=\"91\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"53\" y=\"91\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"60\" y=\"91\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"67\" y=\"91\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"74\" y=\"91\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"81\" y=\"91\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"88\" y=\"91\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"18\" y=\"98\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"25\" y=\"98\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"32\" y=\"98\" width=\"7.2\" height=\"7.2\" fill=\"#c0392b\"/><rect x=\"39\" y=\"98\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"46\" y=\"98\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"53\" y=\"98\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"60\" y=\"98\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"67\" y=\"98\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"74\" y=\"98\" width=\"7.2\" height=\"7.2\" fill=\"#c0392b\"/><rect x=\"81\" y=\"98\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"88\" y=\"98\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"18\" y=\"105\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"25\" y=\"105\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"32\" y=\"105\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"39\" y=\"105\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"46\" y=\"105\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"53\" y=\"105\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"60\" y=\"105\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"67\" y=\"105\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"74\" y=\"105\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"81\" y=\"105\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"88\" y=\"105\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"18\" y=\"112\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"25\" y=\"112\" width=\"7.2\" height=\"7.2\" fill=\"#c0392b\"/><rect x=\"32\" y=\"112\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"39\" y=\"112\" width=\"7.2\" height=\"7.2\" fill=\"#c0392b\"/><rect x=\"46\" y=\"112\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"53\" y=\"112\" width=\"7.2\" height=\"7.2\" fill=\"#c0392b\"/><rect x=\"60\" y=\"112\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"67\" y=\"112\" width=\"7.2\" height=\"7.2\" fill=\"#c0392b\"/><rect x=\"74\" y=\"112\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"81\" y=\"112\" width=\"7.2\" height=\"7.2\" fill=\"#c0392b\"/><rect x=\"88\" y=\"112\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"18\" y=\"119\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"25\" y=\"119\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"32\" y=\"119\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"39\" y=\"119\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"46\" y=\"119\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"53\" y=\"119\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"60\" y=\"119\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"67\" y=\"119\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"74\" y=\"119\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"81\" y=\"119\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"88\" y=\"119\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"18\" y=\"126\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"25\" y=\"126\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"32\" y=\"126\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"39\" y=\"126\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"46\" y=\"126\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"53\" y=\"126\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"60\" y=\"126\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"67\" y=\"126\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"74\" y=\"126\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"81\" y=\"126\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"88\" y=\"126\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"18\" y=\"133\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"25\" y=\"133\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"32\" y=\"133\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"39\" y=\"133\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"46\" y=\"133\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"53\" y=\"133\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"60\" y=\"133\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"67\" y=\"133\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"74\" y=\"133\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"81\" y=\"133\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/><rect x=\"88\" y=\"133\" width=\"7.2\" height=\"7.2\" fill=\"#f7f4ee\"/>";
 $("gymArt").innerHTML=salihGymArt;
-// Chef Salih leaves for the gym if an island takes long
+// Chef Salih leaves for the gym if a spot takes long
 const GYM_MS=window.CI_GYM_MS||240000;let gymTimer=null,gymAway=false;
 function gymReset(){clearTimeout(gymTimer);gymAway=false;$("gymNote").hidden=true}
 function gymStart(l){gymReset();if(l&&!S.done[l.id])gymTimer=setTimeout(()=>{if(!$("win").hidden)return;gymAway=true;$("gymNote").hidden=false;toast("Chef Salih went to the gym 💪")},GYM_MS)}
@@ -523,14 +523,14 @@ function confetti(){const c=["#ff6b4a","#ffc23d","#3fae6a","#4fc3f7","#fff"];for
 function renderMap(){
  const cur=L.findIndex(l=>!S.done[l.id]);
  $("trail").innerHTML=L.map((l,i)=>{const lk=!unlocked(i),d=S.done[l.id];
-  return `<button class="isle${lk?' locked':''}${i===cur?' cur':''}" data-i="${i}" ${lk?'aria-disabled="true"':''} aria-label="Island ${i+1}: ${l.isle}${lk?', locked':d?', cleared':''}">${island(l.color,lk,l.boss)}<div><div class="n">Island ${i+1}${l.boss?' · Boss':''}</div><div class="t">${l.isle}</div><div class="c">${l.concept}</div></div>${d?star:''}</button>`}).join("");
+  return `<button class="isle${lk?' locked':''}${i===cur?' cur':''}" data-i="${i}" ${lk?'aria-disabled="true"':''} aria-label="Spot ${i+1}: ${l.isle}${lk?', locked':d?', cleared':''}">${island(l.color,lk,l.boss)}<div><div class="n">Spot ${i+1}${l.boss?' · Final':''}</div><div class="t">${l.isle}</div><div class="c">${l.concept}</div></div>${d?star:''}</button>`}).join("");
  const nd=L.filter(l=>S.done[l.id]).length,got=BADGES.filter(b=>b.test(S));
  $("sIsles").textContent=nd+"/12";$("sXp").textContent=S.xp;$("sBadges").textContent=got.length;
  const[r,n]=rankOf(S.xp);$("nextRank").textContent=n?`${n[0]-S.xp} XP until ${n[1]}.`:"Top rank reached. Legend!";
- $("continue").textContent=cur<0?"All islands cleared! Replay one":cur===0&&!S.xp?"Start your voyage":`Continue to ${L[cur].isle}`;
+ $("continue").textContent=cur<0?"All spots cleared! Replay one":cur===0&&!S.xp?"Drop in":`Continue to ${L[cur].isle}`;
  $("badges").innerHTML=BADGES.map(b=>`<div class="badge${b.test(S)?' got':''}">${medal(b.col)}${b.name}</div>`).join("");
  $("pantry").innerHTML=L.map(l=>{const f=FOOD[l.id],g=S.done[l.id];return `<div class="food${g?' got':''}" title="${g?f[1]+': '+f[2]:'Clear '+l.isle+' to win this'}"><i aria-hidden="true">${f[0]}</i>${g?f[1]:'?'}</div>`}).join("");
- $("pantryTxt").textContent=nd?nd===12?"Dashka won all 12 dishes from Salih's kitchen. Smachnoho!":`Dashka has won ${nd} of 12 dishes. Borscht waits at the end!`:"Clear an island and Salih cooks Dashka a prize.";
+ $("pantryTxt").textContent=nd?nd===12?"Dashka won all 12 dishes from Salih's kitchen. Smachnoho!":`Dashka has won ${nd} of 12 dishes. Borscht waits at the end!`:"Clear a spot and Salih cooks Dashka a prize.";
 }
 
 // ---------- lesson ----------
@@ -539,11 +539,11 @@ const lesson=()=>typeof cur==="number"?L[cur]:null;
 function show(v){$("welcomeView").hidden=v!=="welcome";$("mapView").hidden=v!=="map";$("lessonView").hidden=v!=="lesson";S.view=v;save();scrollTo(0,0)}
 function openMap(){gymReset();cur=null;S.cur=null;renderMap();show("map")}
 function openLesson(i){
- if(i!=="sandbox"&&!unlocked(i)){toast("Clear the island before this one first.");return}
+ if(i!=="sandbox"&&!unlocked(i)){toast("Clear the spot before this one first.");return}
  cur=i;S.cur=i;const l=lesson();gymStart(l);
  $("learnCard").hidden=$("quizCard").hidden=$("taskCard").hidden=!l;$("submit").hidden=!l;
  if(!l){$("lNum").textContent="Free play";$("lTitle").textContent="Sandbox";setCode(S.code.sandbox??`# Anything goes here!\nfor i in range(3):\n    print("Hello from the sandbox", i)\n`);clearOut();show("lesson");return}
- $("lNum").textContent=`Island ${i+1} of 12`;$("lTitle").textContent=l.isle;$("lConcept").textContent=l.concept;
+ $("lNum").textContent=`Spot ${i+1} of 12`;$("lTitle").textContent=l.isle;$("lConcept").textContent=l.concept;
  $("lBody").innerHTML=l.body;$("lExample").textContent=l.ex;$("lTask").innerHTML=l.task;
  $("taskXp").textContent=S.done[l.id]?"Cleared":"+50 XP";
  $("hint").hidden=!S.hint[l.id];$("hint").textContent=l.hint;$("hint").style.whiteSpace="pre-wrap";
@@ -667,15 +667,15 @@ function meal(l,first){
 function win(l){
  const first=!S.done[l.id];let n=0;
  if(first){S.done[l.id]=1;n=50;if(!S.hint[l.id]){S.bonus[l.id]=1;n+=10}S.xp+=n;save();hud()}
- $("winTitle").textContent=l.boss?"Dragon tamed!":"Island cleared!";
+ $("winTitle").textContent=l.boss?"Mega Ramp landed!":"Spot cleared!";
  clearTimeout(gymTimer);
  if(first&&gymAway){$("winMeal").innerHTML=`<div class="cooks" aria-hidden="true"><svg viewBox="0 0 120 140" shape-rendering="crispEdges">${salihGymArt}</svg><svg viewBox="0 0 120 140" shape-rendering="crispEdges">${dashkaArt}</svg></div>`;$("winMeal").append("Chef Salih is still at the gym! Call him back so he can cook Dashka's prize.");
   const cb=document.createElement("button");cb.className="btn alt callbtn";cb.textContent="📣 Call Salih";cb.addEventListener("click",()=>{gymReset();meal(l,true);toast("Salih is back from the gym!")});$("winMeal").append(cb)}
  else meal(l,first);
  $("winXp").textContent=first?`+${n} XP${S.bonus[l.id]?" (incl. no-hint bonus)":""}`:"Already cleared. Nice practice!";
  const i=L.indexOf(l),nx=L[i+1];
- $("winText").textContent=nx?`Next stop: ${nx.isle}, where you'll learn ${nx.concept}.`:"You've cleared every island. You're a real Python coder now. Try the sandbox and build something of your own!";
- $("winNext").textContent=nx?"Next island →":"Back to the map";
+ $("winText").textContent=nx?`Next stop: ${nx.isle}, where you'll learn ${nx.concept}.`:"You've cleared every spot in the park. You're a real Python coder now. Try the sandbox and build something of your own!";
+ $("winNext").textContent=nx?"Next spot →":"Back to the map";
  $("win").hidden=false;$("winNext").focus();$("taskXp").textContent="Cleared";
  if(first)confetti();
 }
