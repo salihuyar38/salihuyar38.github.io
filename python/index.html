@@ -75,6 +75,7 @@ main{max-width:1240px;margin:auto;padding:18px 16px 60px}
 .mbox .meal .cooks .dish{font-size:46px;margin-bottom:14px}
 .gym{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:10px 16px 10px 10px;margin-bottom:14px;box-shadow:0 0 0 3px var(--gold),0 5px 0 rgb(0 0 0/.18)}
 .gym[hidden]{display:none}
+.gym.heads{margin:0;box-shadow:0 0 0 3px var(--gold),0 5px 0 rgb(0 0 0/.18)}
 .gym svg{width:64px;height:75px;flex:none}
 .gym b{font-family:"Lilita One";font-weight:400;font-size:20px;display:block}
 .gym p{margin:0;font-size:15px}
@@ -194,10 +195,11 @@ footer{color:rgb(255 255 255/.75);text-align:center;font-size:14px;padding:10px 
     <div class="cooks" aria-hidden="true"><svg viewBox="0 0 120 140" shape-rendering="crispEdges" data-who="salih"></svg><i class="dish">🍲</i><svg viewBox="0 0 120 140" shape-rendering="crispEdges" data-who="dashka"></svg></div>
     <div>
      <h2>What do you win?</h2>
-     <p>Every island Dashka clears, <b>Chef Salih</b> cooks a prize: matcha first, then a Ukrainian dish for each island. Collect XP, ranks and badges on the way. Beat the dragon on the last island and Dashka wins the grand prize: <b>Salih's borscht!</b> Take too long on an island and Chef Salih heads to the gym, so Dashka has to call him back!</p>
+     <p>Every island Dashka clears, <b>Chef Salih</b> cooks a prize: matcha first, then a Ukrainian dish for each island. Collect XP, ranks and badges on the way. Beat the dragon on the last island and Dashka wins the grand prize: <b>Salih's borscht!</b></p>
      <div class="dishes" aria-hidden="true">🍵🥟🥞🥓🥔🥬🥯🥣🍗🥗🧀🍲</div>
     </div>
    </div>
+   <div class="gym heads"><svg viewBox="0 0 120 140" shape-rendering="crispEdges" aria-hidden="true" data-who="gym"></svg><div><b>A little heads-up 💛</b><p>If an island takes a while, Chef Salih might sneak off to the gym. No worries at all, take all the time you need! When you clear the island, just call him back and your prize will be waiting.</p></div></div>
    <div class="go"><button class="btn" id="welcomeGo">Start your voyage →</button></div>
   </div>
  </section>
@@ -499,7 +501,7 @@ $("gymArt").innerHTML=salihGymArt;
 const GYM_MS=window.CI_GYM_MS||240000;let gymTimer=null,gymAway=false;
 function gymReset(){clearTimeout(gymTimer);gymAway=false;$("gymNote").hidden=true}
 function gymStart(l){gymReset();if(l&&!S.done[l.id])gymTimer=setTimeout(()=>{if(!$("win").hidden)return;gymAway=true;$("gymNote").hidden=false;toast("Chef Salih went to the gym 💪")},GYM_MS)}
-document.querySelectorAll("[data-who]").forEach(e=>e.innerHTML=e.dataset.who==="salih"?salihArt:dashkaArt);
+document.querySelectorAll("[data-who]").forEach(e=>e.innerHTML=e.dataset.who==="salih"?salihArt:e.dataset.who==="gym"?salihGymArt:dashkaArt);
 
 // ---------- helpers ----------
 const unlocked=i=>i===0||!!S.done[L[i-1].id];
