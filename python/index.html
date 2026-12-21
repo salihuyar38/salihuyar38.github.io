@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code Isles: learn Python</title>
+<meta name="claude:search" content="A game-like website for learning Python from zero. The player sails a map of twelve islands with Pip the snake; each island teaches one idea with a short lesson, a quiz and a coding challenge that runs real Python in the browser and is checked automatically. XP, ranks and badges are saved in the browser. Similar to a coding adventure or an interactive Python course.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--sea:light-dark(#0b6e7f,#06343d);--sea2:light-dark(#0a5f6e,#052a31);--foam:light-dark(#d9f3ef,#0f4a54);
+--sand:light-dark(#f6d78b,#c9a95c);--card:light-dark(#fffaf0,#0f2b31);--ink:light-dark(#1d2a2e,#eaf4f2);--soft:light-dark(#56686d,#9fb8b6);
+--coral:#ff6b4a;--gold:#ffc23d;--leaf:#3fae6a;--line:light-dark(#ecdcb8,#22474e);--code:light-dark(#10282d,#061a1e);--codeink:#e6f6f2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(circle at 20% 10%,rgb(255 255 255/.10) 0 2px,transparent 3px) 0 0/90px 70px,
+ radial-gradient(circle at 70% 60%,rgb(255 255 255/.07) 0 2px,transparent 3px) 0 0/130px 110px,var(--sea)}
+h1,h2,h3{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0}
+pre,code,textarea{font-family:"JetBrains Mono",ui-monospace,monospace}
+code{background:rgb(11 110 127/.12);padding:1px 5px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--code);color:var(--codeink);padding:12px 14px;border-radius:12px;margin:10px 0;font-size:14px;line-height:1.5}
+pre code{background:none;padding:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px;font-weight:800}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{background:var(--coral);color:#fff;box-shadow:0 4px 0 #c4472c}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #c4472c}
+.btn.alt{background:var(--leaf);box-shadow:0 4px 0 #2a7c4a}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn[disabled]{opacity:.5;cursor:wait}
+
+/* HUD */
+header{position:sticky;top:0;z-index:20;background:var(--sea2);color:#fff;box-shadow:0 2px 0 rgb(0 0 0/.15)}
+.hud{max-width:1240px;margin:auto;display:flex;align-items:center;gap:14px;padding:8px 16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-family:"Lilita One";font-size:26px;color:#fff;background:none;padding:0;box-shadow:none}
+.logo svg{width:44px;height:44px}
+.stats{margin-left:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.rank{font-weight:800;color:var(--sand)}
+.xpbar{width:170px;height:14px;border-radius:9px;background:rgb(255 255 255/.18);overflow:hidden}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--coral));transition:width .6s}
+.xpnum{font-weight:800;font-size:14px;white-space:nowrap}
+.engine{font-size:13px;opacity:.85;white-space:nowrap}
+.engine b{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gold);margin-right:5px}
+.engine.ok b{background:#5fe08f}
+
+main{max-width:1240px;margin:auto;padding:18px 16px 60px}
+.view[hidden]{display:none}
+
+/* MAP */
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
+.intro{color:#fff;margin:8px 0 18px}
+.intro h1{font-size:clamp(34px,6vw,52px)}
+.intro p{max-width:60ch;margin:8px 0 0;opacity:.92;font-size:17px}
+.trail{position:relative;padding:10px 0 30px}
+.trail::before{content:"";position:absolute;left:50%;top:40px;bottom:40px;border-left:4px dashed rgb(255 255 255/.35);transform:translateX(-2px)}
+.isle{position:relative;display:flex;align-items:center;gap:12px;width:min(340px,82%);margin:0 auto 14px;padding:8px 14px 8px 8px;border-radius:22px;background:var(--card);color:var(--ink);text-align:left;box-shadow:0 5px 0 rgb(0 0 0/.18);min-height:84px}
+.isle:nth-child(4n+2){translate:18% 0}.isle:nth-child(4n){translate:-18% 0}
+.isle svg{width:72px;height:66px;flex:none}
+.isle .n{font-size:13px;color:var(--soft);font-weight:800}
+.isle .t{font-family:"Lilita One";font-size:21px;line-height:1.1}
+.isle .c{font-size:14px;color:var(--soft)}
+.isle.locked{cursor:not-allowed;background:light-dark(#dfe9e6,#1a3a40)}.isle.locked>*{opacity:.6}
+.isle.cur{box-shadow:0 0 0 4px var(--gold),0 5px 0 rgb(0 0 0/.18);animation:bob 2.4s ease-in-out infinite}
+.isle .star{position:absolute;right:-8px;top:-8px;width:34px;height:34px}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.side{display:grid;gap:16px;position:sticky;top:84px}
+.panel{background:var(--card);border-radius:20px;padding:18px;box-shadow:0 5px 0 rgb(0 0 0/.18)}
+.panel h2{font-size:24px;margin-bottom:8px}
+.big{font-family:"Lilita One";font-size:44px;line-height:1;color:var(--coral)}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
+.kv div span{display:block;font-size:13px;color:var(--soft);font-weight:700}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.badge{text-align:center;font-size:13px;font-weight:700;color:var(--soft)}
+.badge svg{width:54px;height:54px;display:block;margin:0 auto 4px;filter:grayscale(1);opacity:.35}
+.badge.got{color:var(--ink)}.badge.got svg{filter:none;opacity:1}
+.small{font-size:14px;color:var(--soft)}
+.pantry{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.food{text-align:center;font-size:12px;font-weight:700;color:var(--soft);background:var(--foam);border-radius:14px;padding:6px 2px}
+.food i{display:block;font-style:normal;font-size:30px;line-height:1.2}
+.food:not(.got) i{filter:grayscale(1) brightness(.4);opacity:.35}
+.food.got{color:var(--ink)}
+.linkbtn{background:none;box-shadow:none;color:var(--coral);padding:0;min-height:44px;text-decoration:underline}
+
+/* LESSON */
+.lbar{display:flex;align-items:center;gap:12px;color:#fff;margin-bottom:14px;flex-wrap:wrap}
+.lbar h1{font-size:clamp(28px,4.5vw,42px)}
+.lbar .sub{opacity:.85;font-weight:700}
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start}
+.guide{display:flex;gap:12px;align-items:flex-start}
+.guide svg{width:64px;height:64px;flex:none}
+.bubble{background:var(--foam);border-radius:16px;padding:12px 14px;position:relative;flex:1}
+.bubble::before{content:"";position:absolute;left:-10px;top:20px;border:10px solid transparent;border-right-color:var(--foam);border-left:0}
+.bubble p{margin:0 0 8px}.bubble p:last-child{margin:0}
+.card{background:var(--card);border-radius:20px;padding:18px;box-shadow:0 5px 0 rgb(0 0 0/.18);margin-bottom:16px}
+.card h3{font-size:22px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.tag{font-family:Nunito;font-size:13px;font-weight:800;background:var(--gold);color:#3a2a00;border-radius:999px;padding:2px 10px}
+.opts{display:grid;gap:8px}
+.opt{background:var(--foam);color:var(--ink);text-align:left;font-weight:600;font-family:"JetBrains Mono",monospace;font-size:15px;padding:10px 14px}
+.opt.right{background:#c7f0d4;color:#14432a}.opt.wrong{background:#ffd5cb;color:#6a1d0c}
+.why{margin-top:10px;font-size:15px}
+.hint{margin-top:10px;background:var(--foam);border-radius:12px;padding:10px 12px;font-size:15px}
+.ide{position:sticky;top:84px}
+.editor{display:flex;background:var(--code);border-radius:16px 16px 0 0;overflow:hidden;min-height:260px}
+.gutter{padding:12px 8px 12px 12px;color:#5d8a86;text-align:right;user-select:none;font:15px/1.6 "JetBrains Mono",monospace;white-space:pre;overflow:hidden}
+textarea{flex:1;border:0;resize:vertical;background:transparent;color:var(--codeink);font-size:16px;line-height:1.6;padding:12px;min-height:260px;tab-size:4;white-space:pre;overflow:auto;outline:none}
+.tools{display:flex;gap:10px;flex-wrap:wrap;background:var(--sea2);padding:10px;border-radius:0 0 16px 16px}
+.tools .sp{flex:1}
+.console{margin-top:12px;background:#0a1c20;color:#d7efe9;border-radius:16px;padding:12px 14px;min-height:120px;max-height:320px;overflow:auto;font:14px/1.5 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.console .lab{color:#6fa39b;font-family:Nunito;font-weight:800;font-size:13px;display:block;margin-bottom:4px}
+.console .err{color:#ff9d85}.console .tip{color:var(--gold);font-family:Nunito;font-size:15px;display:block;margin-top:6px}
+.console .okl{color:#7ff0a4;font-family:Nunito;font-weight:800;font-size:16px}
+.kbd{font-size:13px;color:#cfe;opacity:.8;align-self:center}
+
+/* MODAL + FX */
+.modal{position:fixed;inset:0;background:rgb(0 20 25/.6);display:grid;place-items:center;z-index:50;padding:16px}
+.modal[hidden]{display:none}
+.mbox{background:var(--card);border-radius:24px;padding:24px;max-width:420px;width:100%;text-align:center;box-shadow:0 8px 0 rgb(0 0 0/.25)}
+.mbox h2{font-size:34px;color:var(--coral)}
+.mbox svg{width:110px;height:110px}
+.mbox .meal{background:var(--foam);border-radius:16px;padding:10px 12px;margin:10px 0;font-weight:700}
+.mbox .meal i{display:block;font-style:normal;font-size:52px;line-height:1.1;animation:bob 1.6s ease-in-out infinite}
+.mbox .gain{font-family:"Lilita One";font-size:30px;color:var(--leaf);margin:6px 0}
+.mbox .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.fx{position:fixed;top:-20px;width:10px;height:14px;z-index:60;pointer-events:none;animation:fall 1.6s ease-in forwards;border-radius:3px}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
+.toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--gold);color:#3a2a00;font-weight:800;padding:10px 18px;border-radius:999px;z-index:55;box-shadow:0 4px 0 rgb(0 0 0/.2)}
+.toast[hidden]{display:none}
+footer{color:rgb(255 255 255/.75);text-align:center;font-size:14px;padding:10px 16px 30px}
+@media(max-width:900px){.mapwrap,.lgrid{grid-template-columns:minmax(0,1fr)}.side,.ide{position:static}.xpbar{width:110px}}
+@media(max-width:520px){.engine{display:none}.isle:nth-child(4n+2),.isle:nth-child(4n){translate:0 0}.isle{width:100%}.logo span{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fx{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="hud">
+  <button class="logo" id="home" aria-label="Back to the map"><svg viewBox="0 0 64 64" id="logoPip"></svg><span>Code Isles</span></button>
+  <div class="stats">
+   <span class="engine" id="engine"><b></b><span id="engineTxt">Waking up Python…</span></span>
+   <span class="rank" id="rank">Hatchling</span>
+   <div class="xpbar" title="XP to next rank"><i id="xpfill" style="width:0"></i></div>
+   <span class="xpnum" id="xpnum">0 XP</span>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section class="view" id="mapView">
+  <div class="intro">
+   <h1>Sail the Code Isles</h1>
+   <p>Twelve islands, twelve Python powers. Read Pip's tip, answer the quiz, then write real Python to clear each island. Earn XP, rank up, and reach Dragon Peak.</p>
+  </div>
+  <div class="mapwrap">
+   <div class="trail" id="trail"></div>
+   <aside class="side">
+    <div class="panel">
+     <h2>Captain's log</h2>
+     <div class="kv">
+      <div><div class="big" id="sIsles">0</div><span>islands cleared</span></div>
+      <div><div class="big" id="sXp">0</div><span>total XP</span></div>
+      <div><div class="big" id="sBadges">0</div><span>badges</span></div>
+     </div>
+     <p class="small" id="nextRank"></p>
+     <button class="btn" id="continue" style="width:100%">Continue</button>
+    </div>
+    <div class="panel">
+     <h2>Badges</h2>
+     <div class="badges" id="badges"></div>
+    </div>
+    <div class="panel">
+     <h2>Pip's pantry</h2>
+     <p class="small" id="pantryTxt" style="margin-top:0">Clear an island to win a meal for Pip.</p>
+     <div class="pantry" id="pantry"></div>
+    </div>
+    <div class="panel">
+     <h2>Free sandbox</h2>
+     <p class="small">Try anything you like. No checks, no pressure.</p>
+     <button class="btn alt" id="openSandbox" style="width:100%">Open sandbox</button>
+     <button class="linkbtn" id="resetAll">Reset my progress</button>
+    </div>
+   </aside>
+  </div>
+ </section>
+
+ <section class="view" id="lessonView" hidden>
+  <div class="lbar">
+   <button class="btn ghost" id="back" style="color:#fff">← Map</button>
+   <div><div class="sub" id="lNum"></div><h1 id="lTitle"></h1></div>
+  </div>
+  <div class="lgrid">
+   <div>
+    <div class="card" id="learnCard">
+     <h3>Pip explains <span class="tag" id="lConcept"></span></h3>
+     <div class="guide"><svg viewBox="0 0 64 64" id="guidePip"></svg><div class="bubble" id="lBody"></div></div>
+     <pre><code id="lExample"></code></pre>
+     <button class="btn ghost" id="tryEx">Run this example</button>
+    </div>
+    <div class="card" id="quizCard">
+     <h3>Quick quiz <span class="tag">+10 XP</span></h3>
+     <p id="qText" style="margin-top:0"></p>
+     <div class="opts" id="qOpts"></div>
+     <div class="why" id="qWhy"></div>
+    </div>
+    <div class="card" id="taskCard">
+     <h3>Challenge <span class="tag" id="taskXp">+50 XP</span></h3>
+     <div id="lTask"></div>
+     <button class="linkbtn" id="hintBtn">Show a hint (costs the no-hint bonus)</button>
+     <div class="hint" id="hint" hidden></div>
+     <button class="linkbtn" id="solBtn" hidden>Still stuck? Show the answer</button>
+     <pre id="sol" hidden><code></code></pre>
+    </div>
+   </div>
+   <div class="ide">
+    <div class="editor"><div class="gutter" id="gutter">1</div><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code editor"></textarea></div>
+    <div class="tools">
+     <button class="btn ghost" id="run" style="color:#fff">▶ Run</button>
+     <button class="btn" id="submit">Submit answer</button>
+     <span class="sp"></span>
+     <span class="kbd">Ctrl+Enter runs</span>
+     <button class="btn ghost" id="resetCode" style="color:#fff">Reset</button>
+    </div>
+    <div class="console" id="out" aria-live="polite"><span class="lab">Output</span>Press Run to see what your code prints.</div>
+   </div>
+  </div>
+ </section>
+</main>
+<footer>Code Isles runs real Python (Pyodide) right in your browser. Progress is saved on this device.</footer>
+
+<div class="modal" id="win" hidden role="dialog" aria-modal="true" aria-labelledby="winTitle">
+ <div class="mbox">
+  <svg viewBox="0 0 64 64" id="winPip"></svg>
+  <h2 id="winTitle">Island cleared!</h2>
+  <div class="gain" id="winXp"></div>
+  <div class="meal" id="winMeal"></div>
+  <p id="winText"></p>
+  <div class="row"><button class="btn ghost" id="winStay">Stay here</button><button class="btn" id="winNext">Next island →</button></div>
+ </div>
+</div>
+<div class="modal" id="confirmReset" hidden role="dialog" aria-modal="true">
+ <div class="mbox"><h2>Start over?</h2><p>This wipes your XP, badges and saved code on this device.</p>
+ <div class="row"><button class="btn ghost" id="noReset">Keep my progress</button><button class="btn" id="yesReset">Reset</button></div></div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script>
+{
+// ---------- content ----------
+const L = [
+{id:"print",isle:"Echo Beach",concept:"print()",color:"#ff6b4a",
+ body:`<p>Ahoy! I'm Pip. Computers do <b>exactly</b> what you tell them, and Python is how we talk to them.</p><p><code>print()</code> shows something on the screen. Text goes inside quotes. Text in quotes is called a <b>string</b>. Numbers don't need quotes.</p>`,
+ ex:`print("Ahoy, sailor!")\nprint(42)`,
+ quiz:{q:`Which line shows Hi on the screen?`,o:[`print(Hi)`,`print("Hi")`,`say("Hi")`],a:1,why:`Text needs quotes, and the command is print. Without quotes Python thinks Hi is a name it should know.`},
+ task:`<p>Make the beach echo! Print exactly <code>Hello, Python!</code></p>`,
+ start:`# Write your code below\n`,
+ hint:`Type print, then brackets, then the text inside quotes: print("...")`,
+ sol:`print("Hello, Python!")`,
+ check:`assert "Hello, Python!" in output, "I don't see Hello, Python! yet. Check the spelling, the capitals, the comma and the !"`},
+
+{id:"vars",isle:"Variable Cove",concept:"variables",color:"#ffc23d",
+ body:`<p>A <b>variable</b> is a labelled box that stores a value so you can use it later.</p><p><code>gold = 10</code> means "put 10 in the box called gold". Use the name without quotes to get the value back out. You can put a new value in the box any time.</p>`,
+ ex:`captain = "Pip"\ngold = 10\nprint(captain)\nprint(gold)\ngold = gold + 5\nprint(gold)`,
+ quiz:{q:`After x = 5 and then x = 8, what is x?`,o:[`5`,`8`,`13`],a:1,why:`The box keeps only the newest value. The 5 is replaced by 8.`},
+ task:`<p>Name your ship. Make a variable <code>ship</code> holding the text <code>"Sea Snake"</code> and a variable <code>crew</code> holding the number <code>3</code>. Then print both.</p>`,
+ start:`# Make the two variables, then print them\n`,
+ hint:`ship = "Sea Snake" (with quotes, it's text) and crew = 3 (no quotes, it's a number). Then print(ship) and print(crew).`,
+ sol:`ship = "Sea Snake"\ncrew = 3\nprint(ship)\nprint(crew)`,
+ check:`assert "ship" in ns, "Make a variable named ship."
+assert ns["ship"] == "Sea Snake", 'ship should hold the text "Sea Snake" (capital S twice).'
+assert "crew" in ns, "Make a variable named crew."
+assert ns["crew"] == 3 and not isinstance(ns["crew"], str), "crew should hold the number 3, without quotes."
+assert "Sea Snake" in output and "3" in output, "Now print both variables."`},
+
+{id:"math",isle:"Number Reef",concept:"math",color:"#4fc3f7",
+ body:`<p>Python is a great calculator. <code>+ - * /</code> work like you'd expect.</p><p>Two handy extras: <code>//</code> divides and drops the leftover (whole number), and <code>%</code> gives just the leftover. <code>**</code> means "to the power of".</p>`,
+ ex:`print(7 + 3)\nprint(7 / 2)\nprint(7 // 2)\nprint(7 % 2)\nprint(2 ** 5)`,
+ quiz:{q:`What does print(17 // 5) show?`,o:[`3.4`,`3`,`2`],a:1,why:`5 fits into 17 three whole times. // throws the leftover away.`},
+ task:`<p>A chest holds <b>37 coins</b> to split between <b>4 pirates</b>. Store how many whole coins each pirate gets in <code>each</code>, and the coins left over in <code>left</code>. Print both.</p>`,
+ start:`coins = 37\npirates = 4\n\n# each = ?\n# left = ?\n`,
+ hint:`each = coins // pirates and left = coins % pirates`,
+ sol:`coins = 37\npirates = 4\neach = coins // pirates\nleft = coins % pirates\nprint(each)\nprint(left)`,
+ check:`assert "each" in ns and "left" in ns, "Make both variables: each and left."
+assert ns["each"] == 9, "each should be 9. Try the // operator."
+assert ns["left"] == 1, "left should be 1. Try the % operator."
+assert "9" in lines and "1" in lines, "Print each and left, one per line."`},
+
+{id:"str",isle:"String Falls",concept:"strings",color:"#ba68c8",
+ body:`<p>Strings are text. You can glue them with <code>+</code>, count letters with <code>len()</code>, and shout with <code>.upper()</code>.</p><p>The neatest trick is the <b>f-string</b>: put <code>f</code> before the quotes and drop variables in with curly brackets <code>{ }</code>.</p>`,
+ ex:`name = "Pip"\nprint("Hi " + name)\nprint(len(name))\nprint(name.upper())\nprint(f"{name} has {len(name)} letters")`,
+ quiz:{q:`What does len("snake") give?`,o:[`4`,`5`,`"snake"`],a:1,why:`s-n-a-k-e is five letters, so len gives 5.`},
+ task:`<p>Print the island name in CAPITALS. Then, on the next line, use an f-string to print <code>Length: 12</code> where 12 comes from <code>len(island)</code>.</p>`,
+ start:`island = "string falls"\n`,
+ hint:`print(island.upper()) then print(f"Length: {len(island)}")`,
+ sol:`island = "string falls"\nprint(island.upper())\nprint(f"Length: {len(island)}")`,
+ check:`assert "STRING FALLS" in output, "First print the island in capitals with .upper()."
+assert "Length: 12" in output, "Then print Length: 12. Use an f-string with len(island)."
+assert "len(" in code, "Let Python count the letters with len(island) instead of typing 12."`},
+
+{id:"if",isle:"Logic Lagoon",concept:"if / else",color:"#26a69a",
+ body:`<p>Programs make choices with <code>if</code>. Python checks a question that is <code>True</code> or <code>False</code>.</p><p>Compare with <code>==</code> (equal), <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>. End the if line with a colon <code>:</code> and push the next lines in by 4 spaces. That push is called <b>indentation</b>.</p>`,
+ ex:`wind = 30\nif wind > 50:\n    print("Stay in port!")\nelif wind > 20:\n    print("Sail carefully.")\nelse:\n    print("Smooth sailing!")`,
+ quiz:{q:`What is 5 > 3?`,o:[`True`,`False`,`"5"`],a:0,why:`5 is bigger than 3, so the question is True.`},
+ task:`<p>You have <code>gold = 120</code>. If gold is at least 100, print <code>Buy the boat!</code>, otherwise print <code>Keep sailing.</code></p>`,
+ start:`gold = 120\n`,
+ hint:`if gold >= 100:\n    print(...)\nelse:\n    print(...)`,
+ sol:`gold = 120\nif gold >= 100:\n    print("Buy the boat!")\nelse:\n    print("Keep sailing.")`,
+ check:`assert "if" in code and "else" in code, "Use both if and else."
+assert "Buy the boat!" in output, "With 120 gold you should see Buy the boat!"
+assert "Keep sailing." not in output, "Only one message should print. Is your else lined up under the if?"`},
+
+{id:"list",isle:"List Harbor",concept:"lists",color:"#8d6e63",
+ body:`<p>A <b>list</b> keeps many values in order, inside square brackets: <code>["map", "rope"]</code>.</p><p>Each item has a position number, starting at <b>0</b>. So <code>bag[0]</code> is the first item. Add to the end with <code>.append()</code> and count items with <code>len()</code>.</p>`,
+ ex:`fish = ["cod", "eel"]\nfish.append("tuna")\nprint(fish)\nprint(fish[0])\nprint(len(fish))`,
+ quiz:{q:`items = ["map", "rope", "lamp"]. What is items[1]?`,o:[`"map"`,`"rope"`,`"lamp"`],a:1,why:`Counting starts at 0, so position 1 is the second item: "rope".`},
+ task:`<p>Pack for the trip. Add <code>"compass"</code> to the end of <code>bag</code> with append. Then print the whole bag and then the first item.</p>`,
+ start:`bag = ["map", "rope"]\n`,
+ hint:`bag.append("compass"), then print(bag) and print(bag[0])`,
+ sol:`bag = ["map", "rope"]\nbag.append("compass")\nprint(bag)\nprint(bag[0])`,
+ check:`assert ".append(" in code, "Use bag.append(...) to add the compass."
+assert ns.get("bag") == ["map", "rope", "compass"], "bag should be ['map', 'rope', 'compass']."
+assert "compass" in output, "Print the whole bag."
+assert "map" in lines, "Then print the first item with bag[0]."`},
+
+{id:"for",isle:"Loop Lighthouse",concept:"for loops",color:"#ef5350",
+ body:`<p>A <code>for</code> loop repeats code once for each item. It saves you writing the same line again and again.</p><p><code>range(5)</code> gives 0, 1, 2, 3, 4. <code>range(1, 4)</code> gives 1, 2, 3: it stops <b>before</b> the last number.</p>`,
+ ex:`for fish in ["cod", "eel"]:\n    print("Caught a", fish)\n\nfor i in range(3):\n    print("Flash", i)`,
+ quiz:{q:`What numbers does range(4) give?`,o:[`1 2 3 4`,`0 1 2 3`,`0 1 2 3 4`],a:1,why:`range starts at 0 and stops before 4.`},
+ task:`<p>Light the lamp five times. Use a <code>for</code> loop to print the numbers <b>1 to 5</b>, each on its own line.</p>`,
+ start:`# Use a for loop\n`,
+ hint:`for n in range(1, 6):\n    print(n)`,
+ sol:`for n in range(1, 6):\n    print(n)`,
+ check:`assert "for" in code, "Use a for loop."
+assert lines == ["1", "2", "3", "4", "5"], "Print exactly 1, 2, 3, 4, 5, one per line. range(1, 6) helps."`},
+
+{id:"while",isle:"The Whirlpool",concept:"while loops",color:"#5c6bc0",
+ body:`<p>A <code>while</code> loop keeps going <b>as long as</b> its question is True.</p><p>Careful: something inside the loop must change, or it spins forever. If that happens here, Pip stops it for you.</p>`,
+ ex:`fuel = 3\nwhile fuel > 0:\n    print("Engine on, fuel", fuel)\n    fuel = fuel - 1\nprint("Out of fuel!")`,
+ quiz:{q:`What stops a while loop from running forever?`,o:[`A comment`,`Changing the value it checks`,`Adding print()`],a:1,why:`The loop checks its question each time. If nothing changes, the answer never becomes False.`},
+ task:`<p>Escape the whirlpool! Start with <code>depth = 50</code>. While depth is above 0, print the depth and then take 15 away. After the loop, print <code>Escaped!</code></p>`,
+ start:`depth = 50\n`,
+ hint:`while depth > 0:\n    print(depth)\n    depth = depth - 15\nprint("Escaped!")`,
+ sol:`depth = 50\nwhile depth > 0:\n    print(depth)\n    depth = depth - 15\nprint("Escaped!")`,
+ check:`assert "while" in code, "Use a while loop."
+assert lines == ["50", "35", "20", "5", "Escaped!"], "You should see 50, 35, 20, 5 and then Escaped!"`},
+
+{id:"func",isle:"Function Forge",concept:"functions",color:"#ff8a65",
+ body:`<p>A <b>function</b> is a recipe with a name. Make one with <code>def</code>, then use it as often as you like.</p><p>Values you hand in are <b>parameters</b>. <code>return</code> hands a result back. Returning is different from printing: return gives the value to your code, print only shows it.</p>`,
+ ex:`def greet(name):\n    return "Ahoy, " + name + "!"\n\nprint(greet("Pip"))\nprint(greet("Mo"))`,
+ quiz:{q:`Which word sends a value back out of a function?`,o:[`print`,`return`,`def`],a:1,why:`return hands the value back to whoever called the function.`},
+ task:`<p>Forge a tool. Write a function <code>double(n)</code> that <b>returns</b> n times 2. Try it with a print.</p>`,
+ start:`def double(n):\n    # your code here\n    pass\n\nprint(double(4))\n`,
+ hint:`Replace pass with: return n * 2`,
+ sol:`def double(n):\n    return n * 2\n\nprint(double(4))`,
+ check:`assert callable(ns.get("double")), "Make a function named double with def."
+assert ns["double"](4) == 8, "double(4) should return 8. Use return, not just print."
+assert ns["double"](-3) == -6 and ns["double"](0) == 0, "It should work for any number, like -3 and 0."`},
+
+{id:"dict",isle:"Dictionary Docks",concept:"dictionaries",color:"#9ccc65",
+ body:`<p>A <b>dictionary</b> stores pairs: a <b>key</b> and its <b>value</b>, like a word and its meaning. Curly brackets hold them: <code>{"fish": 3}</code>.</p><p>Look up with <code>prices["fish"]</code>, and add or change with <code>prices["lamp"] = 8</code>.</p>`,
+ ex:`ages = {"Pip": 7, "Mo": 9}\nprint(ages["Mo"])\nages["Zed"] = 4\nprint(ages)`,
+ quiz:{q:`d = {"a": 1, "b": 2}. What is d["b"]?`,o:[`1`,`2`,`"b"`],a:1,why:`The key "b" points to the value 2.`},
+ task:`<p>Run the dock shop. Make a dictionary <code>prices</code> with <code>"fish": 3</code> and <code>"rope": 5</code>. Then add <code>"lamp": 8</code> and print the price of rope.</p>`,
+ start:`# prices = ...\n`,
+ hint:`prices = {"fish": 3, "rope": 5}, then prices["lamp"] = 8, then print(prices["rope"])`,
+ sol:`prices = {"fish": 3, "rope": 5}\nprices["lamp"] = 8\nprint(prices["rope"])`,
+ check:`assert isinstance(ns.get("prices"), dict), "Make a dictionary named prices with curly brackets."
+assert ns["prices"] == {"fish": 3, "rope": 5, "lamp": 8}, "prices should end up with fish: 3, rope: 5 and lamp: 8."
+assert "5" in lines, "Print the price of rope: prices[\\"rope\\"]."`},
+
+{id:"bugs",isle:"Bug Cave",concept:"fixing errors",color:"#78909c",
+ body:`<p>Every coder meets errors. They're clues, not failures. Read the <b>last line</b> of the error: it says the line number and what went wrong.</p><p><b>SyntaxError</b>: something's missing, like a <code>:</code> or a quote. <b>NameError</b>: a name Python doesn't know. <b>TypeError</b>: mixing types, like text + number.</p>`,
+ ex:`age = 7\n# print("Age: " + age)   <- TypeError\nprint("Age: " + str(age))\nprint(f"Age: {age}")`,
+ quiz:{q:`print("Coins: " + 5) causes which error?`,o:[`SyntaxError`,`NameError`,`TypeError`],a:2,why:`You can't add text and a number. Turn the number into text with str(5), or use an f-string.`},
+ task:`<p>This code has <b>two bugs</b>. Press Run, read the errors, and fix them so it prints <code>You have 10 coins</code> and then <code>Rich!</code></p>`,
+ start:`coins = 10\nprint("You have " + coins + " coins")\nif coins > 5\n    print("Rich!")\n`,
+ hint:`The if line is missing its colon. And coins is a number: wrap it in str(coins) or use an f-string.`,
+ sol:`coins = 10\nprint("You have " + str(coins) + " coins")\nif coins > 5:\n    print("Rich!")`,
+ check:`assert "You have 10 coins" in output, "The first line should print: You have 10 coins"
+assert "Rich!" in output, "Then Rich! should print."`},
+
+{id:"boss",isle:"Dragon Peak",concept:"boss battle",color:"#d81b60",boss:true,
+ body:`<p>The dragon only speaks to those who mix all their powers: <b>functions</b>, <b>if/elif/else</b>, <b>loops</b> and the <b>%</b> leftover trick.</p><p>A number is a multiple of 3 when <code>n % 3 == 0</code>. Check the "both" case first!</p>`,
+ ex:`for n in range(1, 7):\n    if n % 2 == 0:\n        print(n, "is even")\n    else:\n        print(n, "is odd")`,
+ quiz:{q:`Which is True when n is a multiple of 5?`,o:[`n / 5 == 0`,`n % 5 == 0`,`n // 5 == 5`],a:1,why:`% gives the leftover. No leftover means it divides evenly.`},
+ task:`<p>Write <code>dragon(n)</code> that returns:</p><ul><li><code>"Storm"</code> if n is a multiple of both 3 and 5</li><li><code>"Fire"</code> if n is a multiple of 3</li><li><code>"Ice"</code> if n is a multiple of 5</li><li>otherwise the number as text, <code>str(n)</code></li></ul><p>Then loop from 1 to 15 and print <code>dragon(n)</code> for each.</p>`,
+ start:`def dragon(n):\n    # your code here\n    return str(n)\n\nfor n in range(1, 16):\n    print(dragon(n))\n`,
+ hint:`Inside dragon: if n % 15 == 0: return "Storm", then elif n % 3 == 0: return "Fire", then elif n % 5 == 0: return "Ice", else return str(n).`,
+ sol:`def dragon(n):\n    if n % 15 == 0:\n        return "Storm"\n    elif n % 3 == 0:\n        return "Fire"\n    elif n % 5 == 0:\n        return "Ice"\n    else:\n        return str(n)\n\nfor n in range(1, 16):\n    print(dragon(n))`,
+ check:`d = ns.get("dragon")
+assert callable(d), "Make a function named dragon."
+for n, want in [(1,"1"),(3,"Fire"),(5,"Ice"),(9,"Fire"),(10,"Ice"),(15,"Storm"),(30,"Storm"),(7,"7")]:
+    got = d(n)
+    assert got == want, f"dragon({n}) returned {got!r} but should return {want!r}."
+assert len(lines) == 15, "Print dragon(n) for every n from 1 to 15."`}
+];
+
+const RANKS=[[0,"Hatchling"],[100,"Deckhand"],[250,"Navigator"],[420,"Captain"],[600,"Code Wizard"],[800,"Dragon Tamer"]];
+const BADGES=[
+ {id:"first",name:"First Words",col:"#ff6b4a",test:s=>s.done.print},
+ {id:"loops",name:"Loop Master",col:"#5c6bc0",test:s=>s.done.for&&s.done.while},
+ {id:"bug",name:"Bug Hunter",col:"#78909c",test:s=>s.done.bugs},
+ {id:"sharp",name:"Sharp Mind",col:"#26a69a",test:s=>Object.values(s.quiz).filter(v=>v==="first").length>=6},
+ {id:"solo",name:"No Hints",col:"#ffc23d",test:s=>L.filter(l=>s.done[l.id]&&s.bonus[l.id]).length>=5},
+ {id:"dragon",name:"Dragon Tamer",col:"#d81b60",test:s=>s.done.boss}
+];
+
+const FOOD={
+ print:["🥥","Coconut","Fresh from the beach. Say it out loud!"],
+ vars:["🍌","Banana","Stored safely in the cove for later."],
+ math:["🍕","Pizza","Sliced fair and square with // and %."],
+ str:["🍝","Spaghetti","Long strings, just like Python text."],
+ if:["🍉","Watermelon","If it's ripe, eat it. Else, wait."],
+ list:["🍢","Skewer","Tasty items lined up in order."],
+ for:["🍩","Donut","A loop you can eat."],
+ while:["🍜","Noodle soup","Swirls round and round like the whirlpool."],
+ func:["🍔","Burger","Stack the parts, get a burger back."],
+ dict:["🍱","Bento box","Every snack in its labelled spot."],
+ bugs:["🍄","Cave mushroom","Found while hunting bugs in the dark."],
+ boss:["🎂","Victory cake","A feast fit for a dragon tamer!"]
+};
+
+// ---------- state ----------
+const KEY="codeisles.v1";
+const blank=()=>({xp:0,done:{},quiz:{},bonus:{},hint:{},code:{},view:"map",cur:null});
+let S=blank();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+
+// ---------- art ----------
+const pip=(c="#3fae6a")=>`<path d="M8 50c6-10 18-4 22-12s-6-16 4-22c6-4 16-2 20 6" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round"/><path d="M8 50c6-10 18-4 22-12s-6-16 4-22c6-4 16-2 20 6" fill="none" stroke="#ffe58a" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/><circle cx="52" cy="20" r="10" fill="${c}"/><circle cx="55" cy="17" r="3.4" fill="#fff"/><circle cx="56" cy="17" r="1.8" fill="#123"/><path d="M60 24q4 1 3 4" stroke="#ff6b4a" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+const island=(col,locked,boss)=>`<svg viewBox="0 0 80 72" aria-hidden="true"><ellipse cx="40" cy="60" rx="36" ry="9" fill="#7fd3e0" opacity=".55"/><ellipse cx="40" cy="55" rx="31" ry="11" fill="#f6d78b"/><ellipse cx="38" cy="50" rx="21" ry="8" fill="${locked?'#9aa7a3':'#58b86f'}"/>${boss?`<path d="M22 50 36 18 46 34 52 26 62 50Z" fill="${locked?'#8a8f8f':'#6d4c41'}"/><path d="M33 25 36 18 40 25Z" fill="#fff"/>`:`<path d="M44 50q-2-18 4-28" stroke="#8d6e63" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M48 22q-12-6-20 2q10-2 20-2zm0 0q10-8 20-2q-10 0-20 2zm0 0q-4 10-12 12q8-8 12-12zm0 0q8 4 10 14q-6-8-10-14z" fill="${locked?'#7d8b87':'#2e8b57'}"/>`}<path d="M24 46V28" stroke="#444" stroke-width="2"/><path d="M24 28h12l-4 4 4 4H24z" fill="${locked?'#bbb':col}"/>${locked?`<g transform="translate(30 30)"><rect x="0" y="8" width="20" height="16" rx="3" fill="#455a64"/><path d="M4 8V5a6 6 0 0 1 12 0v3" stroke="#455a64" stroke-width="3" fill="none"/></g>`:''}</svg>`;
+const star=`<svg class="star" viewBox="0 0 24 24" aria-label="cleared"><path d="M12 1.8l3 6.4 7 .8-5.2 4.8 1.4 6.9L12 17.3l-6.2 3.4 1.4-6.9L2 9l7-.8z" fill="#ffc23d" stroke="#b7791f" stroke-width="1"/></svg>`;
+const medal=c=>`<svg viewBox="0 0 54 54" aria-hidden="true"><path d="M17 2h8l4 16h-8zM37 2h-8l-4 16h8z" fill="#4fc3f7"/><circle cx="27" cy="34" r="16" fill="${c}"/><circle cx="27" cy="34" r="11" fill="none" stroke="#fff" stroke-width="2.5" opacity=".7"/><path d="M27 26l2.4 5 5.4.6-4 3.7 1.1 5.4-4.9-2.8-4.9 2.8 1.1-5.4-4-3.7 5.4-.6z" fill="#fff"/></svg>`;
+["logoPip","guidePip","winPip"].forEach(i=>$(i).innerHTML=pip());
+
+// ---------- helpers ----------
+const unlocked=i=>i===0||!!S.done[L[i-1].id];
+const rankOf=xp=>{let r=RANKS[0],n=null;for(const x of RANKS){if(xp>=x[0])r=x;else{n=x;break}}return[r,n]};
+function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2400)}
+function gain(n,why){if(!n)return;S.xp+=n;save();hud();toast(`+${n} XP · ${why}`)}
+let badgeSeen=null;
+function hud(){
+ const[r,n]=rankOf(S.xp);
+ $("rank").textContent=r[1];$("xpnum").textContent=S.xp+" XP";
+ $("xpfill").style.width=(n?Math.round((S.xp-r[0])/(n[0]-r[0])*100):100)+"%";
+ const got=BADGES.filter(b=>b.test(S)).map(b=>b.id);
+ if(badgeSeen)got.filter(b=>!badgeSeen.includes(b)).forEach(b=>setTimeout(()=>toast("New badge: "+BADGES.find(x=>x.id===b).name),2600));
+ badgeSeen=got;
+}
+function confetti(){const c=["#ff6b4a","#ffc23d","#3fae6a","#4fc3f7","#fff"];for(let i=0;i<46;i++){const d=document.createElement("div");d.className="fx";d.style.left=Math.random()*100+"vw";d.style.background=c[i%5];d.style.animationDelay=Math.random()*.4+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}}
+
+// ---------- map ----------
+function renderMap(){
+ const cur=L.findIndex(l=>!S.done[l.id]);
+ $("trail").innerHTML=L.map((l,i)=>{const lk=!unlocked(i),d=S.done[l.id];
+  return `<button class="isle${lk?' locked':''}${i===cur?' cur':''}" data-i="${i}" ${lk?'aria-disabled="true"':''} aria-label="Island ${i+1}: ${l.isle}${lk?', locked':d?', cleared':''}">${island(l.color,lk,l.boss)}<div><div class="n">Island ${i+1}${l.boss?' · Boss':''}</div><div class="t">${l.isle}</div><div class="c">${l.concept}</div></div>${d?star:''}</button>`}).join("");
+ const nd=L.filter(l=>S.done[l.id]).length,got=BADGES.filter(b=>b.test(S));
+ $("sIsles").textContent=nd+"/12";$("sXp").textContent=S.xp;$("sBadges").textContent=got.length;
+ const[r,n]=rankOf(S.xp);$("nextRank").textContent=n?`${n[0]-S.xp} XP until ${n[1]}.`:"Top rank reached. Legend!";
+ $("continue").textContent=cur<0?"All islands cleared! Replay one":cur===0&&!S.xp?"Start your voyage":`Continue to ${L[cur].isle}`;
+ $("badges").innerHTML=BADGES.map(b=>`<div class="badge${b.test(S)?' got':''}">${medal(b.col)}${b.name}</div>`).join("");
+ $("pantry").innerHTML=L.map(l=>{const f=FOOD[l.id],g=S.done[l.id];return `<div class="food${g?' got':''}" title="${g?f[1]+': '+f[2]:'Clear '+l.isle+' to win this'}"><i aria-hidden="true">${f[0]}</i>${g?f[1]:'?'}</div>`}).join("");
+ $("pantryTxt").textContent=nd?`Pip has eaten ${nd} of 12 meals. Yum!`:"Clear an island to win a meal for Pip.";
+}
+
+// ---------- lesson ----------
+let cur=null; // index or "sandbox"
+const lesson=()=>typeof cur==="number"?L[cur]:null;
+function show(v){$("mapView").hidden=v!=="map";$("lessonView").hidden=v!=="lesson";S.view=v;save();scrollTo(0,0)}
+function openMap(){cur=null;S.cur=null;renderMap();show("map")}
+function openLesson(i){
+ if(i!=="sandbox"&&!unlocked(i)){toast("Clear the island before this one first.");return}
+ cur=i;S.cur=i;const l=lesson();
+ $("learnCard").hidden=$("quizCard").hidden=$("taskCard").hidden=!l;$("submit").hidden=!l;
+ if(!l){$("lNum").textContent="Free play";$("lTitle").textContent="Sandbox";setCode(S.code.sandbox??`# Anything goes here!\nfor i in range(3):\n    print("Hello from the sandbox", i)\n`);clearOut();show("lesson");return}
+ $("lNum").textContent=`Island ${i+1} of 12`;$("lTitle").textContent=l.isle;$("lConcept").textContent=l.concept;
+ $("lBody").innerHTML=l.body;$("lExample").textContent=l.ex;$("lTask").innerHTML=l.task;
+ $("taskXp").textContent=S.done[l.id]?"Cleared":"+50 XP";
+ $("hint").hidden=!S.hint[l.id];$("hint").textContent=l.hint;$("hint").style.whiteSpace="pre-wrap";
+ $("hintBtn").hidden=!!S.hint[l.id];$("solBtn").hidden=!S.hint[l.id];$("sol").hidden=true;$("sol").firstChild.textContent=l.sol;
+ renderQuiz();setCode(S.code[l.id]??l.start);clearOut();show("lesson");
+}
+function renderQuiz(){
+ const l=lesson(),st=S.quiz[l.id];
+ $("qText").textContent=l.quiz.q;$("qWhy").textContent=st?(st==="first"?"Spot on! ":"Got it. ")+l.quiz.why:"";
+ $("qOpts").innerHTML=l.quiz.o.map((o,k)=>`<button class="opt${st&&k===l.quiz.a?' right':''}" data-k="${k}"></button>`).join("");
+ [...$("qOpts").children].forEach((b,k)=>b.textContent=l.quiz.o[k]);
+}
+$("qOpts").addEventListener("click",e=>{
+ const b=e.target.closest(".opt");if(!b)return;const l=lesson();if(S.quiz[l.id])return;
+ const k=+b.dataset.k;
+ if(k===l.quiz.a){S.quiz[l.id]=S.quiz["try_"+l.id]?"later":"first";delete S.quiz["try_"+l.id];
+  if(S.quiz[l.id]==="first")gain(10,"quiz");save();renderQuiz();hud()}
+ else{S.quiz["try_"+l.id]=1;save();b.classList.add("wrong");$("qWhy").textContent="Not that one. Try again!"}
+});
+
+// ---------- editor ----------
+const ta=$("code");
+function gut(){const n=ta.value.split("\n").length;$("gutter").textContent=Array.from({length:n},(_,i)=>i+1).join("\n");$("gutter").scrollTop=ta.scrollTop}
+function setCode(c){ta.value=c;gut()}
+ta.addEventListener("input",()=>{const k=lesson()?lesson().id:"sandbox";S.code[k]=ta.value;save();gut()});
+ta.addEventListener("scroll",()=>$("gutter").scrollTop=ta.scrollTop);
+ta.addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();run(false);return}
+ const s=ta.selectionStart,en=ta.selectionEnd;
+ if(e.key==="Tab"&&!e.shiftKey&&s===en){e.preventDefault();ta.setRangeText("    ",s,en,"end");ta.dispatchEvent(new Event("input"))}
+ else if(e.key==="Enter"&&!e.shiftKey){const ln=ta.value.slice(0,s).split("\n").pop();let ind=ln.match(/^\s*/)[0];if(/:\s*$/.test(ln))ind+="    ";if(ind){e.preventDefault();ta.setRangeText("\n"+ind,s,en,"end");ta.dispatchEvent(new Event("input"))}}
+});
+
+// ---------- python ----------
+let py=null,buf=[];
+const PYHELP=`
+import sys, traceback
+def _ci_run(code, ns, limit=400000):
+    count = [0]
+    def tr(frame, event, arg):
+        if frame.f_code.co_filename != "<your code>":
+            return None
+        count[0] += 1
+        if count[0] > limit:
+            raise TimeoutError("Your code ran too long. Is there a loop that never ends?")
+        return tr
+    def _input(prompt=""):
+        print(str(prompt) + "(input() can't type here, so it gets an empty answer)")
+        return ""
+    ns["input"] = _input
+    try:
+        c = compile(code, "<your code>", "exec")
+        sys.settrace(tr)
+        try:
+            exec(c, ns)
+        finally:
+            sys.settrace(None)
+        return ""
+    except BaseException as e:
+        line = None
+        if isinstance(e, SyntaxError) and e.filename == "<your code>":
+            line = e.lineno
+            msg = f"{type(e).__name__}: {e.msg}"
+        else:
+            for fr in traceback.extract_tb(e.__traceback__):
+                if fr.filename == "<your code>":
+                    line = fr.lineno
+            msg = f"{type(e).__name__}: {e}"
+        return (f"Line {line}: " if line else "") + msg
+def _ci_check(check, ns, output, code):
+    env = {"ns": ns, "output": output, "code": code, "lines": [l.strip() for l in output.strip().splitlines()]}
+    try:
+        exec(check, env)
+        return ""
+    except AssertionError as e:
+        return str(e) or "Not quite yet."
+    except Exception as e:
+        return f"Your code works, but the check hit {type(e).__name__}: {e}"
+`;
+const TIPS={SyntaxError:"Python can't read this line. Look for a missing : at the end of if/for/def/while, a missing bracket, or a missing quote.",IndentationError:"Lines inside an if, for, while or def must be pushed in by 4 spaces, and all lined up.",NameError:"Python doesn't know that name. Check the spelling, or put quotes around text.",TypeError:"You're mixing types, like text + number. Try str(number) or an f-string.",ZeroDivisionError:"You can't divide by zero, even in Python.",IndexError:"That position isn't in the list. Remember positions start at 0.",KeyError:"That key isn't in the dictionary. Check the spelling and quotes.",TimeoutError:"Make sure something inside your loop changes, so the loop can end.",AttributeError:"That value doesn't have that ability. Check the spelling after the dot.",ValueError:"The value has the right type but the wrong content."};
+async function boot(){
+ try{
+  py=await loadPyodide();
+  py.setStdout({batched:s=>buf.push(s)});py.setStderr({batched:s=>buf.push(s)});
+  py.runPython(PYHELP);
+  $("engine").classList.add("ok");$("engineTxt").textContent="Python ready";
+ }catch(e){$("engineTxt").textContent="Python couldn't load. Check your connection and reload.";console.error(e)}
+}
+function clearOut(){$("out").innerHTML=`<span class="lab">Output</span>Press Run to see what your code prints.`}
+function exec(code){
+ buf=[];const ns=py.globals.get("dict")();
+ const err=py.globals.get("_ci_run")(code,ns);
+ return{ns,err,out:buf.join("\n")};
+}
+function paint(out,err,extra){
+ const o=$("out");o.innerHTML=`<span class="lab">Output</span>`;
+ const p=document.createElement("span");p.textContent=out||(err?"":"(nothing was printed)");o.appendChild(p);
+ if(err){const e=document.createElement("span");e.className="err";e.textContent=(out?"\n":"")+err;o.appendChild(e);
+  const k=Object.keys(TIPS).find(t=>err.includes(t+":"));if(k){const t=document.createElement("span");t.className="tip";t.textContent="Pip's tip: "+TIPS[k];o.appendChild(t)}}
+ if(extra)o.appendChild(extra);
+}
+async function run(submit,src){
+ if(!py){toast("Python is still waking up, one moment…");return}
+ const code=src??ta.value;
+ $("run").disabled=$("submit").disabled=true;
+ await new Promise(r=>setTimeout(r,20));
+ let r;try{r=exec(code)}catch(e){r={ns:null,err:String(e),out:buf.join("\n")}}
+ $("run").disabled=$("submit").disabled=false;
+ if(!submit){paint(r.out,r.err);r.ns?.destroy?.();return}
+ const l=lesson();
+ if(r.err){paint(r.out,r.err,note("Fix the error first, then submit again.","tip"));r.ns.destroy();return}
+ const fail=py.globals.get("_ci_check")(l.check,r.ns,r.out,code);r.ns.destroy();
+ if(fail){paint(r.out,"",note("Not yet: "+fail,"tip"));return}
+ paint(r.out,"",note("Challenge complete!","okl"));
+ win(l);
+}
+function note(t,c){const s=document.createElement("span");s.className=c;s.style.display="block";s.style.marginTop="8px";s.textContent=t;return s}
+function win(l){
+ const first=!S.done[l.id];let n=0;
+ if(first){S.done[l.id]=1;n=50;if(!S.hint[l.id]){S.bonus[l.id]=1;n+=10}S.xp+=n;save();hud()}
+ $("winTitle").textContent=l.boss?"Dragon tamed!":"Island cleared!";
+ const f=FOOD[l.id];$("winMeal").innerHTML=`<i aria-hidden="true">${f[0]}</i>`;$("winMeal").append(first?`You won a meal for Pip: ${f[1]}! ${f[2]}`:`Pip still remembers the ${f[1].toLowerCase()} from here.`);
+ $("winXp").textContent=first?`+${n} XP${S.bonus[l.id]?" (incl. no-hint bonus)":""}`:"Already cleared. Nice practice!";
+ const i=L.indexOf(l),nx=L[i+1];
+ $("winText").textContent=nx?`Next stop: ${nx.isle}, where you'll learn ${nx.concept}.`:"You've cleared every island. You're a real Python coder now. Try the sandbox and build something of your own!";
+ $("winNext").textContent=nx?"Next island →":"Back to the map";
+ $("win").hidden=false;$("winNext").focus();$("taskXp").textContent="Cleared";
+ if(first)confetti();
+}
+$("winNext").addEventListener("click",()=>{$("win").hidden=true;const i=cur+1;i<L.length?openLesson(i):openMap()});
+$("winStay").addEventListener("click",()=>$("win").hidden=true);
+$("run").addEventListener("click",()=>run(false));
+$("submit").addEventListener("click",()=>run(true));
+$("tryEx").addEventListener("click",()=>run(false,lesson().ex));
+$("resetCode").addEventListener("click",()=>{const l=lesson();setCode(l?l.start:"");S.code[l?l.id:"sandbox"]=ta.value;save();clearOut()});
+$("hintBtn").addEventListener("click",()=>{const l=lesson();S.hint[l.id]=1;save();$("hint").hidden=false;$("hintBtn").hidden=true;$("solBtn").hidden=false});
+$("solBtn").addEventListener("click",()=>{$("sol").hidden=false;$("solBtn").hidden=true});
+$("trail").addEventListener("click",e=>{const b=e.target.closest(".isle");if(b)openLesson(+b.dataset.i)});
+$("continue").addEventListener("click",()=>{const i=L.findIndex(l=>!S.done[l.id]);openLesson(i<0?L.length-1:i)});
+$("openSandbox").addEventListener("click",()=>openLesson("sandbox"));
+$("home").addEventListener("click",openMap);$("back").addEventListener("click",openMap);
+$("resetAll").addEventListener("click",()=>{$("confirmReset").hidden=false;$("noReset").focus()});
+$("noReset").addEventListener("click",()=>$("confirmReset").hidden=true);
+$("yesReset").addEventListener("click",()=>{S=blank();save();badgeSeen=null;$("confirmReset").hidden=true;hud();openMap()});
+addEventListener("keydown",e=>{if(e.key==="Escape"){$("win").hidden=true;$("confirmReset").hidden=true}});
+
+// ---------- start ----------
+function start(d){
+ try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S=Object.assign(blank(),s)}catch(e){}
+ if(d&&d.xp!=null&&!Object.keys(S.done).length)S=Object.assign(blank(),d);
+ hud();
+ if(S.view==="lesson"&&S.cur!=null&&(S.cur==="sandbox"||unlocked(S.cur)))openLesson(S.cur);else openMap();
+ boot();
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
