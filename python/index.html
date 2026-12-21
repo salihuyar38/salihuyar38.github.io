@@ -170,8 +170,8 @@ footer{color:rgb(255 255 255/.75);text-align:center;font-size:14px;padding:10px 
      <div class="badges" id="badges"></div>
     </div>
     <div class="panel">
-     <h2>Pip's pantry</h2>
-     <p class="small" id="pantryTxt" style="margin-top:0">Clear an island to win a meal for Pip.</p>
+     <h2>Dashka's kitchen</h2>
+     <p class="small" id="pantryTxt" style="margin-top:0">Clear an island and Dashka cooks Pip a Ukrainian dish.</p>
      <div class="pantry" id="pantry"></div>
     </div>
     <div class="panel">
@@ -407,18 +407,18 @@ const BADGES=[
 ];
 
 const FOOD={
- print:["🥥","Coconut","Fresh from the beach. Say it out loud!"],
- vars:["🍌","Banana","Stored safely in the cove for later."],
- math:["🍕","Pizza","Sliced fair and square with // and %."],
- str:["🍝","Spaghetti","Long strings, just like Python text."],
- if:["🍉","Watermelon","If it's ripe, eat it. Else, wait."],
- list:["🍢","Skewer","Tasty items lined up in order."],
- for:["🍩","Donut","A loop you can eat."],
- while:["🍜","Noodle soup","Swirls round and round like the whirlpool."],
- func:["🍔","Burger","Stack the parts, get a burger back."],
- dict:["🍱","Bento box","Every snack in its labelled spot."],
- bugs:["🍄","Cave mushroom","Found while hunting bugs in the dark."],
- boss:["🎂","Victory cake","A feast fit for a dragon tamer!"]
+ print:["🍞","Pampushky","Soft garlic buns, warm from the oven."],
+ vars:["🥟","Varenyky","Little dumplings, each one holding a filling, just like a variable."],
+ math:["🥞","Mlyntsi","Thin pancakes, sliced into fair shares."],
+ str:["🥓","Salo","Thin slices on black bread with garlic."],
+ if:["🥔","Deruny","If they're golden, flip them. Else, wait!"],
+ list:["🥬","Holubtsi","Cabbage rolls lined up neatly in the pot."],
+ for:["🥯","Bublyk","A ring-shaped bread: a loop you can eat."],
+ while:["🥣","Kulish","A hearty soup, stirred round and round."],
+ func:["🍗","Chicken Kyiv","Cut it open and the butter comes back out."],
+ dict:["🥗","Olivier salad","Every ingredient in its own little spot."],
+ bugs:["🧀","Syrnyky","Sweet cheese pancakes for a brave bug hunter."],
+ boss:["🍲","Borscht","Dashka's famous borscht, the grand prize for a true Python master. Smachnoho!"]
 };
 
 // ---------- state ----------
@@ -462,7 +462,7 @@ function renderMap(){
  $("continue").textContent=cur<0?"All islands cleared! Replay one":cur===0&&!S.xp?"Start your voyage":`Continue to ${L[cur].isle}`;
  $("badges").innerHTML=BADGES.map(b=>`<div class="badge${b.test(S)?' got':''}">${medal(b.col)}${b.name}</div>`).join("");
  $("pantry").innerHTML=L.map(l=>{const f=FOOD[l.id],g=S.done[l.id];return `<div class="food${g?' got':''}" title="${g?f[1]+': '+f[2]:'Clear '+l.isle+' to win this'}"><i aria-hidden="true">${f[0]}</i>${g?f[1]:'?'}</div>`}).join("");
- $("pantryTxt").textContent=nd?`Pip has eaten ${nd} of 12 meals. Yum!`:"Clear an island to win a meal for Pip.";
+ $("pantryTxt").textContent=nd?nd===12?"Dashka cooked all 12 dishes. Pip is full and happy!":`Dashka has cooked ${nd} of 12 dishes. Borscht waits at the end!`:"Clear an island and Dashka cooks Pip a Ukrainian dish.";
 }
 
 // ---------- lesson ----------
@@ -597,7 +597,7 @@ function win(l){
  const first=!S.done[l.id];let n=0;
  if(first){S.done[l.id]=1;n=50;if(!S.hint[l.id]){S.bonus[l.id]=1;n+=10}S.xp+=n;save();hud()}
  $("winTitle").textContent=l.boss?"Dragon tamed!":"Island cleared!";
- const f=FOOD[l.id];$("winMeal").innerHTML=`<i aria-hidden="true">${f[0]}</i>`;$("winMeal").append(first?`You won a meal for Pip: ${f[1]}! ${f[2]}`:`Pip still remembers the ${f[1].toLowerCase()} from here.`);
+ const f=FOOD[l.id];$("winMeal").innerHTML=`<i aria-hidden="true">${f[0]}</i>`;$("winMeal").append(first?(l.boss?`You won ${f[2]}`:`Dashka cooked Pip ${f[1]}! ${f[2]}`):`Pip still remembers Dashka's ${f[1]} from here.`);
  $("winXp").textContent=first?`+${n} XP${S.bonus[l.id]?" (incl. no-hint bonus)":""}`:"Already cleared. Nice practice!";
  const i=L.indexOf(l),nx=L[i+1];
  $("winText").textContent=nx?`Next stop: ${nx.isle}, where you'll learn ${nx.concept}.`:"You've cleared every island. You're a real Python coder now. Try the sandbox and build something of your own!";
