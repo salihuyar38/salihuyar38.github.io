@@ -57,9 +57,15 @@ const STEPS=[
 ];
 // What people say in the story, by step. Lines in one list are shown one after another.
 const SAY={
- meet:["Hey Dashka! You look nice. I look like a man who has been standing here for only a normal amount of time.","So. You know Cà Phê Phin, the Vietnamese café with the plants in the window? They make a matcha with a coconut cloud on top. I thought we could go. Like a date.","Not like a date. It is a date. I practised that sentence. Come on, I'll walk with you!"],
- cafe:["Welcome to Cà Phê Phin! Two people, one very nervous. Table for two?","Two Matcha Coconut Clouds, then. House rule: the first one is on me if Dashka makes it. I show you the order, you repeat it."],
- cafeDone:["Look at that cloud. Salih, she's better than you.","I put a slice of ube cake on your table, the purple one. Two forks. You're welcome."],
+ meet:["Hey Dashka! You look nice. I look like a man who has been standing here for only a normal amount of time.","So. You know Cà Phê Phin, the Vietnamese café with the plants in the window? They make really good matcha. I thought we could go. Like a date.","Not like a date. It is a date. I practised that sentence. Come on, I'll walk with you!"],
+ // a conversation between several people: [who, line]
+ cafe:[["linh","Welcome to Cà Phê Phin! Two people, one very nervous. What can I get you?"],
+  ["salih","The ube matcha is really good here. Get that one!"],
+  ["dashka","Ube? What is that?"],
+  ["salih","It's something like a potato. You have to try it."],
+  ["dashka","You're taking me out for a potato?"],
+  ["salih","A purple potato. In a matcha. Trust me."],
+  ["linh","He's right, you know. Two ube matchas, coming up! Take the table by the shelf, I'll bring a slice of ube cake too. Two forks."]],
  olena1:["A picnic with Salih? Finally! He has been buying one bread roll at a time just to talk about you.","I'd bake you something special, but my flour is still at the mill. Could you fetch it from Taras?"],
  taras:["Flour for a picnic, hm? In my day we took a potato and a blanket.","It was a good day, actually. Here, take the sack. Don't sneeze."],
  olena2:["Perfect. Give me one minute. Fine, twenty. Pampushky with garlic, still hot.","Garlic for both of you, so it's fair. And here's the key to Garden Street, the best picnic spot in town."],
@@ -92,7 +98,7 @@ const SAY={
 };
 // Questions during dates. Each answer is [what Dashka says, how Salih reacts, how he remembers it at the end].
 const ASK={
- cafesit:["So, be honest. How is the matcha?",[["Like a garden, in a good way","A garden! I'm writing that on the menu.","you said matcha tastes like a garden"],["Like grass with a diploma","Ha! That grass worked very hard for it.","you called matcha grass with a diploma"],["Better because you're here","I need a second. I'm fine. I'm just going to look at this cup.","you said the matcha was better because I was there"]]],
+ cafesit:["So, be honest. How is the ube matcha?",[["Like a garden, in a good way","A garden! I'm writing that on the menu.","you said ube matcha tastes like a garden"],["Best potato I ever drank","I knew it! Nobody believes me about the potato.","you said it was the best potato you ever drank"],["Better because you're here","I need a second. I'm fine. I'm just going to look at this cup.","you said the matcha was better because I was there"]]],
  picnic:["Last strawberry. What do we do?",[["Split it in half","Half each. That's how I know you're serious.","we split the last strawberry"],["It's mine","Fair. I respect that more than I can say.","you ate the last strawberry and looked me in the eye"],["Give it to Murchyk","He sniffed it and walked away. What a man.","we offered the last strawberry to a cat"]]],
  skate:["What do we call that last trick?",[["The Flying Borscht","The Flying Borscht! I'm putting it on a T-shirt.","you invented the Flying Borscht"],["The Salih, because it falls over","Hey! Okay. Yes. That's accurate.","you named a falling trick after me"],["Our trick","Our trick. I like how that sounds.","we got a trick of our own"]]],
  boat:["If this river went anywhere, where would we go?",[["To the sea","Then I'm learning to swim. Starting Monday.","you wanted to go all the way to the sea"],["Around the world, slowly","Slowly is good. I packed a lot of snacks.","we planned to row around the world, slowly"],["Right back here","Right back here. Yeah. Me too.","you'd choose to come right back here"]]],
@@ -100,7 +106,7 @@ const ASK={
  dance:["What was the best part of today?",[["The matcha","Then we go back tomorrow. And the day after.","your favourite part was the matcha"],["The dancing","Even my feet? Even my feet!","your favourite part was the dancing"],["All of it","All of it. Even the geese. Okay, not the geese.","your favourite part was all of it"]]]
 };
 const DATES=[
- {id:"cafesit",t:"Cà Phê Phin",c:"The first one. Two matchas, one ube cake, two forks.",at:[0,0]},
+ {id:"cafesit",t:"Cà Phê Phin",c:"The first one. Two ube matchas. She said yes to the potato.",at:[0,0]},
  {id:"picnic",t:"Picnic on Garden Street",c:"Garlic bread, strawberries, one good napkin.",at:[35,4]},
  {id:"skate",t:"Skate park",c:"One of them can skate.",at:[18,34]},
  {id:"boat",t:"Lanterns on the river",c:"Captain Dashka and her crew of one.",at:[42,25]},

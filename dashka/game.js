@@ -142,8 +142,10 @@ function advance(n=S.step+1){S.step=n;cast();if(is("cafe"))startFollow(...tileXY
 const tileXY=([x,y])=>[x*T+8,y*T+13];
 let lines=null;
 function say(k,arr,done){lines={arr:arr.slice(),done};busy=true;path=null;stick=null;$("stick").hidden=true;const t=$("talk"),w=WHO[k],c=t.querySelector("canvas").getContext("2d");
- c.clearRect(0,0,16,16);if(w){c.drawImage((k==="salih"?salihSheet():sheet(k,k==="dashka"?look():w.look)).down[0],2,k==="salih"&&!is("meet","cafe","cafesit","picnic","skate","boat","dance","stars","free")?0:3,16,16,0,0,16,16)}else c.drawImage(IC[k]||IC.sun,0,0);
+ c.clearRect(0,0,16,16);if(w){c.drawImage((k==="salih"?salihSheet():(k==="dashka"?sheet("me-"+S.outfit,look()):sheet(k,w.look))).down[0],2,k==="salih"&&!is("meet","cafe","cafesit","picnic","skate","boat","dance","stars","free")?0:3,16,16,0,0,16,16)}else c.drawImage(IC[k]||IC.sun,0,0);
  t.querySelector("b").textContent=w?w.name:k==="cat"?"Murchyk":"A note";t.hidden=false;next(true)}
+// several people talking in turn: [[who, line], ...]
+function scene(list,done){if(!list.length)return done();say(list[0][0],[list[0][1]],()=>scene(list.slice(1),done))}
 function next(first){if(!lines)return;if(!lines.arr.length){const d=lines.done;lines=null;busy=false;$("talk").hidden=true;d&&d();return}$("talk").querySelector("p").textContent=lines.arr.shift();SFX.talk()}
 $("talk").addEventListener("click",()=>next());
 // a question with answers to pick from; Salih remembers the answer later
@@ -239,7 +241,7 @@ function photo(i,w=3){const D=DATES[i],p=S.photos.find(p=>p.d===i),X=D.at[0]*T,Y
   const me=sheet("o-"+o.id,{...WHO.dashka.look,...o.look}).down[0],him=sheet(D.id==="gym"?"gymsalih":"datesalih",WHO[D.id==="gym"?"gymsalih":"datesalih"].look).down[0];
   if(D.id==="picnic"){r(20,44,44,16,"#c0392b");for(let k=0;k<5;k++)r(22+k*9,46,5,12,"#f7efe2")}
   if(D.id==="boat"){r(0,0,84,64,"#2b5f86");for(let k=0;k<24;k++)r(rnd(k,1)*84|0,rnd(k,2)*64|0,6,1,"#4d8db3");for(const[a,b]of[[8,12],[66,18],[14,50]]){q.drawImage(glowImg,a-12,b-12,32,32);r(a,b,8,9,"#ffd98a");r(a,b,8,2,"#e2503f")}}
-  if(D.id==="cafesit"){q.drawImage(roomArt,-20,0);q.drawImage(wtable,33,42);q.drawImage(IC.cloud,0,0,16,16,30,38,13,13);q.drawImage(IC.cloud,0,0,16,16,42,38,13,13)}
+  if(D.id==="cafesit"){q.drawImage(roomArt,-20,0);q.drawImage(wtable,33,42);q.drawImage(IC.ubematcha,0,0,16,16,30,38,13,13);q.drawImage(IC.ubematcha,0,0,16,16,42,38,13,13)}
   const y=26,gap=D.id==="cafesit"?8:0;q.drawImage(me,22-gap,y);q.drawImage(him,42+gap,y);
   if(D.id==="boat"){r(12,46,60,10,"#22191f");r(13,47,58,8,"#a56a38");r(13,47,58,2,"#c98a52")}
   const ic={picnic:"berry",skate:"board",gym:"dumbbell"}[D.id];if(ic)q.drawImage(IC[ic],D.id==="skate"?24:34,D.id==="skate"?50:44);
@@ -260,14 +262,14 @@ function finale(){const m=Math.max(1,Math.round(S.time/60));SFX.win();open(`<h2>
  $("panel").querySelectorAll("[data-ph]").forEach(e=>e.append(photo(+e.dataset.ph,2)));$("fOk").onclick=()=>{close();love=4;toast("Salih is up for another date any time","heart")}}
 const memory=()=>Object.entries(S.ans).filter(([k])=>ASK[k]).map(([k,i])=>ASK[k][1][i][2]);
 function sitDown(t){[S.x,S.y]=tileXY(t);P.dir="up";path=null;
- if(is("cafesit")){[F.x,F.y]=tileXY([6,39]);F.dir="left";F.go=false;trail=[];P.dir="right";say("salih",["Two matchas, one purple cake, and you. I'm doing great."],()=>ask("cafesit",()=>say("salih",["Next time I want to do something bigger. A picnic!","I'd ask Olena about bread, but she laughs every time I say your name. Could you?"],()=>snap("cafesit",()=>{go(60,10);leave()}))));return}
+ if(is("cafesit")){[F.x,F.y]=tileXY([6,39]);F.dir="left";F.go=false;trail=[];P.dir="right";say("salih",["Two purple potatoes and you. I'm doing great."],()=>ask("cafesit",()=>say("salih",["Next time I want to do something bigger. A picnic!","I'd ask Olena about bread, but she laughs every time I say your name. Could you?"],()=>snap("cafesit",()=>{go(60,10);leave()}))));return}
  if(is("seat"))return dinner(()=>go(60,30));
  if(is("stars")){[F.x,F.y]=tileXY([40,26]);F.dir="up";F.go=false;trail=[];const m=memory();
   say("salih",["I want to remember all of today.",...(m.length>2?[`Like how ${m[0]}.`,`Or that ${m[1]}, and ${m[m.length-1]}.`]:[]),"Hey, look up. Do you see that?"],()=>stars(()=>{love=6;say("salih",["Matcha tomorrow? Same table?"],()=>snap("stars",()=>{go(100,50);finale()}))}))}}
 function talk(k){const line=SAY[STEPS[S.step].id];
  const next=(who,xp,c,after)=>k===who&&(say(k,line,()=>{go(xp,c);after&&after()}),true);
  if(is("meet")&&next("salih",20,5))return;
- if(is("cafe")&&k==="linh")return say(k,line,()=>matcha(()=>say(k,SAY.cafeDone,()=>{go(40,10);prize("cloud","Two Matcha Coconut Clouds")})));
+ if(is("cafe")&&k==="linh")return scene(SAY.cafe,()=>{go(40,10);prize("ubematcha","Two ube matchas")});
  if(is("olena1")&&next("olena",20,5))return;
  if(is("taras")&&next("taras",30,10,()=>prize("flour","Sack of flour")))return;
  if(is("olena2")&&next("olena",50,15,()=>prize("bread","Pampushky! Garden Street is open")))return;
@@ -372,7 +374,7 @@ let glow=null;const glowImg=mk(64,64,(r,q)=>{const G=q.createRadialGradient(32,3
 const shadow=(x,y,w)=>{cx.fillStyle="rgba(20,40,30,.28)";cx.fillRect(x-w/2|0,y-1,w,3);cx.fillRect((x-w/2|0)+1,y-2,w-2,5)};
 function drawRoom(){const X=ROOM.x*T,Y=ROOM.y*T;camX=Math.round(vw>=160?X+80-vw/2:Math.max(X,Math.min(X+160-vw,S.x-vw/2)));camY=Math.round(Y+68-vh/2);
  cx.setTransform(1,0,0,1,0,0);cx.fillStyle="#14181a";cx.fillRect(0,0,vw,vh);cx.translate(-camX,-camY);cx.fillStyle="#22191f";cx.fillRect(X-4,Y-4,168,136);cx.drawImage(roomArt,X,Y);
- const L=roomObjs.slice();if(drinksOn())L.push({base:40*T,draw(){cx.drawImage(IC.cloud,0,0,16,16,5*T-3,39*T-5,12,12);cx.drawImage(IC.cloud,0,0,16,16,5*T+8,39*T-5,12,12);cx.drawImage(IC.ube,0,0,16,16,5*T+2,39*T+1,12,12)}});
+ const L=roomObjs.slice();if(drinksOn())L.push({base:40*T,draw(){cx.drawImage(IC.ubematcha,0,0,16,16,5*T-3,39*T-5,12,12);cx.drawImage(IC.ubematcha,0,0,16,16,5*T+8,39*T-5,12,12);cx.drawImage(IC.ube,0,0,16,16,5*T+2,39*T+1,12,12)}});
  for(const n of npcs)if(inRoom(n.tx,n.ty))L.push({base:n.y,draw(){cx.drawImage(sheet(n.k,WHO[n.k].look)[n.dir][0],n.x-10|0,(n.y-27|0)+(Math.sin(clock*2.2)>.6?-1:0))}});
  L.push({base:S.y,draw(){shadow(S.x,S.y,12);cx.drawImage(sheet("me-"+S.outfit,look())[P.dir][P.moving?[0,1,0,2][(P.f|0)%4]:0],S.x-10|0,S.y-28|0)}});
  if(follows())L.push({base:F.y-.1,draw(){shadow(F.x,F.y,12);cx.drawImage(salihSheet()[F.dir][F.go?[0,1,0,2][(F.f|0)%4]:0],F.x-10|0,F.y-28|0)}});
