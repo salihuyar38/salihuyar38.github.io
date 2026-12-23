@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14302c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dashka's Town">
+<title>Dashka's Town</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Pixelify+Sans:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f4fbf4;--soft:#b9d3c6;--deep:#14302c;--deep2:#1f463f;--sun:#ffd23f;--beet:#c21f5b;--beet2:#8d1240}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#1d4a35;color:var(--ink);font:17px/1.45 "Atkinson Hyperlegible",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#game{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;touch-action:none;display:block}
+h1,h2,b.name,.goal b,.btn,#act{font-family:"Pixelify Sans","Atkinson Hyperlegible",sans-serif}
+h1,h2,b.name,.goal b,.btn,#act,.count{font-variant-ligatures:none}
+h1,h2{margin:0;line-height:1.05;font-weight:700}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.px{background:var(--deep);box-shadow:0 0 0 3px #0b1d1a,0 4px 0 3px #0b1d1a}
+.btn{min-height:48px;padding:8px 22px;font-size:20px;font-weight:700;background:var(--beet);box-shadow:0 0 0 3px #0b1d1a,inset 0 -5px 0 var(--beet2)}
+.btn:active{transform:translateY(2px)}
+.btn.alt{background:var(--deep2);box-shadow:0 0 0 3px #0b1d1a,inset 0 -5px 0 #14302c}
+.btn[disabled]{opacity:.45;cursor:default}
+/* HUD */
+#hud{position:fixed;inset:calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) auto calc(12px + env(safe-area-inset-left));display:flex;gap:12px;align-items:flex-start;justify-content:space-between;pointer-events:none}
+.goal{padding:8px 12px;max-width:min(340px,64vw);font-size:15px;line-height:1.3}
+.goal b{display:block;color:var(--sun);font-size:18px}
+.right{display:flex;gap:10px;pointer-events:auto}
+.lvl{padding:7px 11px;font-size:14px;line-height:1.25;pointer-events:none;white-space:nowrap}
+.lvl i{display:block;height:6px;background:#0b1d1a;margin-top:4px}.lvl i u{display:block;height:100%;background:var(--sun)}
+.sq{width:48px;height:48px;display:grid;place-items:center;padding:0}
+canvas.ic{image-rendering:pixelated;display:block}
+#act{position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));min-width:104px;height:72px;padding:0 18px;font-size:22px;font-weight:700;background:var(--beet);box-shadow:0 0 0 3px #0b1d1a,inset 0 -6px 0 var(--beet2)}
+#stick{position:fixed;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;background:rgb(11 29 26/.35);border:3px solid rgb(255 255 255/.5);pointer-events:none}
+#stick i{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:rgb(255 255 255/.8)}
+#toast{position:fixed;left:50%;top:104px;transform:translateX(-50%);padding:10px 18px;text-align:center;width:max-content;max-width:88vw;pointer-events:none;display:flex;align-items:center;gap:10px}
+/* dialogue */
+#talk{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(680px,calc(100vw - 28px));padding:14px 16px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 16px;cursor:pointer;text-align:left}
+#talk canvas{grid-row:1/3;width:72px;height:72px;background:#8fc7a0;image-rendering:pixelated}
+#talk b.name{color:var(--sun);font-size:20px;line-height:1.1}
+#talk p{margin:0;min-height:3.1em;font-size:18px}
+#talk small{position:absolute;right:14px;bottom:6px;font-size:13px;color:var(--soft)}
+#picks{grid-column:2;display:grid;gap:8px}#picks:empty{display:none}#picks button{min-height:46px;padding:8px 14px;text-align:left;background:var(--deep2);font-size:17px}#picks button:hover,#picks button:focus-visible{background:var(--beet)}
+#talk.asking{cursor:default}#talk.asking small{display:none}#talk.asking p{min-height:0;padding-bottom:4px}
+.pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.pad button{height:60px;background:var(--deep2);display:grid;place-items:center;font-size:24px;touch-action:none}.pad button:active{background:var(--beet)}.pad.two{grid-template-columns:72px 72px;margin:0 0 0 auto}
+.seq{display:flex;gap:6px;min-height:40px}.mini{display:block;width:min(100%,calc(var(--mh,48vh)*var(--r)));height:auto;margin:0 auto;image-rendering:pixelated;touch-action:none;background:#0b1d1a}
+.pola{margin:0;width:min(290px,100%);background:#fbfaf5;color:#26312e;padding:10px 10px 12px}.pola canvas{width:100%!important}.pola span{display:block}.pola canvas{display:block}.pola figcaption{font-size:15px;line-height:1.3;margin-top:8px}.pola figcaption b{display:block}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}.album .pola{width:auto;padding:7px 7px 9px}.album canvas{width:100%!important}.album figcaption{font-size:14px}.empty{aspect-ratio:84/64;background:#c9d2cc}
+/* panels */
+.over{position:fixed;inset:0;display:grid;place-items:center;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));background:rgb(8 24 20/.55);overflow:auto}
+.panel{width:min(520px,100%);padding:20px;max-height:100%;overflow:auto}
+.panel h2{font-size:32px;color:var(--sun);margin-bottom:8px}
+.panel p{margin:0 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:16px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px}
+.items>*{background:var(--deep2);padding:10px 6px 8px;display:grid;justify-items:center;gap:6px;font-size:14px;line-height:1.2;text-align:center;min-height:86px}
+.items button.on{box-shadow:inset 0 0 0 3px var(--sun)}
+.items button.lit{background:var(--sun);color:#14302c}
+.bar{position:relative;height:44px;background:#0b1d1a;margin:14px 0}
+.bar i{position:absolute;top:0;bottom:0;background:#3fae6a}.bar u{position:absolute;top:-6px;bottom:-6px;width:6px;background:#fff}
+.ring{position:relative;width:200px;height:200px;margin:8px auto;display:grid;place-items:center}
+.ring i{position:absolute;border:6px solid var(--sun);border-radius:50%}
+.ring::before{content:"";position:absolute;width:104px;height:104px;border-radius:50%;border:12px solid #3fae6a}
+.count{font-family:"Pixelify Sans";font-size:30px}
+/* title */
+#title{align-items:end;justify-items:start;background:linear-gradient(90deg,rgb(8 24 20/.82),rgb(8 24 20/.35) 60%,transparent);padding:clamp(20px,6vw,72px)}
+#title h1{font-size:clamp(52px,11vw,104px);line-height:.92;color:var(--sun);text-shadow:4px 4px 0 var(--beet2)}
+#title p{max-width:34ch;font-size:19px;margin:16px 0 22px}
+#title small{display:block;margin-top:20px;font-size:14px;color:#dcebe2;max-width:46ch}
+@media(max-height:480px){.panel{padding:12px 18px;width:min(640px,100%)}.panel h2{font-size:24px}.panel p{margin-bottom:8px}.row{margin-top:8px}.mini{--mh:36vh}.pad{margin-top:8px}.pad button{height:46px}.ring{height:170px}#title h1{font-size:52px}#title h1 br{display:none}#title p{margin:8px 0 12px}#title small{margin-top:10px}}
+@media(max-width:560px){.lvl span{display:none}.goal{font-size:14px}.goal b{font-size:17px}#title{background:linear-gradient(0deg,rgb(8 24 20/.92) 45%,transparent)}#talk{grid-template-columns:56px minmax(0,1fr);gap:4px 12px}#talk canvas{width:56px;height:56px}#talk p{font-size:17px;min-height:4.4em;padding-bottom:12px}}
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Dashka's Town, a walking adventure game"></canvas>
+<div id="hud" hidden>
+ <div class="goal px" aria-live="polite"><b id="qt"></b><span id="qg"></span></div>
+ <div class="right">
+  <div class="lvl px"><span id="rank"></span> Lv <b id="lv"></b><i><u id="xp"></u></i></div>
+  <button class="sq px" id="bagBtn" aria-label="Open bag"></button>
+ </div>
+</div>
+<button id="act" hidden></button>
+<div id="stick" hidden><i></i></div>
+<div id="toast" class="px" role="status" hidden></div>
+<div id="talk" class="px" role="group" hidden><canvas width="16" height="16"></canvas><b class="name"></b><p aria-live="polite"></p><div id="picks"></div><small>tap or space</small></div>
+<div class="over" id="over" hidden><div class="panel px" id="panel" role="dialog" aria-modal="true"></div></div>
+<div class="over" id="title"><div>
+ <h1>Dashka's <br>Town</h1>
+ <p>Salih asked Dashka out for matcha. One date turns into a picnic, a boat ride and a very long evening.</p>
+ <div class="row" style="margin:0"><button class="btn" id="play">Play</button><button class="btn alt" id="fresh" hidden>New game</button></div>
+ <small>Tap where you want to go, or drag to walk. On a keyboard: arrows or WASD, and space to talk. Progress is saved on this device.</small>
+</div></div>
+<script src="data.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
