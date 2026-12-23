@@ -25,7 +25,7 @@ build(18,25,4,3,{roof:"#3f7f8c",wall:"#f7f1e4",flowers:1,chimney:1,door:1,doorc:
 build(37,16,4,3,{roof:"#565b63",wall:"#26282d",sign:"phin",trim:"#6b3f22",doorc:"#7b4a2b",door:0,phin:1});
 build(5,17,4,4,{roof:"#8a5a3a",wall:"#d9d3c6",brick:1,door:2});
 build(26,2,5,3,{roof:"#7a549c",wall:"#f3e9e0",flowers:1,chimney:1,door:2});
-build(34,2,4,3,{roof:"#4b8a62",wall:"#f4ead2",flowers:1,door:1});
+build(34,2,4,3,{roof:"#8c3b2e",wall:"#e9e2d3",sign:"borscht",door:1,doorc:"#2b2d32",ruta:1});
 build(9,2,4,2,{roof:"#a33b32",wall:"#c65b48",brick:1,door:1});
 build(49,3,7,3,{roof:"#4a5563",wall:"#c7ccd0",sign:"dumbbell",brick:1,door:3});
 build(49,17,3,3,{roof:"#7d5a94",wall:"#f1e6ee",sign:"sun",awning:"#8a4f7d",door:1});
@@ -81,48 +81,52 @@ const SUNS=[[34,28],[13,18],[20,8],[39,3],[3,3],[40,27],[24,41],[39,38],[56,27],
 const BERRIES=[];for(let y=5;y<=9;y+=2)for(let x=4;x<=12;x+=2)BERRIES.push([x,y]);
 const PLANKS=[[39,35],[35,37],[19,37]];
 const CATS=[[38,8],[20,4],[35,8]];
-const fresh=()=>({step:0,xp:0,coins:0,x:23.5*T,y:28.7*T,suns:[],berries:[],planks:[],cat:0,owned:["vysh"],outfit:"vysh",board:false,time:0,ans:{},photos:[],invited:[],v:2});
+const fresh=()=>({step:0,xp:0,coins:0,x:23.5*T,y:28.7*T,suns:[],berries:[],planks:[],cat:0,owned:["vysh"],outfit:"vysh",board:false,time:0,ans:{},ruta:0,photos:[],invited:[],v:2});
 let S=fresh(),playing=false,busy=false;
 const convert=s=>!s?null:s.v===2?{...fresh(),...s}:s.v===1?{...fresh(),coins:s.coins,suns:s.suns.filter(i=>i<SUNS.length),owned:s.owned,outfit:s.outfit}:null;
 const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));return convert(s)}catch{return null}};
 const save=()=>{if(playing)try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const level=()=>1+Math.floor(S.xp/100),rank=()=>RANKS[Math.min(RANKS.length-1,Math.floor((level()-1)/3))];
 const look=()=>({...WHO.dashka.look,...OUTFITS.find(o=>o.id===S.outfit).look});
-const bag=()=>{const b=[],add=(k,on,n)=>on&&b.push([k,n]);add("flour",is("olena2"));add("bread",since("halyna1")&&before("bohdan1"));add("cat",is("halyna2"));
+const bag=()=>{const b=[],add=(k,on,n)=>on&&b.push([k,n]);add("flour",is("olena2"));add("bread",since("halyna1")&&before("bohdan1"));add("cat",is("halyna2"));add("beet",since("petro1")&&before("bohdan1"));
  add("berry",since("berries")&&before("bohdan1"),since("petro2")?8:S.berries.length);add("plank",since("planks")&&before("ivan1"),S.planks.length);add("sun",S.suns.length,S.suns.length);return b};
 
-/* ---------- inside the café: a 10 by 8 room kept under the woods in the south-west corner ---------- */
-const ROOM={x:2,y:34,w:10,h:8},DOOR=[37,19],EXIT=[6,41];
-const inRoom=(tx,ty)=>tx<13&&ty>32,inside=()=>inRoom(S.x/T,(S.y-2)/T);
-const FURN=[[wtable,5,39],[stool,9,39],[wtable,10,39],[bigplant,2,41],[bigplant,11,41],[stool,9,41]];
-const roomObjs=[{img:counter,x:8*T-1,y:37*T-30,base:37*T-1},...FURN.map(([img,x,y])=>({img,x:x*T+(16-img.width)/2|0,y:(y+1)*T-img.height,base:(y+1)*T-1}))];
-const roomSolid=(x,y)=>x<ROOM.x||x>=ROOM.x+ROOM.w||y<36||y>=ROOM.y+ROOM.h||y===36&&x>=8||FURN.some(f=>f[1]===x&&f[2]===y);
-const drinksOn=()=>is("cafesit");
-function enter(){[S.x,S.y]=tileXY([EXIT[0],EXIT[1]]);P.dir="up";path=null;SFX.open();if(follows())startFollow(S.x+12,S.y);hud()}
-function leave(){[S.x,S.y]=tileXY(DOOR);P.dir="down";path=null;SFX.open();if(follows())startFollow(S.x+12,S.y);hud()}
+/* ---------- inside: two 10 by 8 rooms, kept under the woods in the south corners of the map ---------- */
+const furnish=l=>l.map(([img,x,y])=>({img,tx:x,ty:y,x:x*T+(16-img.width)/2|0,y:(y+1)*T-img.height,base:(y+1)*T-1}));
+const ROOMS=[
+ {id:"phin",x:2,y:34,has:(x,y)=>x<13&&y>32,door:[37,19],exit:[6,41],art:roomArt,glow:.16,wall:(x,y)=>y===36&&x>=8,open:()=>since("cafe"),
+  objs:[{img:counter,x:8*T-1,y:37*T-30,base:37*T-1},...furnish([[wtable,5,39],[stool,9,39],[wtable,10,39],[bigplant,2,41],[bigplant,11,41],[stool,9,41]])]},
+ {id:"ruta",x:48,y:34,has:(x,y)=>x>47&&y>32,door:[35,5],exit:[52,41],art:rutaArt,glow:.3,wall:(x,y)=>y===36&&(x>=55||x<=52),open:()=>since("bohdan1")||is("picnic")&&!!S.ruta,
+  objs:[{img:pass,x:55*T-1,y:37*T-30,base:37*T-1},...furnish([[rtable,50,39],[chair,55,39],[rtable,56,39],[vase,48,41],[vase,57,41],[chair,55,41],[rtable,56,41]])],lamps:[49,54.5]}
+];
+const roomAt=(tx,ty)=>ROOMS.find(q=>q.has(tx,ty)),inside=()=>roomAt(S.x/T,(S.y-2)/T);
+const roomSolid=(q,x,y)=>x<q.x||x>=q.x+10||y<36||y>=q.y+8||q.wall(x,y)||q.objs.some(f=>f.tx===x&&f.ty===y);
+let served=false; // the borscht is on the table
+function go2(t,dir){[S.x,S.y]=tileXY(t);P.dir=dir;path=null;SFX.open();if(follows())startFollow(S.x+12,S.y);hud()}
+const enter=(q=ROOMS[0])=>go2(q.exit,"up"),leave=()=>go2(inside().door,"down");
 
 /* ---------- people ---------- */
-const HOME={salih:[30,18],olena:[22,20],taras:[9,21],halyna:[31,5],petro:[13,5],bohdan:[42,21],mia:[23,35],ivan:[45,28],linh:[8,35],marko:[51,20],solomiya:[56,20],gymsalih:[53,7]};
+const HOME={oksana:[56,35],salih:[30,18],olena:[22,20],taras:[9,21],halyna:[31,5],petro:[13,5],bohdan:[42,21],mia:[23,35],ivan:[45,28],linh:[8,35],marko:[51,20],solomiya:[56,20],gymsalih:[53,7]};
 const TABLE={olena:[25,20],taras:[26,20],halyna:[27,20],petro:[29,20],bohdan:[30,20],mia:[31,20],ivan:[26,23],linh:[27,23],solomiya:[30,23],salih:[29,23],marko:[31,23]};
-const SEAT=[28,23],SALIH={picnic:[39,8],skate:[20,35],boat:[46,27],dance:[33,23],free:[41,26]},SITS={cafesit:[4,39],seat:SEAT,stars:[39,26]};
+const SEAT=[28,23],SALIH={picnic:[36,6],skate:[20,35],boat:[46,27],dance:[33,23],free:[41,26]},SITS={cafesit:[4,39],picnic:[49,39],seat:SEAT,stars:[39,26]};
 let npcs=[];
 const away=()=>since("olena1")&&before("picnic"); // Salih is at the Ausländerbehörde
-const party=()=>since("seat"),follows=()=>is("cafe","cafesit","stars");
-function cast(){const d=party();npcs=Object.entries(d?TABLE:HOME).filter(([k])=>k==="salih"?!follows()&&!is("note","gym")&&!away():k==="gymsalih"?is("note","gym"):true)
+const party=()=>since("seat"),follows=()=>is("cafe","cafesit","stars")||is("picnic")&&!!S.ruta;
+function cast(){const d=party();npcs=Object.entries(d?{...TABLE,oksana:HOME.oksana}:HOME).filter(([k])=>k==="salih"?!follows()&&!is("note","gym")&&!away():k==="gymsalih"?is("note","gym"):true)
  .map(([k,[x,y]])=>{if(k==="salih"&&SALIH[STEPS[S.step].id])[x,y]=SALIH[STEPS[S.step].id];return{k,x:x*T+8,y:y*T+13,tx:x,ty:y,dir:d&&y===23&&k!=="salih"||k==="salih"&&is("seat")?"up":"down"}})}
 const salihSheet=()=>{const k=is("meet","cafe","cafesit","picnic","skate","boat","dance","stars","free")?"datesalih":"salih";return sheet(k,WHO[k].look)};
-const noteOn=()=>is("note","gym")||away(),tableOn=()=>since("dinner"),blanketOn=()=>since("petro1");
+const noteOn=()=>is("note","gym")||away(),tableOn=()=>since("dinner");
 // Salih walks behind Dashka on some dates
 let F={x:0,y:0,dir:"down",f:0},trail=[];
 function startFollow(x,y){F={x,y,dir:"down",f:0,go:false};trail=[];const n=Math.max(1,Math.hypot(S.x-x,S.y-y)/3|0);for(let i=1;i<=n;i++)trail.push([x+(S.x-x)*i/n,y+(S.y-y)*i/n])}
 // Salih runs out of the café, Dashka stays at the table
 let running=null;
 function runOff(done){busy=true;trail=[];running=done;SFX.open()}
-function runStep(d){F.dir="down";F.go=true;F.f+=d*14;F.y+=78*d;if(F.y>tileXY(EXIT)[1]+4){const f=running;running=null;F.hide=true;F.go=false;setTimeout(f,700)}}
+function runStep(d){F.dir="down";F.go=true;F.f+=d*14;F.y+=78*d;if(F.y>tileXY(ROOMS[0].exit)[1]+4){const f=running;running=null;F.hide=true;F.go=false;setTimeout(f,700)}}
 function followStep(d){const l=trail[trail.length-1];if(!l||Math.hypot(l[0]-S.x,l[1]-S.y)>=3)trail.push([S.x,S.y]);F.go=false;
  for(let left=(S.board?135:90)*d;left>0&&trail.length>7;){const[x,y]=trail[0],dx=x-F.x,dy=y-F.y,m=Math.hypot(dx,dy);if(m>.3)F.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):dy>0?"down":"up";F.go=true;if(m<=left){F.x=x;F.y=y;left-=m;trail.shift()}else{F.x+=dx/m*left;F.y+=dy/m*left;left=0}}
  F.f=F.go?F.f+d*8:0}
-const isSolid=(x,y)=>{if(x<0||y<0||x>=W||y>=H)return true;if(inRoom(x,y))return roomSolid(x,y);if(solid[at(x,y)])return true;
+const isSolid=(x,y)=>{if(x<0||y<0||x>=W||y>=H)return true;const q=roomAt(x,y);if(q)return roomSolid(q,x,y);if(solid[at(x,y)])return true;
  if(before("ivan1")&&y>=22&&y<=23&&(x===44||x===45))return true;
  for(let i=0;i<GATES.length;i++)if(before(GATES[i].from)&&gtiles[i].some(q=>q[0]===x&&q[1]===y))return true;
  if(noteOn()&&x===29&&y===17)return true;
@@ -140,7 +144,7 @@ const SFX={talk:()=>beep([420],.04),pick:()=>beep([660,880]),win:()=>beep([523,6
 
 /* ---------- UI ---------- */
 let toastT;const toast=(txt,ic)=>{const t=$("toast");t.textContent="";if(ic)t.append(iconEl(ic,2));t.append(txt);t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2800)};
-function hud(){const s=STEPS[S.step];$("qt").textContent=s.t;let goal=is("cafe")&&inside()?"Order at the counter with Linh":s.g;if(is("berries"))goal+=` (${S.berries.length}/8)`;if(is("planks"))goal+=` (${S.planks.length}/3)`;if(is("guests"))goal+=` (${S.invited.length}/3)`;if(is("free"))goal+=` (${S.suns.length}/${SUNS.length})`;
+function hud(){const s=STEPS[S.step];$("qt").textContent=s.t;let goal=is("cafe")&&inside()?"Order at the counter with Linh":is("picnic")&&S.ruta?inside()?"Sit down at the table on the left":"Go into Ruta with Salih":s.g;if(is("berries"))goal+=` (${S.berries.length}/8)`;if(is("planks"))goal+=` (${S.planks.length}/3)`;if(is("guests"))goal+=` (${S.invited.length}/3)`;if(is("free"))goal+=` (${S.suns.length}/${SUNS.length})`;
  $("qg").textContent=goal;$("rank").textContent=rank();$("lv").textContent=level();$("xp").style.width=S.xp%100+"%"}
 function gain(xp,coins){const a=level(),r0=rank();S.xp+=xp;S.coins+=coins;if(level()>a){SFX.win();setTimeout(()=>toast(rank()!==r0?`Level ${level()}: ${rank()}!`:`Level ${level()}!`,"sun"),900)}hud()}
 function advance(n=S.step+1){S.step=n;cast();if(is("cafe"))startFollow(...tileXY(HOME.salih));if(is("stars"))startFollow(...tileXY(SALIH.dance));hud();save()}
@@ -244,12 +248,12 @@ function stars(done){const H=[[80,38],[96,24],[116,26],[124,44],[112,66],[80,92]
 function photo(i,w=3){const D=DATES[i],p=S.photos.find(p=>p.d===i),X=D.at[0]*T,Y=D.at[1]*T;const o=OUTFITS.find(o=>o.id===(p?.o||"vysh"));
  const c=mk(84,64,(r,q)=>{q.drawImage(ground,-X,-Y);for(const b of objs)if(b.x<X+84&&b.x+b.img.width>X&&b.y<Y+64&&b.y+b.img.height>Y&&b.base<Y+52)q.drawImage(b.img,b.x-X,b.y-Y);
   const me=sheet("o-"+o.id,{...WHO.dashka.look,...o.look}).down[0],him=sheet(D.id==="gym"?"gymsalih":"datesalih",WHO[D.id==="gym"?"gymsalih":"datesalih"].look).down[0];
-  if(D.id==="picnic"){r(20,44,44,16,"#c0392b");for(let k=0;k<5;k++)r(22+k*9,46,5,12,"#f7efe2")}
   if(D.id==="boat"){r(0,0,84,64,"#2b5f86");for(let k=0;k<24;k++)r(rnd(k,1)*84|0,rnd(k,2)*64|0,6,1,"#4d8db3");for(const[a,b]of[[8,12],[66,18],[14,50]]){q.drawImage(glowImg,a-12,b-12,32,32);r(a,b,8,9,"#ffd98a");r(a,b,8,2,"#e2503f")}}
   if(D.id==="cafesit"){q.drawImage(roomArt,-20,0);q.drawImage(wtable,33,42);q.drawImage(IC.ubematcha,0,0,16,16,30,38,13,13);q.drawImage(IC.ubematcha,0,0,16,16,42,38,13,13)}
-  const y=26,gap=D.id==="cafesit"?8:0;q.drawImage(me,22-gap,y);q.drawImage(him,42+gap,y);
+  if(D.id==="picnic"){q.drawImage(rutaArt,-42,0);q.drawImage(rtable,32,42);q.drawImage(IC.borscht,0,0,16,16,29,38,13,13);q.drawImage(IC.borscht,0,0,16,16,42,38,13,13)}
+  const y=26,gap=D.id==="cafesit"||D.id==="picnic"?9:0;q.drawImage(me,22-gap,y);q.drawImage(him,42+gap,y);
   if(D.id==="boat"){r(12,46,60,10,"#22191f");r(13,47,58,8,"#a56a38");r(13,47,58,2,"#c98a52")}
-  const ic={picnic:"berry",skate:"board",gym:"dumbbell"}[D.id];if(ic)q.drawImage(IC[ic],D.id==="skate"?24:34,D.id==="skate"?50:44);
+  const ic={skate:"board",gym:"dumbbell"}[D.id];if(ic)q.drawImage(IC[ic],D.id==="skate"?24:34,D.id==="skate"?50:44);
   if(D.id==="dance"||D.id==="stars"){q.globalCompositeOperation="multiply";r(0,0,84,64,"#8a84c4");q.globalCompositeOperation="source-over"}
   q.drawImage(IC.heart,0,0,16,16,37,14,10,10)});c.className="ic";c.style.width=84*w+"px";c.style.height="auto";c.style.maxWidth="100%";return c}
 function snap(id,done){const i=DATES.findIndex(d=>d.id===id),again=S.photos.some(p=>p.d===i);if(!again)S.photos.push({d:i,o:S.outfit});save();if(again){done&&done();return}
@@ -268,6 +272,8 @@ function finale(){const m=Math.max(1,Math.round(S.time/60));SFX.win();open(`<h2>
 const memory=()=>Object.entries(S.ans).filter(([k])=>ASK[k]).map(([k,i])=>ASK[k][1][i][2]);
 function sitDown(t){[S.x,S.y]=tileXY(t);P.dir="up";path=null;
  if(is("cafesit")){[F.x,F.y]=tileXY([6,39]);F.dir="left";F.go=false;trail=[];P.dir="right";say("salih",["Two purple potatoes and you. I'm doing great."],()=>ask("cafesit",()=>snap("cafesit",()=>{F.dir="down";beep([880,660,880,660],.1);scene(SAY.leaving,()=>runOff(()=>scene(SAY.afterLeaving,()=>{go(60,10);leave()})))})));return}
+ if(is("picnic")){[F.x,F.y]=tileXY([51,39]);F.dir="left";F.go=false;trail=[];P.dir="right";
+  scene(SAY.ruta.slice(0,3),()=>{served=true;SFX.pick();scene(SAY.ruta.slice(3),()=>ask("picnic",()=>snap("picnic",()=>say("salih",SAY.picnicDone,()=>{served=false;go(60,15);leave()}))))});return}
  if(is("seat"))return dinner(()=>go(60,30));
  if(is("stars")){[F.x,F.y]=tileXY([40,26]);F.dir="up";F.go=false;trail=[];const m=memory();
   say("salih",["I want to remember all of today.",...(m.length>2?[`Like how ${m[0]}.`,`Or that ${m[1]}, and ${m[m.length-1]}.`]:[]),"Hey, look up. Do you see that?"],()=>stars(()=>{love=6;say("salih",["Matcha tomorrow? Same table?"],()=>snap("stars",()=>{go(100,50);finale()}))}))}}
@@ -279,12 +285,12 @@ function talk(k){const line=SAY[STEPS[S.step].id];
  if(is("taras")&&next("taras",30,10,()=>prize("flour","Sack of flour")))return;
  if(is("olena2")&&next("olena",50,15,()=>prize("bread","Pampushky! Garden Street is open")))return;
  if(is("halyna1")&&next("halyna",20,5))return;
- if(is("halyna2")&&next("halyna",50,15,()=>prize("berry","A picnic blanket! The farm is open")))return;
+ if(is("halyna2")&&next("halyna",50,15,()=>prize("beet","Beets! The farm is open")))return;
  if(is("petro1")&&next("petro",20,5))return;
  if(is("berries")&&k==="petro")return say(k,[`That's ${S.berries.length}. Bring me eight and we'll talk.`]);
  if(is("petro2")&&next("petro",40,15,()=>{S.board=true;save();prize("board","Skateboard! You move much faster now")}))return;
  if(k==="salih"){
-  if(is("picnic"))return say(k,line,()=>ask("picnic",()=>say(k,SAY.picnicDone,()=>snap("picnic",()=>go(60,15)))));
+  if(is("picnic"))return say(k,line,()=>{const n=npcs.find(n=>n.k==="salih");S.ruta=1;cast();startFollow(n.x,n.y);hud();save()});
   if(is("skate"))return say(k,line,()=>skate(()=>ask("skate",()=>say(k,SAY.skateDone,()=>snap("skate",()=>go(60,15))))));
   if(is("boat"))return say(k,line,()=>boat(()=>ask("boat",()=>say(k,SAY.boatDone,()=>snap("boat",()=>go(70,20))))));
   if(is("dinner"))return say(k,line,()=>{go(30,10);SFX.open()});
@@ -297,20 +303,21 @@ function talk(k){const line=SAY[STEPS[S.step].id];
  if(is("ivan1")&&k==="ivan")return say(k,line,()=>fishing(()=>say(k,SAY.ivanDone,()=>{go(50,20);prize("fish","Ivan's boat is yours")})));
  if(is("dress")&&k==="solomiya")return say(k,line,()=>shop(()=>say(k,SAY.dressDone,()=>go(40,0))));
  if(is("guests")&&GUESTS.includes(k)&&!S.invited.includes(k))return say(k,SAY[k==="taras"?"taras_inv":k],()=>{S.invited.push(k);SFX.pick();if(S.invited.length===3){go(50,15);toast("Everybody's coming!","borscht")}else{gain(10,5);save()}});
+ if(k==="oksana")return say(k,CHAT[k]);
  if(k==="solomiya")return say(k,party()?[DINNER[k]]:CHAT[k],shop);
  say(k,party()?[DINNER[k]]:k==="bohdan"&&since("ivan1")?["Measure twice, cut once, then blame the wood."]:CHAT[k])}
 function readNote(){if(away())return say("note",SAY.awayNote);if(is("note"))return say("note",SAY.note,()=>{go(20,5);toast("Gym lane is open, north of the market","dumbbell");SFX.open()});say("note",SAY.note.slice(0,1))}
 
 /* ---------- what is near ---------- */
 function near(){const c=[],add=(x,y,label,f,r=25)=>{const d=Math.hypot(x-S.x,(y-S.y)*1.05);if(d<r)c.push([d,label,f])};
- for(const n of npcs)add(n.x,n.y,"Talk",()=>{const dx=S.x-n.x,dy=S.y-n.y;if(!party()||n.k==="salih")n.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):dy>0?"down":"up";face(n.x,n.y);talk(n.k)},n.k==="linh"&&!party()?40:27);
- if(since("cafe")&&!inside())add(DOOR[0]*T+8,DOOR[1]*T+13,"Go in",enter,20);
- if(inside())add(EXIT[0]*T+8,EXIT[1]*T+13,"Go out",leave,13);
+ for(const n of npcs)add(n.x,n.y,"Talk",()=>{const dx=S.x-n.x,dy=S.y-n.y;if(!party()||n.k==="salih")n.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):dy>0?"down":"up";face(n.x,n.y);talk(n.k)},(n.k==="linh"||n.k==="oksana")&&!party()?40:27);
+ const room=inside();if(room)add(...tileXY(room.exit),"Go out",leave,13);else for(const q of ROOMS)if(q.open())add(...tileXY(q.door),"Go in",()=>enter(q),20);else if(q.id==="ruta")add(...tileXY(q.door),"Look",()=>toast("Ruta. The borscht is still cooking","borscht"),16);
  if(noteOn())add(29*T+8,17*T+13,"Read",readNote,27);
  if(is("cat")&&S.cat>=2&&!catAt)add(...catPos(),"Pick up",()=>say("cat",SAY.cat,()=>{advance();gain(30,5);SFX.pick();save()}),28);
- const sit=SITS[STEPS[S.step].id];if(sit)add(...tileXY(sit),"Sit down",()=>sitDown(sit),24);
+ const sit=sitAt();if(sit)add(...tileXY(sit),"Sit down",()=>sitDown(sit),24);
  GATES.forEach((q,i)=>{if(before(q.from))for(const[x,y]of gtiles[i])add(x*T+8,y*T+10,"Look",()=>toast(`${q.n} is locked. ${q.by}`),24)});
  c.sort((a,b)=>a[0]-b[0]);return c[0]}
+const sitAt=()=>is("picnic")&&!S.ruta?null:SITS[STEPS[S.step].id];
 const face=(x,y)=>{const dx=x-S.x,dy=y-S.y;P.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):dy>0?"down":"up"};
 
 /* ---------- input ---------- */
@@ -331,8 +338,9 @@ cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
 function route(tx,ty){const sx=Math.floor(S.x/T),sy=Math.floor((S.y-2)/T),prev=new Int32Array(W*H).fill(-1),q=[at(sx,sy)];prev[q[0]]=q[0];let best=q[0],bd=1e9;
  for(let h=0;h<q.length;h++){const c=q[h],x=c%W,y=c/W|0,d=Math.hypot(x-tx,y-ty);if(d<bd){bd=d;best=c;if(!d)break}for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const n=at(x+a,y+b);if(!isSolid(x+a,y+b)&&prev[n]<0){prev[n]=c;q.push(n)}}}
  const out=[];for(let c=best;c!==prev[c];c=prev[c])out.unshift([c%W*T+8,(c/W|0)*T+13]);if(!out.length)out.push([(best%W)*T+8,(best/W|0)*T+13]);return{out,d:bd}}
+const doorAt=(tx,ty)=>{const r=inside();if(r)return tx===r.exit[0]&&ty>=r.exit[1]?r.exit:null;return ROOMS.find(q=>q.open()&&tx===q.door[0]&&ty<=q.door[1]&&ty>=q.door[1]-2)?.door};
 function tapTo(x,y){let tx=Math.floor(x/T),ty=Math.floor(y/T);const n=npcs.find(n=>Math.abs(x-n.x)<11&&y>n.y-28&&y<n.y+5);pathDo=null;
- if(n){tx=n.tx;ty=n.ty;pathDo="talk"}else if(inside()?tx===EXIT[0]&&ty>=EXIT[1]:since("cafe")&&tx===DOOR[0]&&ty<=DOOR[1]&&ty>=17){[tx,ty]=inside()?EXIT:DOOR;pathDo="talk"}else if(noteOn()&&tx===29&&(ty===17||ty===16)){ty=17;pathDo="talk"}else if(is("cat")&&S.cat>=2&&Math.hypot(x-catPos()[0],y-catPos()[1]+6)<14)pathDo="talk";else if(SITS[STEPS[S.step].id]?.every((v,i)=>v===[tx,ty][i]))pathDo="talk";
+ if(n){tx=n.tx;ty=n.ty;pathDo="talk"}else if(doorAt(tx,ty)){[tx,ty]=doorAt(tx,ty);pathDo="talk"}else if(noteOn()&&tx===29&&(ty===17||ty===16)){ty=17;pathDo="talk"}else if(is("cat")&&S.cat>=2&&Math.hypot(x-catPos()[0],y-catPos()[1]+6)<14)pathDo="talk";else if(sitAt()?.every((v,i)=>v===[tx,ty][i]))pathDo="talk";
  if(!n){const nr=near();if(nr&&Math.hypot(x-S.x,y-S.y)<14)return act()}
  path=route(tx,ty).out;mark={x:tx*T+8,y:ty*T+8,t:.5}}
 let mark=null;
@@ -369,22 +377,23 @@ function update(d){clock+=d;if(!playing)return;S.time+=d;P.moving=false;if(runni
 function resize(){const w=innerWidth,h=innerHeight;Z=Math.max(2,Math.round(Math.min(w/235,h/190)));if(w<600)Z=2;vw=Math.ceil(w/Z);vh=Math.ceil(h/Z);cv.width=vw;cv.height=vh;cv.style.width=vw*Z+"px";cv.style.height=vh*Z+"px";cx.imageSmoothingEnabled=false}
 addEventListener("resize",resize);resize();
 const nearestOf=l=>l.sort((a,b)=>Math.hypot(a[0]-S.x,a[1]-S.y)-Math.hypot(b[0]-S.x,b[1]-S.y))[0]||null;
-const target=()=>{const t=goal();if(!t)return null;const a=inside(),b=inRoom(t[0]/T,(t[1]-2)/T);return a===b?t:tileXY(a?EXIT:DOOR)};
+const target=()=>{const t=goal();if(!t)return null;const a=inside(),b=roomAt(t[0]/T,(t[1]-2)/T);return a===b?t:tileXY(a?a.exit:b.door)};
 const goal=()=>{const s=STEPS[S.step].to;if(!s)return null;if(Array.isArray(s))return tileXY(s);if(s==="cat")return catAt?[catAt.x,catAt.y]:catPos();
+ if(is("picnic")&&S.ruta)return tileXY(SITS.picnic);
  if(s==="plank")return nearestOf(PLANKS.filter((_,i)=>!S.planks.includes(i)).map(tileXY));
  if(s==="guests")return nearestOf(npcs.filter(n=>GUESTS.includes(n.k)&&!S.invited.includes(n.k)).map(n=>[n.x,n.y]));
  const n=npcs.find(n=>n.k===s);return n?[n.x,n.y]:null};
 const dim=()=>before("boat")?0:before("dress")?.35:before("seat")?.7:1;
 let glow=null;const glowImg=mk(64,64,(r,q)=>{const G=q.createRadialGradient(32,32,2,32,32,32);G.addColorStop(0,"rgba(255,205,110,.75)");G.addColorStop(.5,"rgba(255,170,70,.22)");G.addColorStop(1,"rgba(255,150,60,0)");q.fillStyle=G;q.fillRect(0,0,64,64)});
 const shadow=(x,y,w)=>{cx.fillStyle="rgba(20,40,30,.28)";cx.fillRect(x-w/2|0,y-1,w,3);cx.fillRect((x-w/2|0)+1,y-2,w-2,5)};
-function drawRoom(){const X=ROOM.x*T,Y=ROOM.y*T;camX=Math.round(vw>=160?X+80-vw/2:Math.max(X,Math.min(X+160-vw,S.x-vw/2)));camY=Math.round(Y+68-vh/2);
- cx.setTransform(1,0,0,1,0,0);cx.fillStyle="#14181a";cx.fillRect(0,0,vw,vh);cx.translate(-camX,-camY);cx.fillStyle="#22191f";cx.fillRect(X-4,Y-4,168,136);cx.drawImage(roomArt,X,Y);
- const L=roomObjs.slice();if(drinksOn())L.push({base:40*T,draw(){cx.drawImage(IC.ubematcha,0,0,16,16,5*T-3,39*T-5,12,12);cx.drawImage(IC.ubematcha,0,0,16,16,5*T+8,39*T-5,12,12);cx.drawImage(IC.ube,0,0,16,16,5*T+2,39*T+1,12,12)}});
- for(const n of npcs)if(inRoom(n.tx,n.ty))L.push({base:n.y,draw(){cx.drawImage(sheet(n.k,WHO[n.k].look)[n.dir][0],n.x-10|0,(n.y-27|0)+(Math.sin(clock*2.2)>.6?-1:0))}});
+function drawRoom(){const room=inside(),X=room.x*T,Y=room.y*T;camX=Math.round(vw>=160?X+80-vw/2:Math.max(X,Math.min(X+160-vw,S.x-vw/2)));camY=Math.round(Y+68-vh/2);
+ cx.setTransform(1,0,0,1,0,0);cx.fillStyle="#14181a";cx.fillRect(0,0,vw,vh);cx.translate(-camX,-camY);cx.fillStyle="#22191f";cx.fillRect(X-4,Y-4,168,136);cx.drawImage(room.art,X,Y);
+ const L=room.objs.slice();if(room.id==="ruta"&&served)L.push({base:40*T,draw(){cx.drawImage(IC.borscht,0,0,16,16,50*T-4,39*T-4,13,13);cx.drawImage(IC.borscht,0,0,16,16,50*T+7,39*T-4,13,13)}});if(is("cafesit"))L.push({base:40*T,draw(){cx.drawImage(IC.ubematcha,0,0,16,16,5*T-3,39*T-5,12,12);cx.drawImage(IC.ubematcha,0,0,16,16,5*T+8,39*T-5,12,12);cx.drawImage(IC.ube,0,0,16,16,5*T+2,39*T+1,12,12)}});
+ for(const n of npcs)if(room.has(n.tx,n.ty))L.push({base:n.y,draw(){cx.drawImage(sheet(n.k,WHO[n.k].look)[n.dir][0],n.x-10|0,(n.y-27|0)+(Math.sin(clock*2.2)>.6?-1:0))}});
  L.push({base:S.y,draw(){shadow(S.x,S.y,12);cx.drawImage(sheet("me-"+S.outfit,look())[P.dir][P.moving?[0,1,0,2][(P.f|0)%4]:0],S.x-10|0,S.y-28|0)}});
  if(follows()&&!F.hide)L.push({base:F.y-.1,draw(){shadow(F.x,F.y,12);cx.drawImage(salihSheet()[F.dir][F.go?[0,1,0,2][(F.f|0)%4]:0],F.x-10|0,F.y-28|0)}});
  hearts(L);L.sort((a,b)=>a.base-b.base);for(const o of L)o.draw?o.draw():cx.drawImage(o.img,o.x,o.y);
- cx.globalCompositeOperation="lighter";cx.globalAlpha=.16;for(const x of[30,80,130])cx.drawImage(glowImg,X+x-48,Y+10,96,96);cx.globalAlpha=1;cx.globalCompositeOperation="source-over";arrow()}
+ cx.globalCompositeOperation="lighter";for(const l of room.lamps||[]){cx.globalCompositeOperation="source-over";cx.drawImage(brass,l*T-1,Y+2);cx.globalCompositeOperation="lighter"}cx.globalAlpha=room.glow;for(const x of[30,80,130])cx.drawImage(glowImg,X+x-48,Y+10,96,96);cx.globalAlpha=1;cx.globalCompositeOperation="source-over";arrow()}
 const hearts=L=>{if(love>0)L.push({base:1e6,draw(){for(let i=0;i<4;i++){const u=(clock*.7+i/4)%1;cx.drawImage(IC.heart,0,0,16,16,S.x+(i%2?6:-14)+Math.sin(u*6+i)*4|0,S.y-26-u*22|0,10,10)}}})};
 function draw(){if(playing&&inside())return drawRoom();const px=playing?S.x:30*T+Math.sin(clock*.12)*90,py=playing?S.y-8:(vw<300?21:19)*T+Math.cos(clock*.09)*24;
  camX=Math.round(Math.max(0,Math.min(W*T-vw,px-vw/2-(playing?0:vw>380?vw*.12:0))));camY=Math.round(Math.max(0,Math.min(H*T-vh,py-vh/2+(playing?0:vw<300?vh*.22:0))));
@@ -396,7 +405,6 @@ function draw(){if(playing&&inside())return drawRoom();const px=playing?S.x:30*T
  for(const y of[22*T-1,24*T-2])R(43*T,y,before("ivan1")?T:4*T,3,"#6d4826"),before("ivan1")&&R(46*T,y,T,3,"#6d4826");
  // berries plants, planks, sunflowers
  for(const[i,[x,y]]of BERRIES.entries()){const X=x*T,Y=y*T;R(X+3,Y+6,10,7,"#3f8f4a");R(X+2,Y+8,12,4,"#4ea04a");R(X+5,Y+6,3,1,"#8ccb70");if(!(is("berries")&&S.berries.includes(i))&&!since("petro2")){R(X+4,Y+10,3,3,"#e0343c");R(X+9,Y+9,3,3,"#e0343c");R(X+4,Y+10,1,1,"#ffb3a8");R(X+9,Y+9,1,1,"#ffb3a8")}}
- if(blanketOn()){const X=37*T,Y=8*T-2;R(X,Y,32,20,"#c0392b");for(let i=0;i<4;i++)for(let j=0;j<2;j++)R(X+i*8+(j?4:0),Y+j*10+1,4,8,"#f7efe2");R(X,Y+19,32,2,"#7f2318");if(is("picnic")){cx.drawImage(IC.bread,X+2,Y+1);cx.drawImage(IC.berry,X+16,Y+3)}}
  if(is("planks"))PLANKS.forEach(([x,y],i)=>{if(!S.planks.includes(i))cx.drawImage(IC.plank,x*T,y*T-1+Math.sin(clock*4)*1|0)});
  if(mark){cx.strokeStyle="rgba(255,255,255,.9)";const s=4+mark.t*10|0;cx.strokeRect(mark.x-s/2+.5,mark.y-s/2+.5,s,s)}
  const L=[];for(const o of objs)if(vis(o.x,o.y,o.img.width,o.img.height))L.push(o);

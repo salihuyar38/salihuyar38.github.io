@@ -115,6 +115,7 @@ function house(o){ // o: w,h (tiles), roof, wall, trim, sign, awning, door
   o.win=[];for(let i=0;i<o.w;i++){const x=E+i*T+3;if(Math.abs(x-dx)<14)continue;if(o.w>5&&i%2===(o.door??0)%2)continue;
    r(x-1,ch-19,12,11,"#fdf8ec");r(x,ch-18,10,9,"#7fb6cc");r(x,ch-18,4,3,"#c5e6ee");r(x+4,ch-18,1,9,"#fdf8ec");r(x,ch-14,10,1,"#fdf8ec");r(x-1,ch-8,12,2,tr);
    if(o.flowers){r(x-1,ch-9,12,2,"#4a9a4a");for(let k=0;k<4;k++)r(x+k*3,ch-10,2,2,["#e0343c","#ffd23f","#fff","#e07a9a"][k])}o.win.push([x+1,ch-18])}
+  if(o.ruta){r(E+20,wy-3,W-22,12,"#22191f");const L=["##..#.#.###..#.","#.#.#.#..#..#.#","##..#.#..#..###","#.#.#.#..#..#.#","#.#.###..#..#.#"];L.forEach((l,j)=>[...l].forEach((c,i)=>{if(c==="#")r(E+25+i*2,wy-2+j*2,2,2,"#ff5a45")}))}
   if(o.phin){ // the black front of Cà Phê Phin: big white letters on the window, plants behind the glass
    const x=dx+15,y=wy+4,w=E+W-x-3;r(x-1,y-1,w+2,20,"#0f1113");r(x,y,w,18,"#3d4a4c");r(x,y,w,2,"#5d6c6e");
    const L=["###.#.#.#.#..#","#.#.#.#.#.##.#","###.###.#.#.##","#...#.#...#..#","#...#.#.#.#..#"];L.forEach((l,j)=>[...l].forEach((c,i)=>{if(c==="#")r(x+5+i*2,y+2+j*2,2,2,"#f4f2ea")}));
@@ -155,3 +156,23 @@ const counter=outline(mk(66,30,r=>{r(1,8,64,21,"#2b2d32");r(1,8,64,5,"#c98a4a");
 const wtable=outline(mk(18,18,r=>{r(1,4,16,8,"#c98a4a");r(1,4,16,1,"#e0a868");r(1,11,16,1,"#8f5c2c");r(3,12,2,5,"#22191f");r(13,12,2,5,"#22191f")}));
 const stool=outline(mk(14,14,r=>{r(1,3,12,4,"#c0392b");r(1,3,12,1,"#e06a5c");r(2,7,10,2,"#c98a4a");r(2,9,2,4,"#8f5c2c");r(10,9,2,4,"#8f5c2c")}));
 const bigplant=outline(mk(20,30,r=>{r(5,20,10,8,"#f0ece0");r(5,20,3,8,"#fff");r(9,8,2,13,"#4a6b35");for(const[x,y,w]of[[2,4,7],[10,2,8],[1,10,7],[11,9,8],[5,0,8],[4,14,6]]){r(x,y,w,5,"#3f8f4a");r(x+1,y,w-3,2,"#6fb862")}}));
+// inside Ruta: parquet floor, orange leather bench, red RUTA letters on the window, shelves of bottles, brass lamps
+const rutaArt=mk(160,128,(r,g)=>{
+ for(let y=0;y<12;y++)for(let x=0;x<21;x++){const o=(x+y)%2;r(x*8-(y%2)*4,32+y*8,8,8,["#a8683a","#96582f"][o]);r(x*8-(y%2)*4,39+y*8,8,1,"#7c4524");r(x*8-(y%2)*4,32+y*8,3,1,"#bd7c4a")}
+ r(0,0,160,32,"#b9b4ae");r(0,0,160,3,"#22191f");r(0,20,160,12,"#ece7de");for(let x=0;x<160;x+=5)r(x,20,1,12,"#d8d1c5");
+ // two windows, one with the name
+ for(const x of[8,46]){r(x,5,32,20,"#fdf8ec");r(x+2,7,28,16,"#a9cfdc");r(x+2,7,28,4,"#cfe6ec");r(x+15,7,2,16,"#fdf8ec")}
+ const L=["##..#.#.###..#.","#.#.#.#..#..#.#","##..#.#..#..###","#.#.#.#..#..#.#","#.#.###..#..#.#"];L.forEach((l,j)=>[...l].forEach((c,i)=>{if(c==="#"){r(48+i*2-1,11+j*2,2,2,"#d8372b")}}));
+ // picture and bottle shelves
+ r(83,7,12,14,"#6d4426");r(84,8,10,12,"#f7f1e4");r(86,10,2,7,"#d8372b");r(90,10,2,7,"#d8372b");r(88,12,2,5,"#d8372b");
+ for(const y of[12,22,31]){r(100,y,60,2,"#a8683a");r(100,y+1,60,1,"#6d4426")}
+ for(let k=0;k<2;k++)for(let i=0;i<14;i++){const c=["#2d4a34","#4a1a26","#20262b","#6d8a3a"][(i*3+k)%4];r(102+i*4,5+k*10,1,2,c);r(101+i*4,7+k*10,3,5,c);r(101+i*4,9+k*10,3,2,i%3?"#f4ecd8":"#d8372b")}
+ // orange bench along the wall
+ r(4,27,80,6,"#22191f");r(5,24,78,8,"#c9622b");for(let x=5;x<83;x+=6)r(x,24,1,8,"#a24a1d");r(5,24,78,1,"#e58a4e");r(5,32,78,6,"#d8743a");r(5,37,78,2,"#8c4019");
+ r(68,118,24,10,"#8f2f22");r(70,120,20,6,"#b8443a");r(66,126,28,2,"#d8dcdf");
+});
+const pass=outline(mk(50,30,r=>{r(1,8,48,21,"#ece7de");r(1,8,48,5,"#a8683a");r(1,8,48,1,"#c98a4a");for(let x=4;x<48;x+=5)r(x,14,1,14,"#cfc7b8");r(4,3,8,6,"#d8372b");r(4,3,8,2,"#f4ecd8");r(16,4,10,5,"#e8e2d2");r(17,3,8,2,"#fff");r(38,2,8,7,"#c9d0d4");r(38,2,8,2,"#eef2f3")}));
+const rtable=outline(mk(20,18,r=>{r(1,4,18,8,"#b9774a");r(1,4,18,1,"#dca070");r(1,11,18,1,"#7c4524");r(4,12,2,5,"#22191f");r(14,12,2,5,"#22191f")}));
+const chair=outline(mk(14,20,r=>{r(2,2,10,3,"#2b2d32");r(2,5,2,6,"#2b2d32");r(10,5,2,6,"#2b2d32");r(1,11,12,3,"#c9622b");r(2,14,2,5,"#2b2d32");r(10,14,2,5,"#2b2d32")}));
+const vase=outline(mk(16,28,r=>{r(5,17,6,9,"#c9c2b2");r(5,17,2,9,"#e8e2d2");r(7,9,1,9,"#4a6b35");r(9,8,1,10,"#4a6b35");r(5,11,1,7,"#4a6b35");for(const[x,y,c]of[[2,6,"#e9a03a"],[6,3,"#f4d9d0"],[10,5,"#d8372b"],[4,10,"#f2c53d"],[9,10,"#e9a03a"]])r(x,y,4,4,c)}));
+const brass=outline(mk(18,26,r=>{r(8,0,1,14,"#3b3d42");r(3,14,12,4,"#c79a3f");r(1,17,16,2,"#e3bd62");r(5,19,8,3,"#fff2c0")}));
