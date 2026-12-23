@@ -113,6 +113,7 @@ const SAY={
  halyna:["Dinner! I'll wear the good scarf. Murchyk will wear nothing, as usual."],
  taras_inv:["For the whole town? Is there borscht? Then I was always coming."],
  dinner:["Everybody's coming? Everybody? Okay. I'm calm. I'm stirring.","The table is set in the square and I kept the chair next to mine. It has your name on it. In flour."],
+ seat:["You made it! Bread, fish, strawberries, my borscht. And of course I made baklava too."],
  dance:["They're all still eating. Nobody's watching.","Okay, everybody's watching. Dance with me anyway?"],
  danceDone:["You only stepped on me twice. I counted them as hugs.","Walk with me to the fountain? It's quiet there and the sky is really clear."]
 };
