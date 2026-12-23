@@ -104,7 +104,7 @@ const SAY={
  ivanDone:["Three! In one minute! I'm telling everybody they were mine.","Take the boat. Your chef has been on the pier for a while, pretending to look at the water."],
  boat:["Captain Dashka! I packed snacks and I can't swim very well. Both facts are important.","People leave paper lanterns on the river. Let's catch some!"],
  boatDone:["I'm going to cook tonight. For you, and for the whole town, so everybody sees how happy I am.","Come by the kitchen in a bit!"],
- note:["\"Dashka! I got nervous about tonight and went to the gym. S.\"","Under that, in smaller letters: \"Come and laugh at me. It's arm day.\""],
+ note:["\"Dashka! I had an hour before tonight, so I went to the gym. S.\"","Under that, in smaller letters: \"Come and laugh at me. It's arm day.\""],
  gym:["You came! Good. I told myself: if she comes to the gym, everything will be fine.","Eight more. Lift with me? I'll count, you do the timing."],
  gymDone:["Eight! We're a very strong couple of people.","I'll run home and start the borscht. You go to Solomiya, she has something for you. I only said your name four times."],
  dress:["There she is! Salih was here. He said \"something as nice as her\" and then he walked into the door.","Pick one outfit for tonight. It's already paid for."],
@@ -119,7 +119,7 @@ const SAY={
 // Questions during dates. Each answer is [what Dashka says, how Salih reacts, how he remembers it at the end].
 const ASK={
  cafesit:["So, be honest. How is the ube matcha?",[["Like a garden, in a good way","A garden! I'm writing that on the menu.","you said ube matcha tastes like a garden"],["Best potato I ever drank","I knew it! Nobody believes me about the potato.","you said it was the best potato you ever drank"],["Better because you're here","I need a second. I'm fine. I'm just going to look at this cup.","you said the matcha was better because I was there"]]],
- picnic:["So? Was it worth the Mega Ramp?",[["Best prize I ever won","Better than the badge? Okay, wow. Better than the badge.","you said the borscht was the best prize you ever won"],["It needs more smetana","Oksana! Emergency! She needs more smetana!","you asked for more smetana, twice"],["Next time you cook it","Me? Tonight? Okay. I'm not nervous. I'm very nervous.","you wanted to try my borscht too"]]],
+ picnic:["So? Was it worth the Mega Ramp?",[["Best prize I ever won","Better than the badge? Okay, wow. Better than the badge.","you said the borscht was the best prize you ever won"],["It needs more smetana","Oksana! Emergency! She needs more smetana!","you asked for more smetana, twice"],["Next time you cook it","Me? Tonight? Deal. I'm making the big pot.","you wanted to try my borscht too"]]],
  skate:["What do we call that last trick?",[["The Flying Borscht","The Flying Borscht! I'm putting it on a T-shirt.","you invented the Flying Borscht"],["The Salih, because it falls over","Hey! Okay. Yes. That's accurate.","you named a falling trick after me"],["Our trick","Our trick. I like how that sounds.","we got a trick of our own"]]],
  boat:["If this river went anywhere, where would we go?",[["To the sea","Then I'm learning to swim. Starting Monday.","you wanted to go all the way to the sea"],["Around the world, slowly","Slowly is good. I packed a lot of snacks.","we planned to row around the world, slowly"],["Right back here","Right back here. Yeah. Me too.","you'd choose to come right back here"]]],
  gym:["Be honest, did the arms impress you?",[["A little bit","A little bit! I'll take a little bit!","my arms impressed you a little bit"],["The counting impressed me more","I practised up to eight. Nine is still hard.","you liked my counting"],["I came for the snacks","There's half a banana. It's yours.","you came to the gym for snacks"]]],
@@ -136,7 +136,7 @@ const DATES=[
 ];
 // Small talk when a person has nothing to do with the current step.
 const CHAT={
- salih:["I'm not nervous. I always polish the same spoon for ten minutes."],
+ salih:["This spoon has to shine. I've been polishing it for ten minutes."],
  olena:["In Brazil we say: the first batch is for the baker. Okay, I say it."],
  taras:["Wind's good today. The mill does the work and I take the credit."],
  halyna:["Murchyk caught a leaf this morning. He was very proud. I pretended it was a mouse."],
