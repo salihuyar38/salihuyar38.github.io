@@ -266,7 +266,7 @@ function again(){const G={cafesit:matcha,skate,boat,gym:gymGame,dance,stars};ope
 /* ---------- story ---------- */
 const GUESTS=["marko","halyna","taras"];
 const go=(xp,c)=>{advance();gain(xp,c);save()},prize=(ic,txt)=>{SFX.win();toast(txt,ic)};
-function dinner(done){SFX.win();open(`<h2>Dinner at Salih's Kitchen</h2><p>Twelve chairs, one pot of borscht, and Salih in the middle of it, looking at nobody but Dashka. The whole town noticed.</p><div class="items">${[["borscht","Salih's borscht"],["bread","Luiza's pão de queijo"],["fish","Ivan's fish"],["berry","Petro's strawberries"],["sun","Marko's flowers"]].map(([k,n])=>`<div data-ic="${k}">${n}</div>`).join("")}</div><div class="row"><button class="btn" id="dOk">Finish the bowl</button></div>`);$("dOk").onclick=()=>{close();done()}}
+function dinner(done){SFX.win();open(`<h2>Dinner at Salih's Kitchen</h2><p>Twelve chairs, one pot of borscht, and Salih in the middle of it, looking at nobody but Dashka. The whole town noticed.</p><div class="items">${[["borscht","Salih's borscht"],["bread","Luiza's pão de queijo"],["fish","Ivan's fish"],["berry","Petro's strawberries"],["baklava","Salih's baklava"],["sun","Marko's flowers"]].map(([k,n])=>`<div data-ic="${k}">${n}</div>`).join("")}</div><div class="row"><button class="btn" id="dOk">Finish the bowl</button></div>`);$("dOk").onclick=()=>{close();done()}}
 function finale(){const m=Math.max(1,Math.round(S.time/60));SFX.win();open(`<h2>What a day</h2><p>It started with matcha.</p><div class="album">${DATES.map((d,i)=>`<figure class="pola"><span data-ph="${i}"></span><figcaption>${d.t}</figcaption></figure>`).join("")}</div><p style="margin:16px 0 0">${rank()}, level ${level()}. ${S.suns.length} of ${SUNS.length} sunflowers, in ${m} minute${m>1?"s":""}.</p><div class="row"><button class="btn" id="fOk">Stay a little longer</button></div>`);
  $("panel").querySelectorAll("[data-ph]").forEach(e=>e.append(photo(+e.dataset.ph,2)));$("fOk").onclick=()=>{close();love=4;toast("Salih is up for another date any time","heart")}}
 const memory=()=>Object.entries(S.ans).filter(([k])=>ASK[k]).map(([k,i])=>ASK[k][1][i][2]);
@@ -274,7 +274,7 @@ function sitDown(t){[S.x,S.y]=tileXY(t);P.dir="up";path=null;
  if(is("cafesit")){[F.x,F.y]=tileXY([6,39]);F.dir="left";F.go=false;trail=[];P.dir="right";say("salih",["Two purple potatoes and you. I'm doing great."],()=>ask("cafesit",()=>snap("cafesit",()=>{F.dir="down";beep([880,660,880,660],.1);scene(SAY.leaving,()=>runOff(()=>scene(SAY.afterLeaving,()=>{go(60,10);leave()})))})));return}
  if(is("picnic")){[F.x,F.y]=tileXY([51,39]);F.dir="left";F.go=false;trail=[];P.dir="right";
   scene(SAY.ruta.slice(0,3),()=>{served=true;SFX.pick();scene(SAY.ruta.slice(3),()=>ask("picnic",()=>snap("picnic",()=>say("salih",SAY.picnicDone,()=>{served=false;go(60,15);leave()}))))});return}
- if(is("seat"))return dinner(()=>go(60,30));
+ if(is("seat"))return say("salih",SAY.seat,()=>dinner(()=>go(60,30)));
  if(is("stars")){[F.x,F.y]=tileXY([40,26]);F.dir="up";F.go=false;trail=[];const m=memory();
   say("salih",["I want to remember all of today.",...(m.length>2?[`Like how ${m[0]}.`,`Or that ${m[1]}, and ${m[m.length-1]}.`]:[]),"Hey, look up. Do you see that?"],()=>stars(()=>{love=6;say("salih",["Matcha tomorrow? Same table?"],()=>snap("stars",()=>{go(100,50);finale()}))}))}}
 function talk(k){const line=SAY[STEPS[S.step].id];
@@ -412,7 +412,7 @@ function draw(){if(playing&&inside())return drawRoom();const px=playing?S.x:30*T
  GATES.forEach((q,i)=>{if(before(q.from))for(const[x,y]of gtiles[i])L.push({base:y*T+14,draw(){if(q.ys){R(x*T+6,y*T-4,4,19,"#6d4826");R(x*T+7,y*T-4,1,19,"#c99a62");}else cx.drawImage(fence,x*T,y*T-5);if(x===gtiles[i][0][0]&&y===gtiles[i][0][1]){const lx=q.ys?x*T+4:x*T+12,ly=q.ys?y*T+8:y*T+1;R(lx,ly,8,7,"#22191f");R(lx+1,ly+1,6,5,"#ffd23f");R(lx+3,ly+3,2,2,"#22191f")}}})});
  if(noteOn())L.push({img:note,x:29*T+1,y:18*T-22,base:18*T-1});
  if(tableOn())L.push({base:22*T+8,draw(){const X=25*T-4,Y=21*T-3,w=7*T+8;R(X,Y,w,29,"#22191f");R(X+1,Y+1,w-2,22,"#fdf8ec");R(X+1,Y+9,w-2,6,"#c21f5b");for(let i=2;i<w-4;i+=6)R(X+i,Y+11,3,2,"#ffd23f");R(X+1,Y+23,w-2,5,"#cfc5ae");for(let i=1;i<w-2;i+=8)R(X+i,Y+23,1,5,"#b3a88e");
-  ["bread","borscht","berry","borscht","fish","matcha"].forEach((k,i)=>cx.drawImage(IC[k],X+6+i*18,Y+4))}});
+  ["bread","borscht","berry","borscht","baklava","fish","matcha"].forEach((k,i)=>cx.drawImage(IC[k],X+4+i*16,Y+4))}});
  for(const n of npcs)if(vis(n.x-10,n.y-28,20,30))L.push({base:n.y,draw(){shadow(n.x,n.y,12);const b=n.k==="gymsalih"?Math.sin(clock*5)>0?-1:0:Math.sin(clock*2.2+n.tx)>.6?-1:0;const s=(n.k==="salih"?salihSheet():sheet(n.k,WHO[n.k].look))[n.dir];cx.drawImage(s[0],0,0,20,24,n.x-10|0,(n.y-27|0)+b,20,24);cx.drawImage(s[0],0,24,20,6,n.x-10|0,n.y-3|0,20,6)}});
  if(is("cat")){const[x,y]=catAt?[catAt.x,catAt.y]:catPos();L.push({base:y,draw(){shadow(x,y,14);cx.save();cx.translate(x|0,y-14|0);if(catAt&&!catAt.fx)cx.scale(-1,1);cx.drawImage(cat[(clock*(catAt?12:2)|0)%2],-10,0);cx.restore()}})}
  else if(since("petro1"))L.push({base:(party()?21:5)*T+13,draw(){const x=33*T+4,y=(party()?21:5)*T+13;shadow(x,y,14);cx.drawImage(cat[(clock*1.5|0)%2],x-10,y-14)}});
