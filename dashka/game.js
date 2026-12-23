@@ -47,7 +47,7 @@ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=at(x,y);if(g[i]===WOOD){solid[i
 [[22,10,23,14],[15,6,17,7],[28,30,29,32],[52,11,53,13]].forEach(([a,b,c,d])=>{for(let y=b;y<=d;y++)for(let x=a;x<=c;x++){g[at(x,y)]=PATH;solid[at(x,y)]=0}});
 for(let i=objs.length-1;i>=0;i--){const o=objs[i],x=Math.floor((o.x+(o.img===bush?1:8+2))/T),y=Math.floor(o.base/T);if((tree.includes(o.img)||o.img===bush)&&!solid[at(x,y)])objs.splice(i,1)}
 objs.sort((a,b)=>a.base-b.base);
-const GATES=[{n:"Garden Street",y:12,x:[22,23],from:"halyna1",by:"Olena has the key."},{n:"The farm",x:[16],ys:[6,7],from:"petro1",by:"Granny Halyna has the key."},
+const GATES=[{n:"Garden Street",y:12,x:[22,23],from:"halyna1",by:"Luiza has the key."},{n:"The farm",x:[16],ys:[6,7],from:"petro1",by:"Granny Halyna has the key."},
  {n:"Linden Park",y:31,x:[28,29],from:"planks",by:"Bohdan has the key."},{n:"Gym lane",y:12,x:[52,53],from:"gym",by:"Nothing up there yet, just someone counting loudly."}];
 const gtiles=GATES.map(q=>q.ys?q.ys.map(y=>[q.x[0],y]):q.x.map(x=>[x,q.y]));
 
@@ -266,7 +266,7 @@ function again(){const G={cafesit:matcha,skate,boat,gym:gymGame,dance,stars};ope
 /* ---------- story ---------- */
 const GUESTS=["marko","halyna","taras"];
 const go=(xp,c)=>{advance();gain(xp,c);save()},prize=(ic,txt)=>{SFX.win();toast(txt,ic)};
-function dinner(done){SFX.win();open(`<h2>Dinner at Salih's Kitchen</h2><p>Twelve chairs, one pot of borscht, and Salih in the middle of it, looking at nobody but Dashka. The whole town noticed.</p><div class="items">${[["borscht","Salih's borscht"],["bread","Olena's pampushky"],["fish","Ivan's fish"],["berry","Petro's strawberries"],["sun","Marko's flowers"]].map(([k,n])=>`<div data-ic="${k}">${n}</div>`).join("")}</div><div class="row"><button class="btn" id="dOk">Finish the bowl</button></div>`);$("dOk").onclick=()=>{close();done()}}
+function dinner(done){SFX.win();open(`<h2>Dinner at Salih's Kitchen</h2><p>Twelve chairs, one pot of borscht, and Salih in the middle of it, looking at nobody but Dashka. The whole town noticed.</p><div class="items">${[["borscht","Salih's borscht"],["bread","Luiza's pão de queijo"],["fish","Ivan's fish"],["berry","Petro's strawberries"],["sun","Marko's flowers"]].map(([k,n])=>`<div data-ic="${k}">${n}</div>`).join("")}</div><div class="row"><button class="btn" id="dOk">Finish the bowl</button></div>`);$("dOk").onclick=()=>{close();done()}}
 function finale(){const m=Math.max(1,Math.round(S.time/60));SFX.win();open(`<h2>What a day</h2><p>It started with matcha.</p><div class="album">${DATES.map((d,i)=>`<figure class="pola"><span data-ph="${i}"></span><figcaption>${d.t}</figcaption></figure>`).join("")}</div><p style="margin:16px 0 0">${rank()}, level ${level()}. ${S.suns.length} of ${SUNS.length} sunflowers, in ${m} minute${m>1?"s":""}.</p><div class="row"><button class="btn" id="fOk">Stay a little longer</button></div>`);
  $("panel").querySelectorAll("[data-ph]").forEach(e=>e.append(photo(+e.dataset.ph,2)));$("fOk").onclick=()=>{close();love=4;toast("Salih is up for another date any time","heart")}}
 const memory=()=>Object.entries(S.ans).filter(([k])=>ASK[k]).map(([k,i])=>ASK[k][1][i][2]);
@@ -283,7 +283,7 @@ function talk(k){const line=SAY[STEPS[S.step].id];
  if(is("cafe")&&k==="linh")return scene(SAY.cafe,()=>{go(40,10);prize("ubematcha","Two ube matchas")});
  if(is("olena1")&&next("olena",20,5))return;
  if(is("taras")&&next("taras",30,10,()=>prize("flour","Sack of flour")))return;
- if(is("olena2")&&next("olena",50,15,()=>prize("bread","Pampushky! Garden Street is open")))return;
+ if(is("olena2")&&next("olena",50,15,()=>prize("bread","Pão de queijo! Garden Street is open")))return;
  if(is("halyna1")&&next("halyna",20,5))return;
  if(is("halyna2")&&next("halyna",50,15,()=>prize("beet","Beets! The farm is open")))return;
  if(is("petro1")&&next("petro",20,5))return;
