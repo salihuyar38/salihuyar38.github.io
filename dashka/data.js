@@ -1,11 +1,12 @@
 // Everything people say, own and look like. Edit this file to change names, jokes and quests.
+// Ids are stored in saved games: "olena" is Luiza, the Brazilian baker.
 const WHO={
  dashka:{name:"Dashka",look:{skin:"#f0c8a4",hair:"#8a5a35",style:"long",hat:"wreath",top:"#f7f4ee",trim:"#c0392b",bottom:"#b5304a",skirt:1}},
  salih:{name:"Salih",look:{skin:"#e2ab84",hair:"#2a1e18",style:"short",hat:"chef",beard:"#5b4030",top:"#f7f4ee",trim:"#4f8a5a",bottom:"#3b4252",buff:1}},
  // what Salih wears on dates, away from the kitchen
  datesalih:{name:"Salih",look:{skin:"#e2ab84",hair:"#2a1e18",style:"short",beard:"#5b4030",top:"#2f5d50",trim:"#f0e6d2",bottom:"#2c3350",buff:1}},
  gymsalih:{name:"Salih",look:{skin:"#e2ab84",hair:"#2a1e18",style:"short",hat:"band",beard:"#5b4030",top:"skin",bottom:"#2f6db5",buff:1,weights:1}},
- olena:{name:"Olena, baker",look:{skin:"#efc3a0",hair:"#c98a3c",style:"bun",top:"#d98f4e",apron:"#fdf6e6",bottom:"#7c4a2d",skirt:1}},
+ olena:{name:"Luiza, baker",look:{skin:"#b97a50",hair:"#2a1a14",style:"long",top:"#f2c53d",apron:"#2f8f4e",bottom:"#2f4f8a",skirt:1}},
  taras:{name:"Taras, miller",look:{skin:"#e6b48e",hair:"#9a9a94",style:"short",hat:"cap",hatc:"#7d8a94",beard:"#b9b9b2",top:"#5f7f9a",apron:"#d8cdb4",bottom:"#4a4038"}},
  halyna:{name:"Granny Halyna",look:{skin:"#ecc2a2",hair:"#d8d8d4",style:"bun",hat:"scarf",hatc:"#c0392b",top:"#6a4c93",bottom:"#40305c",skirt:1}},
  petro:{name:"Petro, farmer",look:{skin:"#d99b70",hair:"#5a3a22",style:"short",hat:"straw",top:"#b5463c",apron:"#3f6296",bottom:"#3f6296"}},
@@ -17,7 +18,7 @@ const WHO={
  marko:{name:"Marko, florist",look:{skin:"#d9a47c",hair:"#3a2a20",style:"short",top:"#8a4f7d",apron:"#5d8f57",bottom:"#3d4a5c"}},
  solomiya:{name:"Solomiya, tailor",look:{skin:"#efc3a0",hair:"#3b2430",style:"long",top:"#e07a9a",bottom:"#5b2a4a",skirt:1}}
 };
-const ITEMS={flour:"Sack of flour",bread:"Pampushky",cat:"Murchyk",beet:"Beets",berry:"Strawberries",board:"Skateboard",plank:"Planks",fish:"River fish",matcha:"Matcha",sun:"Sunflowers"};
+const ITEMS={flour:"Sack of flour",bread:"Pão de queijo",cat:"Murchyk",beet:"Beets",berry:"Strawberries",board:"Skateboard",plank:"Planks",fish:"River fish",matcha:"Matcha",sun:"Sunflowers"};
 const OUTFITS=[
  {id:"vysh",name:"Vyshyvanka",cost:0,look:{}},
  {id:"sunny",name:"Sunflower dress",cost:40,look:{top:"#f2b632",trim:"#7a4a1e",bottom:"#f2b632"}},
@@ -30,9 +31,9 @@ const STEPS=[
  {id:"meet",t:"A matcha date",g:"Salih is waiting outside his kitchen",to:"salih"},
  {id:"cafe",t:"A matcha date",g:"Go to Cà Phê Phin with Salih, east side of the square",to:"linh"},
  {id:"cafesit",t:"A matcha date",g:"Sit down at the table with the ube cake",to:[4,39]},
- {id:"olena1",t:"Bread for the borscht",g:"Say hello to Olena at the bakery",to:"olena"},
+ {id:"olena1",t:"Bread for the borscht",g:"Say hello to Luiza at the bakery",to:"olena"},
  {id:"taras",t:"Bread for the borscht",g:"Fetch flour from Taras at the mill, west of the square",to:"taras"},
- {id:"olena2",t:"Bread for the borscht",g:"Take the flour back to Olena",to:"olena"},
+ {id:"olena2",t:"Bread for the borscht",g:"Take the flour back to Luiza",to:"olena"},
  {id:"halyna1",t:"Beets for the borscht",g:"Ask Granny Halyna on Garden Street for beets",to:"halyna"},
  {id:"cat",t:"Where is Murchyk?",g:"Find the grey cat somewhere on Garden Street",to:"cat"},
  {id:"halyna2",t:"Where is Murchyk?",g:"Bring Murchyk home to Granny Halyna",to:"halyna"},
@@ -60,7 +61,7 @@ const STEPS=[
 const SAY={
  meet:["Hey Dashka! You look nice. I look like a man who has been standing here for only a normal amount of time.","So. You know Cà Phê Phin, the Vietnamese café with the plants in the window? They make really good matcha. I thought we could go. Like a date.","Not like a date. It is a date. I practised that sentence. Come on, I'll walk with you!"],
  // a conversation between several people: [who, line]
- cafe:[["linh","Welcome to Cà Phê Phin! Two people, one very nervous. What can I get you?"],
+ cafe:[["linh","Welcome to Cà Phê Phin! A table for two? What can I get you?"],
   ["salih","The ube matcha is really good here. Get that one!"],
   ["dashka","Ube? What is that?"],
   ["salih","It's something like a potato. You have to try it."],
@@ -78,19 +79,19 @@ const SAY={
  afterLeaving:[["linh","Did he just run out with my napkin?"],
   ["dashka","Ausländerbehörde."],
   ["linh","Ah. Say no more. Nobody misses that appointment."],
-  ["linh","Ruta is a good choice, though. Olena bakes the bread for their borscht. Go and say hello, you have time."],
+  ["linh","Ruta is a good choice, though. Luiza from Brazil bakes the bread for their borscht. Go and say hello, you have time."],
   ["dashka","And I did win that borscht. Fair and square."]],
  awayNote:["\"At the Ausländerbehörde. My number is 214. They are at 37. S.\""],
- olena1:["Ruta, with Salih? Finally! He has been buying one bread roll at a time just to talk about you.","They ordered my pampushky for tonight's borscht, but my flour is still at the mill. No flour, no pampushky. Could you fetch it from Taras?"],
- taras:["Flour for pampushky for a borscht for a date? That's a long way to say you like somebody.","Here, take the sack. Don't sneeze."],
- olena2:["Perfect. Give me one minute. Fine, twenty. Pampushky with garlic, still hot. Garlic for both of you, so it's fair.","Take them to Ruta for me? It's up on Garden Street, here's the key. And they need beets. Granny Halyna grows the best ones."],
+ olena1:["Oi, Dashka! Ruta, with Salih? Finally! He has been buying one bread roll at a time just to talk about you.","They ordered my pão de queijo for tonight's borscht. Little cheese breads, like my grandma makes in Brazil. But my cassava flour is still at the mill. Could you fetch it from Taras?"],
+ taras:["Cassava flour for Brazilian bread for a Ukrainian borscht for a date? That's a long way to say you like somebody.","Here, take the sack. Don't sneeze."],
+ olena2:["Perfect. Give me one minute. Fine, twenty. Pão de queijo, still hot. Eat one now, that is how we do it in Brazil.","Take them to Ruta for me? It's up on Garden Street, here's the key. And they need beets. Granny Halyna grows the best ones."],
  halyna1:["Beets for Ruta's borscht? Of course, dear. The basket is packed.","But Murchyk was asleep in it, and now he has run off. Grey, round, very sure of himself. Could you find him?"],
  cat:["Mrrp.","Murchyk considers his options and climbs onto your shoulder."],
  halyna2:["Murchyk! You terrible, beautiful animal.","The beets are yours, dear. For dessert they'll want strawberries. Petro's farm is down the path to the west."],
  petro1:["Strawberries for a date? Take eight. That's four each, or eight if you don't tell him.","Watch the geese. If one bumps into you, it steals a berry. They have never been in love."],
  petro2:["Eight berries and all your fingers! Nobody beats my geese.","My nephew left this skateboard in the barn. You take it. Now go, you have a date."],
  picnic:["I'm back! Three hours, number 214, and then they sent me to a different room. But I made it.","So, this is Ruta. A Ukrainian bistro with a modern twist..","One borscht, as promised in Code Park. The champion goes first!"],
- ruta:[["oksana","Welcome to Ruta! Olena's bread, Halyna's beets, Petro's strawberries. Dashka, you basically stocked our kitchen."],
+ ruta:[["oksana","Welcome to Ruta! Luiza's cheese bread, Halyna's beets, Petro's strawberries. Dashka, you basically stocked our kitchen."],
   ["salih","One borscht for the woman who landed the Mega Ramp, please."],
   ["dashka","And one for the man with number 214."],
   ["oksana","Two borscht with extra smetana. Here you go. Smachnoho!"]],
@@ -136,7 +137,7 @@ const DATES=[
 // Small talk when a person has nothing to do with the current step.
 const CHAT={
  salih:["I'm not nervous. I always polish the same spoon for ten minutes."],
- olena:["The first batch is always for the baker. That's the law."],
+ olena:["In Brazil we say: the first batch is for the baker. Okay, I say it."],
  taras:["Wind's good today. The mill does the work and I take the credit."],
  halyna:["Murchyk caught a leaf this morning. He was very proud. I pretended it was a mouse."],
  petro:["Geese are better than dogs. A dog can be bribed."],
