@@ -106,14 +106,19 @@ const HOME={salih:[30,18],olena:[22,20],taras:[9,21],halyna:[31,5],petro:[13,5],
 const TABLE={olena:[25,20],taras:[26,20],halyna:[27,20],petro:[29,20],bohdan:[30,20],mia:[31,20],ivan:[26,23],linh:[27,23],solomiya:[30,23],salih:[29,23],marko:[31,23]};
 const SEAT=[28,23],SALIH={picnic:[39,8],skate:[20,35],boat:[46,27],dance:[33,23],free:[41,26]},SITS={cafesit:[4,39],seat:SEAT,stars:[39,26]};
 let npcs=[];
+const away=()=>since("olena1")&&before("picnic"); // Salih is at the Ausländerbehörde
 const party=()=>since("seat"),follows=()=>is("cafe","cafesit","stars");
-function cast(){const d=party();npcs=Object.entries(d?TABLE:HOME).filter(([k])=>k==="salih"?!follows()&&!is("note","gym"):k==="gymsalih"?is("note","gym"):true)
+function cast(){const d=party();npcs=Object.entries(d?TABLE:HOME).filter(([k])=>k==="salih"?!follows()&&!is("note","gym")&&!away():k==="gymsalih"?is("note","gym"):true)
  .map(([k,[x,y]])=>{if(k==="salih"&&SALIH[STEPS[S.step].id])[x,y]=SALIH[STEPS[S.step].id];return{k,x:x*T+8,y:y*T+13,tx:x,ty:y,dir:d&&y===23&&k!=="salih"||k==="salih"&&is("seat")?"up":"down"}})}
 const salihSheet=()=>{const k=is("meet","cafe","cafesit","picnic","skate","boat","dance","stars","free")?"datesalih":"salih";return sheet(k,WHO[k].look)};
-const noteOn=()=>is("note","gym"),tableOn=()=>since("dinner"),blanketOn=()=>since("petro1");
+const noteOn=()=>is("note","gym")||away(),tableOn=()=>since("dinner"),blanketOn=()=>since("petro1");
 // Salih walks behind Dashka on some dates
 let F={x:0,y:0,dir:"down",f:0},trail=[];
 function startFollow(x,y){F={x,y,dir:"down",f:0,go:false};trail=[];const n=Math.max(1,Math.hypot(S.x-x,S.y-y)/3|0);for(let i=1;i<=n;i++)trail.push([x+(S.x-x)*i/n,y+(S.y-y)*i/n])}
+// Salih runs out of the café, Dashka stays at the table
+let running=null;
+function runOff(done){busy=true;trail=[];running=done;SFX.open()}
+function runStep(d){F.dir="down";F.go=true;F.f+=d*14;F.y+=78*d;if(F.y>tileXY(EXIT)[1]+4){const f=running;running=null;F.hide=true;F.go=false;setTimeout(f,700)}}
 function followStep(d){const l=trail[trail.length-1];if(!l||Math.hypot(l[0]-S.x,l[1]-S.y)>=3)trail.push([S.x,S.y]);F.go=false;
  for(let left=(S.board?135:90)*d;left>0&&trail.length>7;){const[x,y]=trail[0],dx=x-F.x,dy=y-F.y,m=Math.hypot(dx,dy);if(m>.3)F.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):dy>0?"down":"up";F.go=true;if(m<=left){F.x=x;F.y=y;left-=m;trail.shift()}else{F.x+=dx/m*left;F.y+=dy/m*left;left=0}}
  F.f=F.go?F.f+d*8:0}
@@ -262,7 +267,7 @@ function finale(){const m=Math.max(1,Math.round(S.time/60));SFX.win();open(`<h2>
  $("panel").querySelectorAll("[data-ph]").forEach(e=>e.append(photo(+e.dataset.ph,2)));$("fOk").onclick=()=>{close();love=4;toast("Salih is up for another date any time","heart")}}
 const memory=()=>Object.entries(S.ans).filter(([k])=>ASK[k]).map(([k,i])=>ASK[k][1][i][2]);
 function sitDown(t){[S.x,S.y]=tileXY(t);P.dir="up";path=null;
- if(is("cafesit")){[F.x,F.y]=tileXY([6,39]);F.dir="left";F.go=false;trail=[];P.dir="right";say("salih",["Two purple potatoes and you. I'm doing great."],()=>ask("cafesit",()=>say("salih",["Next time I want to do something bigger. A picnic!","I'd ask Olena about bread, but she laughs every time I say your name. Could you?"],()=>snap("cafesit",()=>{go(60,10);leave()}))));return}
+ if(is("cafesit")){[F.x,F.y]=tileXY([6,39]);F.dir="left";F.go=false;trail=[];P.dir="right";say("salih",["Two purple potatoes and you. I'm doing great."],()=>ask("cafesit",()=>snap("cafesit",()=>{F.dir="down";beep([880,660,880,660],.1);scene(SAY.leaving,()=>runOff(()=>scene(SAY.afterLeaving,()=>{go(60,10);leave()})))})));return}
  if(is("seat"))return dinner(()=>go(60,30));
  if(is("stars")){[F.x,F.y]=tileXY([40,26]);F.dir="up";F.go=false;trail=[];const m=memory();
   say("salih",["I want to remember all of today.",...(m.length>2?[`Like how ${m[0]}.`,`Or that ${m[1]}, and ${m[m.length-1]}.`]:[]),"Hey, look up. Do you see that?"],()=>stars(()=>{love=6;say("salih",["Matcha tomorrow? Same table?"],()=>snap("stars",()=>{go(100,50);finale()}))}))}}
@@ -294,7 +299,7 @@ function talk(k){const line=SAY[STEPS[S.step].id];
  if(is("guests")&&GUESTS.includes(k)&&!S.invited.includes(k))return say(k,SAY[k==="taras"?"taras_inv":k],()=>{S.invited.push(k);SFX.pick();if(S.invited.length===3){go(50,15);toast("Everybody's coming!","borscht")}else{gain(10,5);save()}});
  if(k==="solomiya")return say(k,party()?[DINNER[k]]:CHAT[k],shop);
  say(k,party()?[DINNER[k]]:k==="bohdan"&&since("ivan1")?["Measure twice, cut once, then blame the wood."]:CHAT[k])}
-function readNote(){if(is("note"))return say("note",SAY.note,()=>{go(20,5);toast("Gym lane is open, north of the market","dumbbell");SFX.open()});say("note",SAY.note.slice(0,1))}
+function readNote(){if(away())return say("note",SAY.awayNote);if(is("note"))return say("note",SAY.note,()=>{go(20,5);toast("Gym lane is open, north of the market","dumbbell");SFX.open()});say("note",SAY.note.slice(0,1))}
 
 /* ---------- what is near ---------- */
 function near(){const c=[],add=(x,y,label,f,r=25)=>{const d=Math.hypot(x-S.x,(y-S.y)*1.05);if(d<r)c.push([d,label,f])};
@@ -338,13 +343,13 @@ const free=(x,y)=>!isSolid(Math.floor((x-5)/T),Math.floor((y-5)/T))&&!isSolid(Ma
 function move(dx,dy,d){const sp=(S.board?118:74)*d;P.dir=Math.abs(dx)>Math.abs(dy)*1.05?(dx>0?"right":"left"):dy>0?"down":"up";
  const mx=dx*sp,my=dy*sp;let ok=false;if(mx&&free(S.x+mx,S.y)){S.x+=mx;ok=true}if(my&&free(S.x,S.y+my)){S.y+=my;ok=true}return ok}
 let clock=0,saveT=0;
-function update(d){clock+=d;if(!playing)return;S.time+=d;P.moving=false;
+function update(d){clock+=d;if(!playing)return;S.time+=d;P.moving=false;if(running)runStep(d);
  if(!busy){let dx=0,dy=0;for(const k of keys){dx+=DIR[k][0];dy+=DIR[k][1]}if(stick&&stick.on){dx=stick.dx;dy=stick.dy}else if(dx||dy){const l=Math.hypot(dx,dy);dx/=l;dy/=l}
   if(dx||dy){path=null;P.moving=move(dx,dy,d)}
   else if(path&&path.length){const[px,py]=path[0],ex=px-S.x,ey=py-S.y,l=Math.hypot(ex,ey),sp=(S.board?118:74)*d;
    if(l<=sp){S.x=px;S.y=py;path.shift();P.moving=true;if(!path.length&&pathDo){pathDo=null;const n=near();n&&n[2]()}}
    else{P.dir=Math.abs(ex)>Math.abs(ey)?(ex>0?"right":"left"):ey>0?"down":"up";S.x+=ex/l*sp;S.y+=ey/l*sp;P.moving=true}}
-  P.f=P.moving?P.f+d*8:0;if(follows())followStep(d);
+  P.f=P.moving?P.f+d*8:0;if(follows()&&!F.hide)followStep(d);
   // pickups
   const hit=(x,y,r=12)=>Math.hypot(x*T+8-S.x,y*T+10-S.y)<r;
   SUNS.forEach(([x,y],i)=>{if(!S.suns.includes(i)&&hit(x,y,14)){S.suns.push(i);SFX.pick();toast(S.suns.length===SUNS.length?"All the sunflowers! +50 coins":"A sunflower! +5 coins","sun");gain(10,S.suns.length===SUNS.length?55:5);save()}});
@@ -377,7 +382,7 @@ function drawRoom(){const X=ROOM.x*T,Y=ROOM.y*T;camX=Math.round(vw>=160?X+80-vw/
  const L=roomObjs.slice();if(drinksOn())L.push({base:40*T,draw(){cx.drawImage(IC.ubematcha,0,0,16,16,5*T-3,39*T-5,12,12);cx.drawImage(IC.ubematcha,0,0,16,16,5*T+8,39*T-5,12,12);cx.drawImage(IC.ube,0,0,16,16,5*T+2,39*T+1,12,12)}});
  for(const n of npcs)if(inRoom(n.tx,n.ty))L.push({base:n.y,draw(){cx.drawImage(sheet(n.k,WHO[n.k].look)[n.dir][0],n.x-10|0,(n.y-27|0)+(Math.sin(clock*2.2)>.6?-1:0))}});
  L.push({base:S.y,draw(){shadow(S.x,S.y,12);cx.drawImage(sheet("me-"+S.outfit,look())[P.dir][P.moving?[0,1,0,2][(P.f|0)%4]:0],S.x-10|0,S.y-28|0)}});
- if(follows())L.push({base:F.y-.1,draw(){shadow(F.x,F.y,12);cx.drawImage(salihSheet()[F.dir][F.go?[0,1,0,2][(F.f|0)%4]:0],F.x-10|0,F.y-28|0)}});
+ if(follows()&&!F.hide)L.push({base:F.y-.1,draw(){shadow(F.x,F.y,12);cx.drawImage(salihSheet()[F.dir][F.go?[0,1,0,2][(F.f|0)%4]:0],F.x-10|0,F.y-28|0)}});
  hearts(L);L.sort((a,b)=>a.base-b.base);for(const o of L)o.draw?o.draw():cx.drawImage(o.img,o.x,o.y);
  cx.globalCompositeOperation="lighter";cx.globalAlpha=.16;for(const x of[30,80,130])cx.drawImage(glowImg,X+x-48,Y+10,96,96);cx.globalAlpha=1;cx.globalCompositeOperation="source-over";arrow()}
 const hearts=L=>{if(love>0)L.push({base:1e6,draw(){for(let i=0;i<4;i++){const u=(clock*.7+i/4)%1;cx.drawImage(IC.heart,0,0,16,16,S.x+(i%2?6:-14)+Math.sin(u*6+i)*4|0,S.y-26-u*22|0,10,10)}}})};
